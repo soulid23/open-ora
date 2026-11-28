@@ -24,10 +24,11 @@ Werte mit „?“ sind noch zu ermitteln. Masse ohne Tisch, Wechsellast = dynami
 | A5 | Werkbank (Schraubstock, Montage) | Z1 | ? | **Stoßlast** (Hammer), hohe Einzellast | keine | optional | keine | 1 | Idee |
 | A6 | Labor- und Messgeräte (Oszilloskop, Netzgerät, Lötstation) | Z1 | ? | gering | Lötstation, Heißluft | 230 V | USB, Netzwerk | 1 | Idee |
 | A7 | Lampen, Lupenleuchten (mit Ausleger = schweres Modul) | Z2, Z4, Z8 | gering | Hebel am Profil | gering | Kleinspannung | keine | 1 | Idee |
-| A8 | Sensoren (Kamera, Wärmebild, ToF, Umgebung) | Z2, A1 | gering | keine | keine | Kleinspannung | USB, Netzwerk | 1 | Teil von A1 |
+| A8 | Sensoren als **Sensorkopf** (UVC-Kamera, Wärmebild, ToF nur für Abstand, optional Laserlinie) | Z2, A1 | ≤ 0,3 kg | keine | keine | Kleinspannung | USB, Netzwerk | 1 | Modul vorgeschlagen (ADR 0011); trägt Lichtrahmen, Drehteller, Portal oder Arm |
 | A9 | Roboterarme (Halter, Prober), schweres Modul, vorab geplant | Z4, Z8 | ca. 6,5 kg je Arm + 1 kg Nutzlast | Kippmoment ca. 26 Nm, Beschleunigung | Motoren | Motorspannung | Steuerbus | **2** | Arm 1 konzipiert (ADR 0007) |
 | A10 | **Tischverbund**: mehrere Tische physisch, elektrisch und datentechnisch verbinden | Z4, Z6 | – | Kräfte zwischen den Tischen | – | Weiterleitung | Ethernet, RS485 oder CAN | 1 oder 2 | Grundsatz (ADR 0009), siehe Abschnitt 4 |
 | A11 | **Wechselplatte**: Siebdruck oder ESD-ableitfähig, auf den Aluframe aufgelegt und verriegelt | Z1 | ? | trägt alle Lasten von Z1 | – | – | – | 1 | Grundsatz (ADR 0009), siehe Abschnitt 5 |
+| A12 | **3D-Scan für Ersatzteile**: Drehteller + Sensorkopf, Photogrammetrie; später Portal oder Arm | Z1, A1 | Drehteller ? | keine | keine | Kleinspannung (Schrittmotor) | USB, Netzwerk | 1 (optional), Arm 2 | Idee (ADR 0011) |
 
 Auslegungsfälle (vorläufig): **Masse** durch A2 (Max4, 40 bis 46,5 kg auf vier Füßen) oder A5 oben plus A3/A4 unten,
 **Schwingung** durch A2, **Stoß** durch A5, **Wärme** durch A2, A3 und A6, **Kippen** durch A9 und durch ausgezogene

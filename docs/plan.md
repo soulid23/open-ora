@@ -9,7 +9,7 @@ diese Datei das Soll. `_projektleitung/pm.py` vergleicht beides.
 Format für Aufgaben: `- [ ] baustelle: Text` (Baustelle = Name der Statusdatei),
 erledigt: `- [x]`. Soll-Datum im Meilenstein-Titel: `(Soll: JJJJ-MM-TT)`.
 
-Zuletzt abgeglichen: 2026-11-26.
+Zuletzt abgeglichen: 2026-11-28.
 
 ## Ziel
 Eine offene, nachbaubare und modulare Tischplattform (1000 × 1000 mm), deren erste Anwendung ein
@@ -43,6 +43,7 @@ Erfolgskriterium (Vorschlag): Auf mindestens 5 Platinen mit bekanntem Defekt zei
 - [ ] sensorik-ki: Testaufbau planen (Stativ, Kamera, Wärmebildmodul, Beleuchtung, Testplatinen)
 - [ ] sensorik-ki: Testplatinen mit bekanntem Defekt sammeln und beschreiben
 - [ ] sensorik-ki: Wärmebild auswerten (heiße Bauteile, Kurzschluss) auf der RTX 3080
+- [ ] sensorik-ki: UVC-Kamera auswählen (fester/manueller Fokus, manuelle Belichtung, ca. 8 MP, M12 oder C/CS; ADR 0011)
 - [ ] sensorik-ki: Kamerabild auswerten (sichtbare Schäden)
 - [ ] sensorik-ki: Ergebnis gegen das Erfolgskriterium dokumentieren, Baubericht
 
@@ -77,9 +78,18 @@ Erfolgskriterium (Vorschlag): Auf mindestens 5 Platinen mit bekanntem Defekt zei
 - [ ] tisch: Konflikt Lichtrahmen-Stütze mit Arm-Außenmodul lösen (offene Frage 5)
 - [x] sensorik-ki: Makro `light_frame.py` (v2) ins Repo
 - [ ] sensorik-ki: Höhe und Lage des Kameraportals entscheiden (offene Frage 1), Verbinder Stütze/Seitenholm wählen; Tisch jetzt 780 mm, Portal mind. 40 mm höher (ADR 0010)
-- [ ] sensorik-ki: Licht- und Sensorrahmen bauen, Kamera und Wärmebild aus M1 montieren
+- [ ] sensorik-ki: Sensorkopf als Modul auslegen: Aufnahme, USB-Hub, Masse ≤ 300 g (ADR 0011), Schnittstelle eintragen
+- [ ] sensorik-ki: Licht- und Sensorrahmen bauen, Sensorkopf mit Kamera und Wärmebild aus M1 montieren
 - [ ] sensorik-ki: Auswertung aus M1 am Tisch wiederholen
 - [ ] elektronik: Raspberry Pi für Kameras, Verbindung zum Laptop am Tisch
+
+### M4b: 3D-Scan für Ersatzteile, optional (Soll: offen)
+Erfolgskriterium (Vorschlag): Ein Kunststoffteil (z. B. Drehknopf) wird gescannt, in FreeCAD nachkonstruiert,
+gedruckt und passt ohne Nacharbeit. Anwendung A12, ADR 0011.
+- [ ] sensorik-ki: Photogrammetrie mit Sensorkopf-Kamera und Meshroom/COLMAP an einem Testobjekt erproben
+- [ ] sensorik-ki: Drehteller mit Schrittmotor am Raspberry Pi bauen (Durchmesser, Traglast, Lage in Z1)
+- [ ] sensorik-ki: Ablauf Scan → Netz aufräumen → Nachkonstruktion in FreeCAD → Druck dokumentieren, Baubericht
+- [ ] sensorik-ki: Laserlinie für höhere Genauigkeit prüfen; XY-Portal am Lichtrahmen für Platinenscans: Version 1 oder 2?
 
 ### M5: Elektrik Version 1 (Soll: offen)
 - [ ] stromversorgung: Umfang festlegen (Netzteile, Verteilung, Not-Aus ja/nein in Version 1)
@@ -100,3 +110,4 @@ Erfolgskriterium (Vorschlag): Auf mindestens 5 Platinen mit bekanntem Defekt zei
 - [ ] arm1-halter: Prototyp Handgelenk J5/J6 drucken und testen
 - [ ] arm1-halter: J1 und Hubsäule aufbauen, Platine in die Präsentationszone fahren
 - [ ] elektronik: Motortreiber, Geber, ESP32-Belegung, MQTT Pi ↔ ESP32 ↔ Laptop
+- [ ] arm1-halter: Sensorkopf-Aufnahme am Arm, Hand-Auge-Kalibrierung, Schräg- und Nahaufnahmen, 3D-Scan vom Arm (ADR 0011, Stufe 3)
