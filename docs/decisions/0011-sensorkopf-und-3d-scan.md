@@ -22,6 +22,10 @@ Dabei ist geklärt:
    - mechanische Aufnahme (gleiche Platte für Lichtrahmen, Drehteller-Galgen, Portal und Arm),
    - ein USB-Hub im Kopf, eine Leitung zum Rechner,
    - Inhalt: UVC-Kamera (fester/manueller Fokus, manuelle Belichtung, ca. 8 MP, M12- oder C/CS-Objektiv),
+     am Raspberry Pi 5 alternativ die **HQ Camera** (IMX477, 12,3 MP, C/CS) mit C-Mount-Objektiv 8 bis 12 mm
+     über CSI; der Pi nimmt nur auf und streamt, die Auswertung läuft auf dem externen Rechner (ADR 0005),
+     Raspberry Pi 5 mit 4 GB reicht dafür; er sitzt im Alugehäuse am Portal-Querprofil nahe dem Kopf
+     (Kamerakabel 300 mm, Halter `cad/macros/pi5_halter.py`),
      Wärmebildmodul, optional ToF-Sensor nur für Abstand/Kollision, optional Laserlinie für 3D,
    - Masse Ziel ≤ 300 g (Auslegung Nutzlast Arm 1 bleibt 1 kg).
 2. **Stufen, wer den Kopf trägt:**

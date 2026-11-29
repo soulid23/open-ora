@@ -44,6 +44,8 @@ Erfolgskriterium (Vorschlag): Auf mindestens 5 Platinen mit bekanntem Defekt zei
 - [ ] sensorik-ki: Testplatinen mit bekanntem Defekt sammeln und beschreiben
 - [ ] sensorik-ki: Wärmebild auswerten (heiße Bauteile, Kurzschluss) auf der RTX 3080
 - [ ] sensorik-ki: UVC-Kamera auswählen (fester/manueller Fokus, manuelle Belichtung, ca. 8 MP, M12 oder C/CS; ADR 0011)
+- [ ] elektronik: Kamera am Raspberry Pi 5 für den Sensorkopf: Vorschlag HQ Camera (IMX477) mit C-Mount-Objektiv 8 bis 12 mm, wenig Verzeichnung; optional Camera Module 3 Standard (Fokus fest) für den Drehteller; Pi-5-Kamerakabel 300 mm (ADR 0011)
+- [ ] elektronik: Raspberry Pi 5 4 GB im Miuzei-Alugehäuse (PWM-Lüfter, 27-W-Netzteil) auf Oberseite/Rückseite des Portal-Querprofils, 100 bis 150 mm neben dem Sensorkopf; Halter `cad/macros/pi5_halter.py` (Maße der Bodenplatte noch messen), drucken
 - [ ] sensorik-ki: Kamerabild auswerten (sichtbare Schäden)
 - [ ] sensorik-ki: Ergebnis gegen das Erfolgskriterium dokumentieren, Baubericht
 
