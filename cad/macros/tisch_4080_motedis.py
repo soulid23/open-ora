@@ -39,6 +39,7 @@ PLATE_W = W - 2 * PLATE_INSET     # 920
 ESD_MARGIN = 10.0
 # Rack: Standard sind 4 Rackschienen aus Profil 2040 (Motedis), zwischen den Traegern, ohne Holzkasten.
 RACK_MODE = "profil2040"          # "profil2040" | "birke61535" (Kasten aus Birke-Multiplex mit Adam Hall 61535 B 3)
+RACK_CLAD = True                  # Forex-Wand zwischen Rack-Raum und Beinraum (y = Querstrebe-Mitte), nur bei RACK_MODE "profil2040"
 RACK_PITCH = 465.1                # Abstand der Lochmitten 19" (EIA-310)
 RACK_FACE, RACK_DEPTH = 20.0, 40.0   # Profil 2040: Flaeche mit der Nut 20 mm (Geraeteseite), 40 mm tief
 # Rackkasten
@@ -91,7 +92,7 @@ print("Motedis-STEP gefunden:" if ECHT else "Motedis-STEP fehlen, Quader-Modell:
 
 parts = {}      # Name -> dict(shape, kind, group)
 groups = {}
-COL = {"8080": (0.93, 0.55, 0.17), "4080": (0.95, 0.70, 0.25), "4040": (0.76, 0.78, 0.80),
+COL = {"8080": (0.93, 0.55, 0.17), "4080": (0.76, 0.78, 0.80), "4040": (0.76, 0.78, 0.80),
        "winkel": (0.30, 0.30, 0.33), "platte": (0.55, 0.40, 0.25), "esd": (0.20, 0.45, 0.75),
        "kasten": (0.85, 0.72, 0.52), "schiene": (0.10, 0.10, 0.10), "forex": (0.09, 0.09, 0.11),
        "fuss": (0.1, 0.1, 0.1), "2040": (0.70, 0.74, 0.80), "nut": (0.85, 0.60, 0.10), "geraet": (0.18, 0.18, 0.20)}
@@ -246,7 +247,11 @@ def knee(name, wall, hp, sh):
     L = ((e2[0] - e1[0]) ** 2 + (e2[1] - e1[1]) ** 2) ** 0.5
     p1 = to3(*e1) + nrm * (P / 2)
     ax = to3(*e2) + nrm * (P / 2) - p1; ax.normalize()
-    s = Part.makeBox(P, P, L, V(-P / 2, -P / 2, 0))
+    if ECHT:                      # echter Motedis-Querschnitt 40x40L (Profil ist in 4 Richtungen gleich, Drehlage egal)
+        s = SEC["4040"].extrude(V(0, 0, L))
+        s.translate(V(-P / 2, -P / 2, 0))
+    else:
+        s = Part.makeBox(P, P, L, V(-P / 2, -P / 2, 0))
     s.Placement = App.Placement(p1, App.Rotation(V(0, 0, 1), ax))
     add(name, s, "4040", "Rahmen"); parts[name]["L"] = L
     knees.append(L)
@@ -336,6 +341,26 @@ add("ESD_Matte", Part.makeBox(PLATE_W - 2 * ESD_MARGIN, PLATE_W - 2 * ESD_MARGIN
                               V(PLATE_INSET + ESD_MARGIN, PLATE_INSET + ESD_MARGIN, Z_UP1 + PLATE)), "esd", "Platte", transp=40)
 
 # ---------------- Rack ----------------
+def profil2040(L):
+    """Profil 20x40 I-Typ Nut 6, VEREINFACHTER Querschnitt (Nut 6 mm, Lippe 2 mm, Hohlraum 11 x 4,2 mm, zwei Kernbohrungen
+    4,2 mm), bis ein Motedis-STEP vorliegt. Achse z, Querschnitt 20 (x) x 40 (y), Ursprung an einer Ecke."""
+    sh = Part.makeBox(20.0, 40.0, L, V(0, 0, 0))
+    cut = []
+    def slot(cx, cy, nx, ny):                       # Nutmitte (cx, cy) auf der Aussenflaeche, Normale (nx, ny) nach aussen
+        for w, d0, d1 in ((6.0, -0.01, 2.0), (11.0, 2.0, 6.2)):     # Oeffnung (Lippe), dann Hohlraum; Tiefe d0..d1 ab Aussenflaeche
+            if nx == 0:
+                cut.append(Part.makeBox(w, d1 - d0, L + 2, V(cx - w / 2, (cy - d1) if ny > 0 else (cy + d0), -1)))
+            else:
+                cut.append(Part.makeBox(d1 - d0, w, L + 2, V((cx - d1) if nx > 0 else (cx + d0), cy - w / 2, -1)))
+    slot(10.0, 0.0, 0, -1); slot(10.0, 40.0, 0, 1)          # 20-mm-Flaechen: je eine Nut
+    for yy in (10.0, 30.0):                                  # 40-mm-Flaechen: je zwei Nuten
+        slot(0.0, yy, -1, 0); slot(20.0, yy, 1, 0)
+    for yy in (10.0, 30.0):
+        cut.append(Part.makeCylinder(2.1, L + 2, V(10.0, yy, -1)))
+    for c in cut:
+        sh = sh.cut(c)
+    return sh
+
 xin0, xin1 = W / 2 - BOX_IN / 2, W / 2 + BOX_IN / 2      # 255 / 745 (nur Birke-Kasten)
 z_r = Z_LOW1 + (RACK_CLEAR - RAIL_L) / 2
 if RACK_MODE == "birke61535":
@@ -372,7 +397,7 @@ else:
     xr0 = W / 2 + RACK_PITCH / 2 - RACK_FACE / 2          # rechte Schiene, Aussenkante
     for nm_, xr_, y0_ in (("Schiene_hinten_links", xl0, D - RACK_DEPTH), ("Schiene_hinten_rechts", xr0, D - RACK_DEPTH),
                           ("Schiene_innen_links", xl0, MID_Y - P / 2), ("Schiene_innen_rechts", xr0, MID_Y - P / 2)):
-        add(nm_, Part.makeBox(RACK_FACE, RACK_DEPTH, RACK_CLEAR, V(xr_, y0_, Z_LOW1)), "2040", "Rack")
+        add(nm_, profil2040(RACK_CLEAR).translated(V(xr_, y0_, Z_LOW1)), "2040", "Rack")
         parts[nm_]["L"] = RACK_CLEAR
     TRAY_Y0 = MID_Y + P / 2                                # Lochebene der inneren Schienen = Rueckseite der Querstrebe
     FX_L_END, FX_R_START = xl0 - 1.0, xr0 + RACK_FACE + 1.0
@@ -399,6 +424,30 @@ for side, (xa, xb) in (("links", (P - SLOT_INS, FX_L_END)), ("rechts", (FX_R_STA
     cx = xa - 2 if side == "links" else xb - NOTCH - 2
     s = s.cut(Part.makeBox(NOTCH + 4, FOREX_T + 2, NOTCH, V(cx, ym - FOREX_T / 2 - 1, zf1 - NOTCH)))
     add("Forex_Rueck_%s" % side, s, "forex", "Forex"); forex.append(("Forex_Rueck_%s" % side, xb - xa, zf1 - zf0))
+
+# Forex-Wand zwischen Rack-Raum und Beinraum: Ebene y = MID_Y, in den Nuten von Querstrebe oben (4040) und unten (4040).
+# Drei Stuecke, weil die Rackschienen (y 600..640) die Ebene kreuzen; aussen stoesst sie an die Seitenholme.
+if RACK_MODE != "birke61535" and RACK_CLAD:
+    yq = MID_Y
+    for side, xa, xb in (("links", P, xl0 - 1.0), ("mitte", xl0 + RACK_FACE + 1.0, xr0 - 1.0), ("rechts", xr0 + RACK_FACE + 1.0, W - P)):
+        s = Part.makeBox(xb - xa, FOREX_T, zf1 - zf0, V(xa, yq - FOREX_T / 2, zf0))
+        if side == "links":        # oben liegt hier der 4080-Seitenholm (x < 80): Oberkante auf Rahmenunterkante kuerzen
+            s = s.cut(Part.makeBox(T + 1 - (xa - 1), FOREX_T + 2, zf1 - Z_UP0 + 1, V(xa - 1, yq - FOREX_T / 2 - 1, Z_UP0)))
+        if side == "rechts":
+            s = s.cut(Part.makeBox((xb + 1) - (W - T - 1), FOREX_T + 2, zf1 - Z_UP0 + 1, V(W - T - 1, yq - FOREX_T / 2 - 1, Z_UP0)))
+        add("Forex_Rack_%s" % side, s, "forex", "Forex"); forex.append(("Forex_Rack_%s" % side, xb - xa, zf1 - zf0))
+
+# Boden unter dem Rackbereich (Beruehrungsschutz von unten): waagerechte Platte auf halber Hoehe der unteren Traeger,
+# steckt 8 mm in der Rueckseiten-Nut der Querstrebe unten (y = 640) und der Vorderseiten-Nut von X_unten_hinten (y = 960).
+if RACK_MODE != "birke61535" and RACK_CLAD:
+    ya, yb = MID_Y + P / 2 - SLOT_INS, D - P + SLOT_INS
+    zb = Z_LOW0 + P / 2 - FOREX_T / 2
+    s = Part.makeBox(W - 2 * P, yb - ya, FOREX_T, V(P, ya, zb))
+    for xn in (P - 1.0, W - P - 37.0):                    # vordere Ecken fuer die Winkel der unteren Querstrebe ausklinken
+        s = s.cut(Part.makeBox(38.0, 49.0, FOREX_T + 2, V(xn, ya - 1.0, zb - 1)))   # inkl. Nut der Querstrebe: dort sitzt der Zentriersteg des Winkels
+    add("Forex_Rack_boden", s, "forex", "Forex"); forex.append(("Forex_Rack_boden", W - 2 * P, yb - ya))
+# Blindblende fuer das freie Rack-Fach HE 2 (Beruehrungsschutz)
+add("Geraet_U2_Blindblende", Part.makeBox(484, 1.5, 44.3, V(W / 2 - 242, D, z_r + 44.55)), "geraet", "Rackkasten")
 
 doc.recompute()
 
@@ -510,12 +559,14 @@ if RACK_MODE == "birke61535":
     ]
 else:
     rows += [
-        [0, "Aluprofil 20x40 (Nut 6?), Zuschnitt %.1f mm" % RACK_CLEAR, "Motedis, Typ und Nutbreite klaeren", 4, "Stk", "Rackschienen: Flaeche 20 mm mit der Nut zur Geraeteseite, Nutmitte auf x = 267,5 / 732,5; 2 hinten (y = %.0f), 2 innen (Flaeche bei y = %.0f)" % (D, MID_Y + P / 2)],
-        [0, "Winkel fuer 20er Profil (Nut 6?)", "Motedis, passend zu 20x40 klaeren", 16, "Stk", "4 je Schiene (2 oben, 2 unten) an die Traeger; Typ, Lage und Schrauben noch festlegen (Platzhalter, nicht im CAD)"],
-        [0, "Nutenstein M5 (Nut 6?) + Schraube M5 fuer Rackohren", "Motedis, Nutbreite klaeren", 16, "Satz", "4 je HE-Geraet, Reserve; M5 im 6,5-mm-Ohrloch mit Spiel, M6 nur bei 8-mm-Nut; Federnutenstein bevorzugen (Position halten)"],
+        [0, "Aluprofil 20x40 I-Typ Nut 6, Zuschnitt %.1f mm" % RACK_CLEAR, "Motedis, Artikel im Shop waehlen", 4, "Stk", "Rackschienen: Flaeche 20 mm mit der Nut zur Geraeteseite, Nutmitte auf x = 267,5 / 732,5; 2 hinten (y = %.0f), 2 innen (Flaeche bei y = %.0f)" % (D, MID_Y + P / 2)],
+        [0, "Winkel fuer 20er Profil I-Typ Nut 6", "Motedis, passend zu 20x40 klaeren", 16, "Stk", "4 je Schiene (2 oben, 2 unten) an die Traeger; Typ, Lage und Schrauben noch festlegen (Platzhalter, nicht im CAD)"],
+        [0, "Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel)", "S6ISMONM6G", 16, "Stk", "fuer die Rackschrauben M6 (4 je HE-Geraet, Reserve); Kugel haelt den Stein in Position; 100er-Pack. Dass der M6-Schaft durch die 6-mm-Nut passt, laut Zeichnung S6ISMONM6G pruefen"],
+        [0, "Rackschraube M6 mit Scheibe", "(Vorschlag)", 16, "Stk", "je Nutenstein"],
+        [0, "19\" Blindblende 1 HE", "(Adam Hall 19\" Parts, Typ waehlen)", 1, "Stk", "freies Fach HE 2 hinten, Beruehrungsschutz"],
     ]
 for nm_, ln, h in forex:
-    rows.append([0, "Forex classic 5 mm, Zuschnitt %.1f x %.1f mm" % (ln, h), "(Vorschlag)", 1, "Stk", "%s, obere Ecken %d x %d ausklinken" % (nm_, NOTCH, NOTCH)])
+    rows.append([0, "Forex classic 5 mm, Zuschnitt %.1f x %.1f mm" % (ln, h), "(Vorschlag)", 1, "Stk", ("%s, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken" % nm_) if nm_ == "Forex_Rack_boden" else ("%s, Wand y = %.0f in den Nuten der Querstrebe oben/unten" % (nm_, MID_Y)) if nm_.startswith("Forex_Rack_") else ("%s, obere Ecken %d x %d ausklinken" % (nm_, NOTCH, NOTCH))])
 for i, r in enumerate(rows[1:], 1):
     r[0] = i
 bom = os.path.join(REPO, "bom", "tisch_4080_motedis_bom.csv")

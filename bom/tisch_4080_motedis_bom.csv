@@ -18,10 +18,16 @@ Pos;Artikel;Artikelnr;Menge;Einheit;Bemerkung
 17;Senkschraube DIN 7991 M6x25;DIN 7991 M6x25;29;Stk;Laenge an der ersten Bohrung pruefen
 18;Nutenstein mit Steg I-Typ Nut 8 M6;S8ISMONM6;29;Stk;"zu den Plattenschrauben; 100er-Pack"
 19;ESD-Matte 900 x 900 mm;(Vorschlag);1;Stk;mit 1-MOhm-Erdungsleitung
-20;Aluprofil 20x40 (Nut 6?), Zuschnitt 134.4 mm;Motedis, Typ und Nutbreite klaeren;4;Stk;"Rackschienen: Flaeche 20 mm mit der Nut zur Geraeteseite, Nutmitte auf x = 267,5 / 732,5; 2 hinten (y = 1000), 2 innen (Flaeche bei y = 640)"
-21;Winkel fuer 20er Profil (Nut 6?);Motedis, passend zu 20x40 klaeren;16;Stk;"4 je Schiene (2 oben, 2 unten) an die Traeger; Typ, Lage und Schrauben noch festlegen (Platzhalter, nicht im CAD)"
-22;Nutenstein M5 (Nut 6?) + Schraube M5 fuer Rackohren;Motedis, Nutbreite klaeren;16;Satz;"4 je HE-Geraet, Reserve; M5 im 6,5-mm-Ohrloch mit Spiel, M6 nur bei 8-mm-Nut; Federnutenstein bevorzugen (Position halten)"
-23;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;Forex_Seite_links, obere Ecken 52 x 52 ausklinken
-24;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;Forex_Seite_rechts, obere Ecken 52 x 52 ausklinken
-25;Forex classic 5 mm, Zuschnitt 224.4 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rueck_links, obere Ecken 52 x 52 ausklinken
-26;Forex classic 5 mm, Zuschnitt 224.5 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rueck_rechts, obere Ecken 52 x 52 ausklinken
+20;Aluprofil 20x40 I-Typ Nut 6, Zuschnitt 134.4 mm;Motedis, Artikel im Shop waehlen;4;Stk;"Rackschienen: Flaeche 20 mm mit der Nut zur Geraeteseite, Nutmitte auf x = 267,5 / 732,5; 2 hinten (y = 1000), 2 innen (Flaeche bei y = 640)"
+21;Winkel fuer 20er Profil I-Typ Nut 6;Motedis, passend zu 20x40 klaeren;16;Stk;"4 je Schiene (2 oben, 2 unten) an die Traeger; Typ, Lage und Schrauben noch festlegen (Platzhalter, nicht im CAD)"
+22;Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel);S6ISMONM6G;16;Stk;"fuer die Rackschrauben M6 (4 je HE-Geraet, Reserve); Kugel haelt den Stein in Position; 100er-Pack. Dass der M6-Schaft durch die 6-mm-Nut passt, laut Zeichnung S6ISMONM6G pruefen"
+23;Rackschraube M6 mit Scheibe;(Vorschlag);16;Stk;je Nutenstein
+24;"19"" Blindblende 1 HE";"(Adam Hall 19"" Parts, Typ waehlen)";1;Stk;freies Fach HE 2 hinten, Beruehrungsschutz
+25;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;Forex_Seite_links, obere Ecken 52 x 52 ausklinken
+26;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;Forex_Seite_rechts, obere Ecken 52 x 52 ausklinken
+27;Forex classic 5 mm, Zuschnitt 224.4 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rueck_links, obere Ecken 52 x 52 ausklinken
+28;Forex classic 5 mm, Zuschnitt 224.5 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rueck_rechts, obere Ecken 52 x 52 ausklinken
+29;Forex classic 5 mm, Zuschnitt 216.4 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_links, Wand y = 620 in den Nuten der Querstrebe oben/unten
+30;Forex classic 5 mm, Zuschnitt 443.1 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_mitte, Wand y = 620 in den Nuten der Querstrebe oben/unten
+31;Forex classic 5 mm, Zuschnitt 216.5 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_rechts, Wand y = 620 in den Nuten der Querstrebe oben/unten
+32;Forex classic 5 mm, Zuschnitt 920.0 x 336.0 mm;(Vorschlag);1;Stk;Forex_Rack_boden, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken
