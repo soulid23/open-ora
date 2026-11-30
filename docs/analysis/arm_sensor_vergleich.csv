@@ -1,0 +1,13 @@
+Stufe;Fuss;Saeule;Antrieb J1;Antrieb J2;Glieder;gesamt_um_N;f_Hz;t_ohne_s;t_IS_s
+S1 Bruecke, Glieder 4040, J1/J2 1:20, GT2 6 mm;0.9;2.9;342.7;1265.3;2.9;1614.7;3;7.28;2.63
+S2 + Uebersetzung 1:30;0.9;2.9;152.3;562.3;2.9;721.4;4;4.86;1.76
+S3 + Riemen AT5 16 mm Stahlcord;0.9;2.9;9.6;20.3;2.9;36.6;19;1.10;0.40
+S4 + Glied Rechteckrohr, Saeule 8080;0.9;0.3;9.6;20.3;0.4;31.4;20;1.04;0.38
+S5 + aktive Daempfung (Regelung ueber Abtriebsgeber);0.9;0.3;9.6;20.3;0.4;31.4;20;0.39;0.16
+S6 + Klemmung J1/J2 bei der Aufnahme;0.9;0.3;2.6;3.4;0.4;7.6;41;0.19;0.08
+Alt. zu S3: Schnecke an J1/J2, J2-Motor am Ellbogen;0.9;0.3;8.6;11.2;0.4;21.5;23;0.91;0.33
+Nur Riemen-Vergleich: S2 mit HTD 3M 15 mm;0.9;2.9;28.5;92.1;2.9;127.3;10;2.04;0.74
+G1 Zahnrad 1:30, Glieder PETG, Stahlrad J2 (1,5 kg Ellbogen);0.9;0.3;7.1;9.4;4.8;22.4;19;1.07;0.39
+G2 wie G1, Glieder PA-CF;0.9;0.3;7.1;9.4;1.6;19.2;21;0.99;0.36
+G3 wie G2, leichtes J2-Rad (0,8 kg Ellbogen);0.9;0.3;7.1;9.4;1.6;19.2;23;0.91;0.33
+G4 wie G3 + Klemmung J1/J2 bei der Aufnahme;0.9;0.3;2.6;3.4;1.6;8.8;34;0.61;0.22

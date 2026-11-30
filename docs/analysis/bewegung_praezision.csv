@@ -1,0 +1,5 @@
+Konzept;Abdeckung_%;Neigung_0_%;Neigung_30_%;Neigung_45_%;Neigung_60_%;Neigung_75_%;statisch_um;wiederholung_um;IMU_Grenze_um;Wartezeit_s;Lage_ohne_Marken_um;Lage_mit_Marken_um
+SCARA (Bruecke, 300+300);94;100;95;94;93;93;15.7;15;0.97;0.53;59;6.3
+Sensorbogen + XY-Kreuztisch;76;100;75;75;76;76;2.5;6;0.14;0.20;55;6.3
+Portal XYZ + RCM-Kopf bis 60 Grad;76;100;100;100;100;0;3.8;8;0.24;0.27;56;6.3
+Portal XYZ + RCM-Kopf bis 75 Grad;99;100;100;100;100;98;4.2;8;0.27;0.28;56;6.3

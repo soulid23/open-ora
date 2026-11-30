@@ -1,0 +1,21 @@
+Pos;Artikel;Spezifikation;Menge;Einheit;Bemerkung
+1;Stirnrad Stahl, Modul 1,5, 15 Zaehne;Zahnbreite 15, Bohrung 5 (Motorwelle);1;Stk;J1 Stufe 1
+2;Stirnrad Stahl, Modul 1,5, 60 Zaehne;Zahnbreite 15, Bohrung 10;1;Stk;J1 Stufe 1
+3;Stirnrad Stahl, Modul 1,5, 16 Zaehne;Zahnbreite 15, Bohrung 10;1;Stk;J1 Stufe 2
+4;Stirnrad Stahl, Modul 1,5, 120 Zaehne, spielarm;Zahnbreite 15, Nabe an die Saeule;1;Stk;"J1 Stufe 2; verspannt (geteiltes Rad mit Feder) oder Vorspannung"
+5;Stirnrad Stahl, Modul 1, 15 Zaehne;Zahnbreite 12, Bohrung 5;1;Stk;J2 Stufe 1
+6;Stirnrad Stahl, Modul 1, 60 Zaehne;Zahnbreite 12, Bohrung 10;1;Stk;J2 Stufe 1
+7;Stirnrad Stahl, Modul 1, 16 Zaehne;Zahnbreite 12, Bohrung 10;1;Stk;J2 Stufe 2
+8;Stirnrad Stahl, Modul 1, 120 Zaehne, spielarm;Zahnbreite 12, Bohrung 30;1;Stk;"J2 Stufe 2; verspannt oder Vorspannung"
+9;Rillenkugellager 6000-2RS;10 x 26 x 8;4;Stk;Zwischenwellen J1 und J2
+10;Rillenkugellager 6006-2RS;30 x 55 x 13;2;Stk;Ellbogen J2, angestellt
+11;Rillenkugellager 6010-2RS (oder Vierpunktlager);50 x 80 x 16;2;Stk;J1 Saeule, Abstand >= 80 mm
+12;Welle Silberstahl h9;Durchmesser 10, Laenge ca. 60;2;Stk;Zwischenwellen
+13;Hohlwelle Stahl;30 x 25, Laenge ca. 140;1;Stk;Ellbogen, Kabel durch die Welle
+14;Schrittmotor NEMA17, 60 mm;Haltemoment ca. 0,65 Nm;1;Stk;J1
+15;Schrittmotor NEMA17, 48 mm;Haltemoment ca. 0,45 Nm;1;Stk;J2, kopfueber am Ellbogen
+16;Absolutgeber am Abtrieb;z. B. Magnet-Encoder 14 Bit;2;Stk;J1, J2: Spiel und Position messen
+17;Druckteil Oberarm;PETG oder PA-CF, 100 x 60, Wand 4, Rippen;1;Stk;Lagersitze nachbearbeiten oder Alu-Einsatz
+18;Druckteil Unterarm;PETG oder PA-CF, 100 x 60, Wand 4, Rippen;1;Stk;
+19;Druckteil Getriebekasten J1;PETG/ASA/PA-CF, Lagersitze mit Passung;1;Stk;Achsabstand pruefen, ggf. Alu-Lagerplatte
+20;Druckteil Getriebekasten J2;PETG/ASA/PA-CF;1;Stk;
