@@ -6,7 +6,7 @@ Druckteil (PETG oder ASA). Die Bodenplatte des Gehäuses liegt in einer flachen 
 beiden Längsseiten von je zwei Rasthaken gehalten. Die Haken greifen nur über die Kante der Bodenplatte,
 alle Anschlüsse bleiben frei. Befestigung am Profil mit 2 x DIN 7991 M6x12 (Senkkopf, bündig unter dem
 Gehäuse) und 2 x Nutenstein M6 (z. B. Motedis S8ISMONM6). Eine Leiste auf der Rückseite greift in die
-Nutöffnung. Zwei Laschen für Kabelbinder führen das Kamera-Flachbandkabel.
+Nutöffnung (optional, Standard aus: flache Rückseite druckt ohne Stützen). Zwei Laschen für Kabelbinder führen das Kamera-Flachbandkabel.
 
 !!! Die Werte unter "Gehäuse messen" sind Annahmen und müssen am echten Gehäuse gemessen werden. !!!
 
@@ -32,6 +32,7 @@ HAKEN_B = 12.0        # Breite je Haken
 HAKEN_NASE = 1.2      # Überstand der Nase über die Bodenplatte
 HAKEN_POS = (-25.0, 25.0)  # Lage der Haken entlang der Längsseite (von der Mitte)
 
+LEISTE = False        # Ausrichtleiste auf der Rückseite; aus: flache Rückseite, druckt ohne Stützen (2 M6 in einer Nut richten aus)
 NUT_OEFFNUNG = 8.0
 LEISTE_B = NUT_OEFFNUNG - 0.4
 LEISTE_H = 2.0
@@ -67,8 +68,9 @@ for sy in (-1, 1):
         nase = Part.makeBox(HAKEN_B, HAKEN_NASE, min(FREI_UEBER, 1.6), App.Vector(hx - HAKEN_B / 2, ny, ZK + 0.2))
         koerper = koerper.fuse(steg).fuse(nase)
 
-# Ausrichtleiste auf der Rückseite
-koerper = koerper.fuse(Part.makeBox(AL - 10, LEISTE_B, LEISTE_H, App.Vector(-(AL - 10) / 2, -LEISTE_B / 2, -LEISTE_H)))
+# Ausrichtleiste auf der Rückseite (optional)
+if LEISTE:
+    koerper = koerper.fuse(Part.makeBox(AL - 10, LEISTE_B, LEISTE_H, App.Vector(-(AL - 10) / 2, -LEISTE_B / 2, -LEISTE_H)))
 
 # M6-Senklöcher
 for x in (-M6_ABSTAND / 2, M6_ABSTAND / 2):
