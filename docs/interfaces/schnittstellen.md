@@ -36,7 +36,9 @@ Nur belegte Werte eintragen, alles andere als "offen" markieren.
 ## Elektrik
 | Parameter | Wert | Einheit | Quelle/Entscheidung | betrifft | Stand |
 |---|---|---|---|---|---|
-| ESD: Ableitwiderstand Arbeitsfläche gegen Erde | < 1 · 10⁹ (Norm), Matte über 1 MΩ an PE | Ω | DIN EN IEC 61340-5-1, SAFETY.md | Tisch, Sicherheit | vorgeschlagen |
+| ESD: Ableitwiderstand Arbeitsfläche gegen Erde | < 1 · 10⁹ (Norm), Matte über 1 MΩ an PE | Ω | DIN EN IEC 61340-5-1:2025-06, SAFETY.md | Tisch, Sicherheit | vorgeschlagen |
+| ESD: Zielwert Arbeitsfläche gegen Erde (mit Reserve) | 1 · 10⁶ bis 1 · 10⁸, Messung nach IEC 61340-2-3 bei Abnahme und nach jedem Plattenwechsel | Ω | normen.md N09 | Tisch, Sicherheit | vorgeschlagen |
+| Oberflächentemperatur Forex und berührbare Teile | ≤ 50 (Forex erweicht ab ca. 70 bis 80) | °C | normen.md N18, ADR 0006 | Tisch, Stromversorgung, Sicherheit | vorgeschlagen |
 
 ## Daten und Protokolle
 | Parameter | Wert | Einheit | Quelle/Entscheidung | betrifft | Stand |

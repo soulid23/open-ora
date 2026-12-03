@@ -55,7 +55,8 @@ geeignetem Prüfgerät, mindestens:
 - Funktion von RCD und Not-Aus
 
 Die Messwerte und Grenzwerte richten sich nach den jeweils gültigen Normen (z. B. DIN VDE 0100-600,
-DIN VDE 0701-0702, DIN EN 61010-1 für Labor- und Messgeräte). Die Fachkraft legt das fest.
+DIN EN 50678 (VDE 0701) und DIN EN 50699 (VDE 0702), die DIN VDE 0701-0702 ersetzen, DIN EN 61010-1 für Labor- und
+Messgeräte). Die Fachkraft legt das fest. Übersicht aller Vorgaben: `docs/normen.md`.
 Das Prüfprotokoll gehört **nicht** ins öffentliche Repo, sondern in die persönliche Ablage
 (z. B. Nextcloud-Ordner `open-ora-assets/pruefprotokolle`).
 

@@ -99,7 +99,7 @@ gedruckt und passt ohne Nacharbeit. Anwendung A12, ADR 0011.
 - [ ] sicherheit: Abnahme der Netzseite durch Elektrofachkraft, Prüfprotokoll
 
 ### Q: Normen und Nachweise, laufend (Soll: offen)
-- [ ] sicherheit: Normenlandkarte `docs/normen.md` anlegen (Anforderung, Grenzwert, Zielwert, Nachweis)
+- [x] sicherheit: Normenlandkarte `docs/normen.md` anlegen (Anforderung, Grenzwert, Zielwert, Nachweis)
 - [ ] sicherheit: Normenlandkarte mit einer Fachstelle abgleichen (offene Frage 7)
 
 ## Meilensteine Version 2
