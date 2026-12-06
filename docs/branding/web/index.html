@@ -62,6 +62,9 @@
 
   .shot { margin: 0 0 32px; background: #1F1F1F; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .shot img { display: block; width: 100%; max-width: 668px; height: auto; margin: 0 auto; }
+  .shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0 0 32px; }
+  .shots2 .shot { margin: 0; }
+  @media (max-width: 700px) { .shots2 { grid-template-columns: 1fr; } }
   .shot figcaption { padding: 12px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   .status { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .status li { display: flex; gap: 14px; align-items: baseline; padding: 14px 18px; background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; }
@@ -155,14 +158,25 @@
       <h2>Aktueller Stand</h2>
       <p class="sub">Das Projekt ist in einer frühen Phase. Alles wird parametrisch in FreeCAD konstruiert und Schritt für Schritt auf GitHub dokumentiert.</p>
       <figure class="shot">
-        <img src="/open-ora-tisch.png" alt="FreeCAD-Modell des open-ora Tischs: Alu-Rahmen mit Eckstreben, oberer Rahmen 40 × 80, verschraubte Platte mit ESD-Matte" width="668" height="466" loading="lazy">
-        <figcaption>Tisch, leichte Ausführung mit oberem Rahmen 40 × 80 (FreeCAD-Modell, Stand November 2026)</figcaption>
+        <img src="/images/open-ora-tisch.png" alt="FreeCAD-Modell des open-ora Tischs von vorn: Alu-Rahmen aus Nutprofilen mit Eckstreben, oberer Rahmen 80 × 80, verschraubte Platte mit ESD-Matte, Sitzplatz vorn frei" width="668" height="635" loading="lazy">
+        <figcaption>Tisch, schwere Ausführung mit oberem Rahmen 80 × 80, von vorn (FreeCAD-Modell, Stand Dezember 2026)</figcaption>
       </figure>
+      <div class="shots2">
+        <figure class="shot">
+          <img src="/images/open-ora-tisch-hinten.png" alt="FreeCAD-Modell des open-ora Tischs von hinten: 19-Zoll-Rack unter der Platte mit Berührungsschutz" width="668" height="533" loading="lazy">
+          <figcaption>Von hinten: 19"-Rack mit 3 Höheneinheiten unter der Platte</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/images/open-ora-tisch-seite.png" alt="FreeCAD-Modell des open-ora Tischs von der Seite: Beine, Eckstreben und Bodenstreben" width="640" height="507" loading="lazy">
+          <figcaption>Von der Seite: oberer Rahmen 80 × 80, Eckstreben und Bodenstreben für die Steifigkeit</figcaption>
+        </figure>
+      </div>
       <ul class="status">
-        <li><span class="tag done">konstruiert</span><span>Tisch 1 × 1 m, Arbeitshöhe 780 mm, in zwei Ausführungen: leicht (oberer Rahmen 40 × 80) und schwer (80 × 80, z.&nbsp;B. für einen 3D-Drucker). Feste Querstrebe, 19"-Rackkasten hinten, verschraubte Siebdruckplatte mit ESD-Matte, Sitzplatz vorn frei</span></li>
+        <li><span class="tag done">konstruiert</span><span>Tisch 1 × 1 m, Arbeitshöhe 780 mm, als erstes in der schweren Ausführung mit oberem Rahmen 80 × 80 für Präzision und schwere Geräte; eine leichte Ausführung (40 × 80) gibt es als Alternative. Feste Querstrebe, 19"-Rack hinten mit Berührungsschutz, verschraubte Siebdruckplatte mit ESD-Matte, Sitzplatz vorn frei</span></li>
         <li><span class="tag done">konstruiert</span><span>Licht- und Sensorrahmen mit LED-Panel und Kameraschiene</span></li>
         <li><span class="tag">in Arbeit</span><span>KI-Test: Kamera, Wärmebild und lokales Bildmodell an Platinen mit bekanntem Fehler</span></li>
         <li><span class="tag">geplant</span><span>Elektronik (ESP32 / Raspberry Pi), Module für Drucker, Trockner und Schubladen, Verbindung mehrerer Tische</span></li>
+        <li><span class="tag">geplant</span><span>Sensorarm, der Kamera und Wärmebild über die Platine führt: drei Bauarten sind durchgerechnet</span></li>
         <li><span class="tag">Version 2</span><span>Halter-Arm und Prober-Arm</span></li>
       </ul>
     </div>

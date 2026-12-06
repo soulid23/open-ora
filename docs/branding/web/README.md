@@ -53,10 +53,15 @@ Auf den Server (Hetzner, Webroot) kommen:
 /.htaccess
 /open-ora-logo-hell.svg
 /open-ora-favicon.svg
-/open-ora-tisch.png                (Bild Tisch, liegt hier in web/; alte Datei open-ora-tisch-v1.png vom Server löschen)
+/images/open-ora-tisch.png         (Bild Tisch von vorn, liegt hier in web/images/)
+/images/open-ora-tisch-hinten.png  (Bild Tisch von hinten)
+/images/open-ora-tisch-seite.png   (Bild Tisch von der Seite)
 /fonts/SpaceGrotesk-Medium.ttf     (aus docs/branding/fonts/)
 /fonts/SpaceGrotesk-SemiBold.ttf   (aus docs/branding/fonts/)
 ```
+
+Die Tischbilder erzeugt `cad/macros/tisch_8080_motedis.py` (FreeCAD, schwere Ausführung); Ansichten vorn, hinten, Seite auf Hintergrund #1F1F1F, 1336 px breit.
+Alte Dateien `open-ora-tisch-v1.png` und `open-ora-tisch.png` im Webroot vom Server löschen (Bilder liegen jetzt in `/images/`).
 
 Keine Google Fonts, keine Cookies, keine externen Inhalte (Datenschutz). Impressum und
 Datenschutz stehen unten in `index.html`.

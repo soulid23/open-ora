@@ -252,7 +252,9 @@ def knee(name, wall, hp, sh):
         s.translate(V(-P / 2, -P / 2, 0))
     else:
         s = Part.makeBox(P, P, L, V(-P / 2, -P / 2, 0))
-    s.Placement = App.Placement(p1, App.Rotation(V(0, 0, 1), ax))
+    # Placement multiplizieren statt ersetzen: sonst geht die Zentrierung (translate) des echten Querschnitts verloren
+    # und die Eckstrebe sitzt um eine halbe Profilbreite (20 mm) versetzt (Fehler bis 06.12.2026)
+    s.Placement = App.Placement(p1, App.Rotation(V(0, 0, 1), ax)).multiply(s.Placement)
     add(name, s, "4040", "Rahmen"); parts[name]["L"] = L
     knees.append(L)
     # Verbinder 4040-45 (Platzhalter-Keil wie v12)
