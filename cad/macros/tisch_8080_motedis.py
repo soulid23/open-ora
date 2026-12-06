@@ -410,6 +410,45 @@ add("Geraet_U1_Auszug_87556", Part.makeBox(484, 1.6, 44.5, V(W / 2 - 242, D, z_r
 add("Geraet_U3_D12_872215", Part.makeBox(484, 1.5, 44.5, V(W / 2 - 242, D, z_r + 2 * 44.45)), "geraet", "Rackkasten")
 
 # ---------------- Forex (in der 8-mm-Nut, wie v12, neue Ausklinkungen) ----------------
+# Logo auf den Forex-Platten: Druckschicht auf der Aussenseite, Umrisse aus docs/branding/forex_layout.json
+# (gleiche Daten wie die Druckvorlagen forex-seite/forex-hinten.svg und frame_4040.py)
+LOGO_LAYOUT = os.path.join(REPO, "docs", "branding", "forex_layout.json")
+PRINT_T = 0.1
+LOGO_COL = {"ink": (0.957, 0.949, 0.933), "url": (0.957, 0.949, 0.933), "tag": (0.788, 0.776, 0.753), "accent": (0.910, 0.455, 0.231)}
+logos = []
+def forex_logo(name, kind, centre, xt, yt, zt, w, h):
+    import json
+    if not os.path.exists(LOGO_LAYOUT):
+        print("Logo-Layout fehlt:", LOGO_LAYOUT)
+        return
+    with open(LOGO_LAYOUT, encoding="utf-8") as f_:
+        lay = json.load(f_)[kind]
+    k = min(w / lay["w"], h / lay["h"])
+    m = App.Matrix(xt.x, yt.x, zt.x, centre.x, xt.y, yt.y, zt.y, centre.y, xt.z, yt.z, zt.z, centre.z, 0, 0, 0, 1)
+    layers = {}
+    for fc_ in lay["faces"]:
+        wires = []
+        for loop in fc_["loops"]:
+            pts = [V((x - lay["w"] / 2) * k, (y - lay["h"] / 2) * k, 0) for x, y in loop]
+            wires.append(Part.makePolygon(pts + [pts[0]]))
+        try:
+            face_ = Part.makeFace(wires, "Part::FaceMakerBullseye")
+        except Exception as e:
+            print("Logo-Flaeche uebersprungen:", e)
+            continue
+        face_.transformShape(m)
+        layers.setdefault(fc_["color"], []).append(face_.extrude(zt * PRINT_T))
+    for col, sols in layers.items():
+        o = add("%s_Druck_%s" % (name, col), Part.makeCompound(sols), "forex", "Forex", check=False)
+        try:
+            c_ = LOGO_COL.get(col, LOGO_COL["ink"])
+            o.ViewObject.ShapeColor = c_
+            o.ViewObject.LineColor = c_
+            o.ViewObject.PointColor = c_
+        except Exception:
+            pass
+    logos.append(name)
+
 zf0, zf1 = Z_LOW1 - SLOT_INS, Z_UP0 + SLOT_INS
 NOTCH = 52.0      # Ausklinkung an den oberen Ecken: Platz fuer die Bein-Winkel und den kreuzenden 8080
 forex = []
@@ -419,6 +458,9 @@ for side, xm in (("links", 20.0), ("rechts", W - 20.0)):
     s = s.cut(Part.makeBox(FOREX_T + 2, NOTCH + 4, NOTCH, V(xm - FOREX_T / 2 - 1, y0 - 2, zf1 - NOTCH)))
     s = s.cut(Part.makeBox(FOREX_T + 2, NOTCH + 4, NOTCH, V(xm - FOREX_T / 2 - 1, y1 - NOTCH - 2, zf1 - NOTCH)))
     add("Forex_Seite_%s" % side, s, "forex", "Forex"); forex.append(("Forex_Seite_%s" % side, y1 - y0, zf1 - zf0))
+    sx_ = -1 if side == "links" else 1
+    forex_logo("Forex_Seite_%s" % side, "seite", V(xm + sx_ * FOREX_T / 2, (y0 + y1) / 2, (zf0 + zf1) / 2),
+               V(0, sx_, 0), V(0, 0, 1), V(sx_, 0, 0), y1 - y0, zf1 - zf0)
 ym = D - 20.0
 for side, (xa, xb) in (("links", (P - SLOT_INS, FX_L_END)), ("rechts", (FX_R_START, W - P + SLOT_INS))):
     # endet vor der Rackschiene bzw. 40 mm vor der Kastenwand (Kastenwinkel auf den hinteren Traegern)
@@ -426,6 +468,8 @@ for side, (xa, xb) in (("links", (P - SLOT_INS, FX_L_END)), ("rechts", (FX_R_STA
     cx = xa - 2 if side == "links" else xb - NOTCH - 2
     s = s.cut(Part.makeBox(NOTCH + 4, FOREX_T + 2, NOTCH, V(cx, ym - FOREX_T / 2 - 1, zf1 - NOTCH)))
     add("Forex_Rueck_%s" % side, s, "forex", "Forex"); forex.append(("Forex_Rueck_%s" % side, xb - xa, zf1 - zf0))
+    forex_logo("Forex_Rueck_%s" % side, "hinten", V((xa + xb) / 2, ym + FOREX_T / 2, (zf0 + zf1) / 2),
+               V(-1, 0, 0), V(0, 0, 1), V(0, 1, 0), xb - xa, zf1 - zf0)
 
 # Forex-Wand zwischen Rack-Raum und Beinraum: Ebene y = MID_Y, in den Nuten von Querstrebe oben (4080) und unten (4040).
 # Drei Stuecke, weil die Rackschienen (y 600..640) die Ebene kreuzen; aussen stoesst sie an die Seitenholme.
@@ -482,6 +526,7 @@ for c in steg:
     print("STEG ABBRECHEN  %-28s an %s (%.0f mm3)" % (c[2] if c[2].startswith(("W4040_", "WK_")) else c[1],
           c[1] if c[2].startswith(("W4040_", "WK_")) else c[2], c[3]))
 print("Kollisionen: %d | Zentriersteg abbrechen: %d | Forex in der Nut (geplant): %d" % (len(real), len(steg), len(slot)))
+print("Logo (Druck) auf %d Forex-Platten: %s" % (len(logos), ", ".join(logos)))
 for c in slot:
     bb = parts[c[1]]["shape"].common(parts[c[2]]["shape"]).BoundBox
     depth = min(bb.XLength, bb.YLength, bb.ZLength)
@@ -576,7 +621,7 @@ else:
         [0, "19\" Blindblende 1 HE", "(Adam Hall 19\" Parts, Typ waehlen)", 1, "Stk", "freies Fach HE 2 hinten, Beruehrungsschutz"],
     ]
 for nm_, ln, h in forex:
-    rows.append([0, "Forex classic 5 mm, Zuschnitt %.1f x %.1f mm" % (ln, h), "(Vorschlag)", 1, "Stk", ("%s, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken" % nm_) if nm_ == "Forex_Rack_boden" else ("%s, Wand y = %.0f in den Nuten der Querstrebe oben/unten" % (nm_, MID_Y)) if nm_.startswith("Forex_Rack_") else ("%s, obere Ecken %d x %d ausklinken" % (nm_, NOTCH, NOTCH))])
+    rows.append([0, "Forex classic 5 mm, Zuschnitt %.1f x %.1f mm" % (ln, h), "(Vorschlag)", 1, "Stk", ("%s, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken" % nm_) if nm_ == "Forex_Rack_boden" else ("%s, Wand y = %.0f in den Nuten der Querstrebe oben/unten" % (nm_, MID_Y)) if nm_.startswith("Forex_Rack_") else ("%s, obere Ecken %d x %d ausklinken; bedruckt mit Logo (docs/branding/forex-%s-*.svg)" % (nm_, NOTCH, NOTCH, "seite" if "Seite" in nm_ else "hinten"))])
 for i, r in enumerate(rows[1:], 1):
     r[0] = i
 bom = os.path.join(REPO, "bom", "tisch_8080_motedis_bom.csv")

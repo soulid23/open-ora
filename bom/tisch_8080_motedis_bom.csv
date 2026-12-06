@@ -26,10 +26,10 @@ Pos;Artikel;Artikelnr;Menge;Einheit;Bemerkung
 25;Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel);S6ISMONM6G;16;Stk;"fuer die Rackschrauben M6 (4 je HE-Geraet, Reserve); Kugel haelt den Stein in Position; 100er-Pack. Dass der M6-Schaft durch die 6-mm-Nut passt, laut Zeichnung S6ISMONM6G pruefen"
 26;Rackschraube M6 mit Scheibe;(Vorschlag);16;Stk;je Nutenstein
 27;"19"" Blindblende 1 HE";"(Adam Hall 19"" Parts, Typ waehlen)";1;Stk;freies Fach HE 2 hinten, Beruehrungsschutz
-28;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;Forex_Seite_links, obere Ecken 52 x 52 ausklinken
-29;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;Forex_Seite_rechts, obere Ecken 52 x 52 ausklinken
-30;Forex classic 5 mm, Zuschnitt 224.4 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rueck_links, obere Ecken 52 x 52 ausklinken
-31;Forex classic 5 mm, Zuschnitt 224.5 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rueck_rechts, obere Ecken 52 x 52 ausklinken
+28;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Seite_links, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-seite-*.svg)"
+29;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Seite_rechts, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-seite-*.svg)"
+30;Forex classic 5 mm, Zuschnitt 224.4 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_links, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg)"
+31;Forex classic 5 mm, Zuschnitt 224.5 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_rechts, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg)"
 32;Forex classic 5 mm, Zuschnitt 216.4 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_links, Wand y = 620 in den Nuten der Querstrebe oben/unten
 33;Forex classic 5 mm, Zuschnitt 443.1 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_mitte, Wand y = 620 in den Nuten der Querstrebe oben/unten
 34;Forex classic 5 mm, Zuschnitt 216.5 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_rechts, Wand y = 620 in den Nuten der Querstrebe oben/unten
