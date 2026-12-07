@@ -1,0 +1,44 @@
+artikelnr;kategorie;name;status;herstellung;unterkategorie;datei;hinweis
+OO-TI-001;Tische;Tisch schwer 1050 x 1000 (oberer Rahmen 80x80);Entwurf;Bausatz;Tische schwer;cad/macros/tisch_8080_motedis.py;"ADR 0010, 0017; Anfrage Motedis 07.12. raus"
+OO-TI-002;Tische;Tisch leicht (oberer Rahmen 40x80);Entwurf;Bausatz;Tische leicht;cad/macros/tisch_4080_motedis.py;noch 1000 mm breit, auf 1050 anpassen
+OO-TI-101;Tische;Option Schubladen vorn 1 HE (2 Fächer, Mittelstrebe);Entwurf;Bausatz;Tisch-Optionen;"tisch_8080_motedis.py FRONT_MODE ""1HE""";Sitzplatz bleibt, Beinfreiheit 594 mm
+OO-TI-102;Tische;Ausbaustufe Schubladen bis zum Boden (2 x 10 HE);Entwurf;Bausatz;Tisch-Optionen;"tisch_8080_motedis.py FRONT_MODE ""voll""";"ohne Sitzplatz; bom/tisch_8080_motedis_bom_voll.csv"
+OO-TI-103;Tische;Rack hinten 3 HE mit Forex-Rackwand;Entwurf;Bausatz;Tisch-Optionen;tisch_8080_motedis.py;powerCON, etherCON, Blindblende
+OO-TI-104;Tische;Forex-Verkleidung mit Logo (Satz);Entwurf;gekauft;Tisch-Optionen;docs/branding/forex_layout.json;Druck: Werbetechnik
+OO-TI-105;Tische;Siebdruckplatte 970 x 920 x 18, gebohrt;Entwurf;gefertigt;Tisch-Optionen;docs/build-guide/bohrplan_platte_8080.pdf;29 Bohrungen M6 gesenkt
+OO-VB-001;Verbinder & Abstandshalter;Lasche oben 2-Loch 80 x 40 x 6 (Stoß);Entwurf;gefertigt;Tischverbinder;cad/macros/tischverbund.py;ADR 0016 Abschnitt 6, Alu
+OO-VB-002;Verbinder & Abstandshalter;Lasche oben 4-Loch 160 x 40 x 6 (Fuge);Entwurf;gefertigt;Tischverbinder;cad/macros/tischverbund.py;ADR 0016 Abschnitt 6, Alu
+OO-VB-003;Verbinder & Abstandshalter;Beinlasche 4-Loch 76 x 120 x 8 (Stoß);Entwurf;gefertigt;Tischverbinder;cad/macros/tischverbund.py;Stirnseite der Beine vorn/hinten
+OO-VB-004;Verbinder & Abstandshalter;Beinlasche 8-Loch 156 x 120 x 8 (Fuge);Entwurf;gefertigt;Tischverbinder;cad/macros/tischverbund.py;über die Fugensäule
+OO-VB-010;Verbinder & Abstandshalter;Spannklammer-Backe Nut 8;Entwurf;gedruckt;Tischverbinder;cad/stl/tischverbund_backe_nut8.stl;"v3: Sechskanttasche SW 13,3 für Mutter bzw. Schraubenkopf; PA-CF (ASA nur Muster); Backe A = B"
+OO-VB-011;Verbinder & Abstandshalter;Spannklammer-Satz Stoß (2 Backen, DIN 912 M8 x 60, Mutter ISO 4032);Entwurf;Bausatz;Tischverbinder;bom/tischverbund_stoss_klammer_bom.csv;"Kopf und Mutter versenkt; SW 6, nur handfest ca. 2 Nm"
+OO-VB-012;Verbinder & Abstandshalter;Spannklammer-Satz Schmalfuge 10 (mit Distanzstück, DIN 912 M8 x 70);Entwurf;Bausatz;Tischverbinder;bom/tischverbund_schmal_klammer_bom.csv;
+OO-VB-013;Verbinder & Abstandshalter;Spannklammer-Satz Fuge 80 (DIN 912 M8 x 140);Entwurf;Bausatz;Tischverbinder;bom/tischverbund_fuge_klammer_bom.csv;mit Fugensäule
+OO-VB-020;Verbinder & Abstandshalter;Distanzstück 10 x 40 x 60;Entwurf;gedruckt;Abstandshalter;cad/stl/tischverbund_distanz_10.stl;Schmalfuge 10 mm
+OO-VB-021;Verbinder & Abstandshalter;Fugenträger 80x80 x 920;Entwurf;gefertigt;Abstandshalter;cad/macros/tischverbund.py;Werkzeugschiene in der Fuge
+OO-VB-022;Verbinder & Abstandshalter;Fugensäule 40x80 x 710 mit Stellfuß;Entwurf;gefertigt;Abstandshalter;cad/macros/tischverbund.py;vorn und hinten
+OO-VB-023;Verbinder & Abstandshalter;Fugensäule hinten 1410 (gemeinsame Lichtrahmen-Stütze);Idee;gefertigt;Abstandshalter;cad/macros/tischverbund.py SAEULE_HINTEN_H;löst offene Frage 11
+OO-VB-030;Verbinder & Abstandshalter;Fugenleiste (Abdeckung bündig, mit Werkzeugschiene);Idee;gedruckt;Abstandshalter;;ESD-fähiges Filament, falls Arbeitsfläche
+OO-VB-031;Verbinder & Abstandshalter;Fugenkanal (powerCON, Ethernet, Bus, PE);Idee;;Abstandshalter;;PE: Elektrofachkraft
+OO-WZ-001;Werkzeuge & Montagehilfen;Nutenstein-Ausrichthilfe Nut 8;Idee;gedruckt;Ausrichthilfen;;Nutensteine auf Rastermaß setzen
+OO-WZ-002;Werkzeuge & Montagehilfen;Nutenstein-Einsetzhilfe / Vorab-Halter;Idee;gedruckt;Ausrichthilfen;;12 Nutensteine vor dem Zusammenbau in die Seitenholme
+OO-WZ-003;Werkzeuge & Montagehilfen;Rasterlehre 40 mm für die Werkzeugschiene;Idee;gedruckt;Ausrichthilfen;;ADR 0016 Raster
+OO-WZ-004;Werkzeuge & Montagehilfen;Winkellehre 90° / 45° für Rahmen und Eckstreben;Idee;gedruckt;Ausrichthilfen;;
+OO-WZ-010;Werkzeuge & Montagehilfen;Bohrschablone Tischplatte;Idee;gedruckt;Bohr- und Anreißhilfen;docs/build-guide/bohrplan_platte_8080.pdf;Ecken und Raster 155 mm
+OO-WZ-011;Werkzeuge & Montagehilfen;"Anreißlehre 19""-Lochbild / Höheneinheiten";Idee;gedruckt;Bohr- und Anreißhilfen;;Lochabstand 465,1, 1 HE = 44,45
+OO-WZ-020;Werkzeuge & Montagehilfen;Innensechskant-Schraubendreher SW 4;Idee;gekauft;Schraubendreher;;Senkschrauben DIN 7991 M6 (Platte)
+OO-WZ-021;Werkzeuge & Montagehilfen;Innensechskant-Schraubendreher SW 5;Idee;gekauft;Schraubendreher;;"Linsenkopf ISO 7380 M8; Zylinder DIN 912 M6"
+OO-WZ-022;Werkzeuge & Montagehilfen;Innensechskant-Schraubendreher SW 6;Idee;gekauft;Schraubendreher;;Zylinderschrauben DIN 912 M8 (Winkel, Spannklammer)
+OO-WZ-030;Werkzeuge & Montagehilfen;Werkzeugsatz Tischaufbau (SW 4/5/6 mit Halter für die Werkzeugschiene);Idee;Bausatz;Schraubendreher;;Halter gedruckt, Fuß 40 x 80
+OO-MO-001;Module;Halter Raspberry Pi 5 (Miuzei-Gehäuse);Entwurf;gedruckt;Kamera und Rechner;cad/macros/pi5_halter.py;cad/export/pi5_halter.3mf
+OO-MO-002;Module;Sensorkopf (Kamera, Wärmebild, Lidar);Entwurf;;Sensorik;docs/decisions/0011-sensorkopf-und-3d-scan.md;
+OO-MO-003;Module;Sensorarm / Sensorbogen / Portal;Entwurf;;Sensorik;ADR 0012 bis 0014;Bauart offen
+OO-MO-004;Module;Lichtrahmen;Entwurf;;Licht;light_frame.py;an Tisch 1050 und Fuge anpassen
+OO-MO-005;Module;Modul-Adapterplatte n x 40;Idee;gefertigt;Adapter;ADR 0016 Abschnitt 1;Langlöcher Ø 9 im 40-mm-Raster
+OO-KT-001;Kleinteile & Ersatzteile;Nutenstein Nut 8 M8 (einschwenkbar);Idee;gekauft;Nutensteine;;Lieferant offen
+OO-KT-002;Kleinteile & Ersatzteile;Nutenstein Nut 8 M6;Idee;gekauft;Nutensteine;;Tischplatte
+OO-KT-003;Kleinteile & Ersatzteile;Nutenstein Nut 6 M6;Idee;gekauft;Nutensteine;;"19""-Schienen"
+OO-KT-010;Kleinteile & Ersatzteile;Winkel 40 Nut 8;Idee;gekauft;Winkel und Verbinder;;
+OO-KT-011;Kleinteile & Ersatzteile;Winkelverbinder 45° 40 Nut 8;Idee;gekauft;Winkel und Verbinder;;Eckstreben
+OO-KT-020;Kleinteile & Ersatzteile;Stellfuß Ø 80 M8;Idee;gekauft;Füße;;
+OO-KT-030;Kleinteile & Ersatzteile;Zylinderschraube DIN 912 M8 und Mutter ISO 4032 M8;Idee;gekauft;Schrauben;;Spannklammer
