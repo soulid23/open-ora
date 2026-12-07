@@ -1,36 +1,42 @@
 Pos;Artikel;Artikelnr;Menge;Einheit;Bemerkung
-1;Aluprofil 80x80L I-Typ Nut 8, Zuschnitt 1000.0 mm;Motedis;2;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
+1;Aluprofil 80x80L I-Typ Nut 8, Zuschnitt 1050.0 mm;Motedis;2;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
 2;Aluprofil 80x80L I-Typ Nut 8, Zuschnitt 840.0 mm;Motedis;2;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
-3;Aluprofil 40x80L I-Typ Nut 8, Zuschnitt 840.0 mm;Motedis;1;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
-4;Aluprofil 40x40L I-Typ Nut 8, Zuschnitt 920.0 mm;Motedis;7;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
-5;Aluprofil 40x40L I-Typ Nut 8, Zuschnitt 630.0 mm;Motedis;4;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
-6;Aluprofil 40x40L I-Typ Nut 8, Zuschnitt 283.6 mm;Motedis;6;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
-7;Profilende-Option I-SSV 90 Grad (I-Typ), montiert;Motedis, Option am 40x40L;18;Ende;"Beine oben, unterer Rahmen, Querstreben, Bodenstreben; ob eine Zugangsbohrung im Gegenprofil noetig ist, vor Bestellung klaeren"
-8;Profilende-Option I-SSV 90 Grad (I-Typ), montiert, 2 je Ende;Motedis, Option am 40x80L;2;Ende;Querstrebe oben 40x80L hochkant an die Seitenholme
-9;Profilende-Option 4x I-SSV 90 Grad (oder 4x M8 mit Stossverbinder), je Ende;Motedis, Option am 80x80L;4;Ende;"Seitenholme 80x80L an vorn/hinten; Shop nennt am 80x80L die Option 4x M8, Verbinder mit Motedis klaeren"
-10;Profilende-Option M8;Motedis, Option am 40x40L;4;Ende;Beine unten fuer die Fuesse
-11;Winkel 40 I-Typ Nut 8;S8IBR40;24;Stk;"Rahmen 24, Rackkasten 0; Zentrierstege abbrechen an den 0 Kastenwinkeln (Holzseite) und am waagerechten Schenkel der 4 Bein-Winkel _y (quer zur Nut); 10er-Packungen"
-12;Winkel 40x80 I-Typ Nut 8;S8IBR4080;4;Stk;Querstrebe oben (40x80L hochkant) an die Seitenholme, vorn und hinten
-13;Winkel 80 I-Typ Nut 8;Motedis, Artikel klaeren;4;Stk;Innenecken 80x80L, Seitenholm an vorn/hinten
-14;Zylinderschraube DIN 912 M8x16;DIN 912 M8x16;92;Stk;2 je Winkel 40, 4 je Winkel 40x80 und Winkel 80, 1 je 45-Grad-Verbinder (Nut)
-15;Nutenstein mit Steg I-Typ Nut 8 M8;S8ISMONM8;104;Stk;"Winkel, 45-Grad-Verbinder und 12 vorab in die Seitenholme (beide Reihen); 100er-Pack"
-16;Winkelverbinder 45 Grad 40 I-Typ Nut 8;S8IALUCON45;12;Stk;"Eckstreben; ohne Schrauben. Eckstrebenlaenge mit dem STEP pruefen (Makro nimmt Alux-Mass an)"
-17;Zylinderschraube DIN 912 M8x30;DIN 912 M8x30;12;Stk;Kernbefestigung 45-Grad-Verbinder
-18;Justierfuss D80 M8 L80;Justierfuesse D80 M8 L80 WH;4;Stk;"4er-Pack; Gelenk und Traglast laut Datenblatt pruefen"
-19;Siebdruckplatte 18 mm, Zuschnitt 920 x 920 mm;Baumarkt/Holzhandel;1;Stk;Bohrbild docs/build-guide/bohrplan_platte_8080.pdf
-20;Senkschraube DIN 7991 M6x25;DIN 7991 M6x25;29;Stk;Laenge an der ersten Bohrung pruefen
-21;Nutenstein mit Steg I-Typ Nut 8 M6;S8ISMONM6;29;Stk;"zu den Plattenschrauben; 100er-Pack"
-22;ESD-Matte, fertiges Format ca. 600 x 900 mm;(Vorschlag);1;Stk;"mit 1-MOhm-Erdungsleitung; Vorgabe 30.11.2026: kleiner, fertiges Format"
-23;Aluprofil 20x40 I-Typ Nut 6, Zuschnitt 134.4 mm;Motedis, Artikel im Shop waehlen;4;Stk;"Rackschienen: Flaeche 20 mm mit der Nut zur Geraeteseite, Nutmitte auf x = 267,5 / 732,5; 2 hinten (y = 1000), 2 innen (Flaeche bei y = 640)"
-24;Winkel fuer 20er Profil I-Typ Nut 6;Motedis, passend zu 20x40 klaeren;16;Stk;"4 je Schiene (2 oben, 2 unten) an die Traeger; Typ, Lage und Schrauben noch festlegen (Platzhalter, nicht im CAD)"
-25;Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel);S6ISMONM6G;16;Stk;"fuer die Rackschrauben M6 (4 je HE-Geraet, Reserve); Kugel haelt den Stein in Position; 100er-Pack. Dass der M6-Schaft durch die 6-mm-Nut passt, laut Zeichnung S6ISMONM6G pruefen"
-26;Rackschraube M6 mit Scheibe;(Vorschlag);16;Stk;je Nutenstein
-27;"19"" Blindblende 1 HE";"(Adam Hall 19"" Parts, Typ waehlen)";1;Stk;freies Fach HE 2 hinten, Beruehrungsschutz
-28;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Seite_links, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-seite-*.svg)"
-29;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Seite_rechts, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-seite-*.svg)"
-30;Forex classic 5 mm, Zuschnitt 224.4 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_links, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg)"
-31;Forex classic 5 mm, Zuschnitt 224.5 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_rechts, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg)"
-32;Forex classic 5 mm, Zuschnitt 216.4 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_links, Wand y = 620 in den Nuten der Querstrebe oben/unten
-33;Forex classic 5 mm, Zuschnitt 443.1 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_mitte, Wand y = 620 in den Nuten der Querstrebe oben/unten
-34;Forex classic 5 mm, Zuschnitt 216.5 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_rechts, Wand y = 620 in den Nuten der Querstrebe oben/unten
-35;Forex classic 5 mm, Zuschnitt 920.0 x 336.0 mm;(Vorschlag);1;Stk;Forex_Rack_boden, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken
+3;Aluprofil 40x80L I-Typ Nut 8, Zuschnitt 890.0 mm;Motedis;1;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
+4;Aluprofil 40x40L I-Typ Nut 8, Zuschnitt 970.0 mm;Motedis;4;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
+5;Aluprofil 40x40L I-Typ Nut 8, Zuschnitt 920.0 mm;Motedis;4;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
+6;Aluprofil 40x40L I-Typ Nut 8, Zuschnitt 630.0 mm;Motedis;4;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
+7;Aluprofil 40x40L I-Typ Nut 8, Zuschnitt 283.6 mm;Motedis;6;Stk;Laenge im Shop eintragen (50 bis 1980 mm)
+8;Profilende-Option I-SSV 90 Grad (I-Typ), montiert;Motedis, Option am 40x40L;20;Ende;"Beine oben, unterer Rahmen, Querstreben, Bodenstreben; ob eine Zugangsbohrung im Gegenprofil noetig ist, vor Bestellung klaeren"
+9;Profilende-Option I-SSV 90 Grad (I-Typ), montiert, 2 je Ende;Motedis, Option am 40x80L;2;Ende;Querstrebe oben 40x80L hochkant an die Seitenholme
+10;Profilende-Option 4x I-SSV 90 Grad (oder 4x M8 mit Stossverbinder), je Ende;Motedis, Option am 80x80L;4;Ende;"Seitenholme 80x80L an vorn/hinten; Shop nennt am 80x80L die Option 4x M8, Verbinder mit Motedis klaeren"
+11;Profilende-Option M8;Motedis, Option am 40x40L;4;Ende;Beine unten fuer die Fuesse
+12;Winkel 40 I-Typ Nut 8;S8IBR40;24;Stk;"Rahmen 24, Rackkasten 0; Zentrierstege abbrechen an den 0 Kastenwinkeln (Holzseite) und am waagerechten Schenkel der 4 Bein-Winkel _y (quer zur Nut); 10er-Packungen"
+13;Winkel 40x80 I-Typ Nut 8;S8IBR4080;4;Stk;Querstrebe oben (40x80L hochkant) an die Seitenholme, vorn und hinten
+14;Winkel 80 I-Typ Nut 8;Motedis, Artikel klaeren;4;Stk;Innenecken 80x80L, Seitenholm an vorn/hinten
+15;Zylinderschraube DIN 912 M8x16;DIN 912 M8x16;92;Stk;2 je Winkel 40, 4 je Winkel 40x80 und Winkel 80, 1 je 45-Grad-Verbinder (Nut)
+16;Nutenstein mit Steg I-Typ Nut 8 M8;S8ISMONM8;104;Stk;"Winkel, 45-Grad-Verbinder und 12 vorab in die Seitenholme (beide Reihen); 100er-Pack"
+17;Winkelverbinder 45 Grad 40 I-Typ Nut 8;S8IALUCON45;12;Stk;"Eckstreben; ohne Schrauben. Eckstrebenlaenge mit dem STEP pruefen (Makro nimmt Alux-Mass an)"
+18;Zylinderschraube DIN 912 M8x30;DIN 912 M8x30;12;Stk;Kernbefestigung 45-Grad-Verbinder
+19;Justierfuss D80 M8 L80;Justierfuesse D80 M8 L80 WH;4;Stk;"4er-Pack; Gelenk und Traglast laut Datenblatt pruefen"
+20;Siebdruckplatte 18 mm, Zuschnitt 970 x 920 mm;Baumarkt/Holzhandel;1;Stk;Bohrbild docs/build-guide/bohrplan_platte_8080.pdf
+21;Senkschraube DIN 7991 M6x25;DIN 7991 M6x25;29;Stk;Laenge an der ersten Bohrung pruefen
+22;Nutenstein mit Steg I-Typ Nut 8 M6;S8ISMONM6;29;Stk;"zu den Plattenschrauben; 100er-Pack"
+23;ESD-Matte, fertiges Format ca. 600 x 900 mm;(Vorschlag);1;Stk;"mit 1-MOhm-Erdungsleitung; Vorgabe 30.11.2026: kleiner, fertiges Format"
+24;Aluprofil 20x40 I-Typ Nut 6, Zuschnitt 134.4 mm;Motedis, Artikel im Shop waehlen;4;Stk;"Rackschienen: Flaeche 20 mm mit der Nut zur Geraeteseite, Nutmitte auf x = 267,5 / 732,5; 2 hinten (y = 1000), 2 innen (Flaeche bei y = 640)"
+25;Winkel fuer 20er Profil I-Typ Nut 6;Motedis, passend zu 20x40 klaeren;16;Stk;"4 je Schiene (2 oben, 2 unten) an die Traeger; Typ, Lage und Schrauben noch festlegen (Platzhalter, nicht im CAD)"
+26;Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel);S6ISMONM6G;16;Stk;"fuer die Rackschrauben M6 (4 je HE-Geraet, Reserve); Kugel haelt den Stein in Position; 100er-Pack. Dass der M6-Schaft durch die 6-mm-Nut passt, laut Zeichnung S6ISMONM6G pruefen"
+27;Rackschraube M6 mit Scheibe;(Vorschlag);16;Stk;je Nutenstein
+28;"19"" Blindblende 1 HE";"(Adam Hall 19"" Parts, Typ waehlen)";1;Stk;freies Fach HE 2 hinten, Beruehrungsschutz
+29;Aluprofil 20x40 I-Typ Nut 6, Zuschnitt 45.5 mm;Motedis, Artikel im Shop waehlen;3;Stk;vorn oben: 2 Schubladenschienen (20-mm-Flaeche nach vorn, innen an den Beinen, Nutmitte x = 50 / 1000) und 1 Mittelstrebe liegend (40-mm-Flaeche nach vorn, Nuten x = 515 / 535)
+30;Winkel fuer 20er Profil I-Typ Nut 6;Motedis, passend zu 20x40 klaeren;12;Stk;"vorn: 4 je Schiene/Mittelstrebe an die Traeger (Platzhalter, nicht im CAD); aeussere Schienen zusaetzlich seitlich ans Bein schrauben"
+31;Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel);S6ISMONM6G;12;Stk;vorn: 4 je Schublade plus Reserve
+32;Rackschraube M6 mit Scheibe;(Vorschlag);12;Stk;vorn, je Nutenstein
+33;"19"" Schublade 1 HE";(Typ waehlen);2;Stk;"Korpus hoechstens 445 mm breit (lichte Weite je Fach) und hoechstens ca. 590 mm tief; schwere Schubladen hinten abstuetzen"
+34;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Seite_links, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-seite-*.svg)"
+35;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Seite_rechts, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-seite-*.svg)"
+36;Forex classic 5 mm, Zuschnitt 249.4 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_links, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg)"
+37;Forex classic 5 mm, Zuschnitt 249.5 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_rechts, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg)"
+38;Forex classic 5 mm, Zuschnitt 241.4 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_links, Wand y = 620 in den Nuten der Querstrebe oben/unten
+39;Forex classic 5 mm, Zuschnitt 443.1 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_mitte, Wand y = 620 in den Nuten der Querstrebe oben/unten
+40;Forex classic 5 mm, Zuschnitt 241.5 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_rechts, Wand y = 620 in den Nuten der Querstrebe oben/unten
+41;Forex classic 5 mm, Zuschnitt 970.0 x 336.0 mm;(Vorschlag);1;Stk;Forex_Rack_boden, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken

@@ -1,4 +1,9 @@
-# open-ora | cad/macros/tisch_8080_motedis.py | v1 (schwerer Tisch, ADR 0010, mit Motedis-Teilen)
+# open-ora | cad/macros/tisch_8080_motedis.py | v2 (schwerer Tisch, ADR 0010, mit Motedis-Teilen)
+# v2 (07.12.2026): Tischbreite 1050 mm (vorher 1000), damit vorn OPTIONAL zwei 19"-Schubladen nebeneinander passen:
+#   Schienen 2040 innen an den Beinen, Mittelstrebe 2040 liegend (beide Nuten tragen je eine Schublade), vorderer Traeger 4040.
+#   FRONT_MODE "aus"  = Grundtisch, vorn offen (Sitzplatz)
+#              "1HE"  = Option 1: eine Reihe 1-HE-Schubladen unter der Platte, Sitzplatz bleibt (Beinfreiheit 594 mm)
+#              "voll" = Option 2: Option 1 + 10 HE darunter bis zur Bodenstrebe vorn (kein Sitzplatz). Option 1 ist Teil von Option 2.
 # Geometrie wie tisch_8080.py (oberer Rahmen 8080, feste Querstrebe oben 4080 hochkant, Tischhoehe 780 mm),
 # Rack und Beruehrungsschutz wie tisch_4080_motedis.py (Rackschienen aus Profil 2040, Forex-Wand und -Boden).
 # Teile von motedis.com: Profile 80x80L, 40x80L und 40x40L I-Typ Nut 8 mit ECHTEM Querschnitt aus den Motedis-STEP-Dateien,
@@ -23,7 +28,13 @@ I_ALUX = {"8080": (1011255.0, 1011255.0), "4080": (148277.0, 587887.0), "4040": 
 
 # ---------------- Parameter (mm) ----------------
 P, T = 40.0, 80.0                 # 4040 / 8080
-W = D = 1000.0
+D = 1000.0
+# Breite aus dem Schubladenmass: Mittelstrebe 2040 liegend (Nuten bei Mitte +-10), Lochabstand 465,1 -> aeussere
+# Lochmitte bei Mitte +-475,1; Schiene 2040 (20 breit) liegt aussen am Bein an -> Bein-Innenkante bei Mitte +-485 -> W = 1050
+FRONT_MODE = "1HE"                # "aus" | "1HE" | "voll"
+FRONT_RACK = FRONT_MODE != "aus"
+LOWER_HE = (4, 3, 3)              # Option "voll": Aufteilung der 10 HE unten je Spalte (Platzhalter, frei waehlbar)
+W = 1050.0                        # Grundmass auch ohne Schubladen, damit die Option ohne neuen Rahmen nachruestbar ist
 PLATE, ESD_T = 18.0, 2.0
 Z_UP0, Z_UP1 = 680.0, 760.0       # oberer Rahmen 8080 (Unterkante = Pfostenende)
 DESK_H = Z_UP1 + PLATE + ESD_T    # 780
@@ -34,7 +45,8 @@ Z_LOW0 = Z_LOW1 - P               # 505,6
 BRACE_Z0 = 100.0
 MID_Y = 620.0                     # feste Querstrebe (Mitte), oben 4080 hochkant, unten 4040
 PLATE_INSET = 40.0                # Platte endet in der Mitte des 8080 -> aeussere Nutreihe bleibt frei
-PLATE_W = W - 2 * PLATE_INSET     # 920
+PLATE_W = W - 2 * PLATE_INSET     # 970 (bei W 1050)
+PLATE_D = D - 2 * PLATE_INSET     # 920
 ESD_MARGIN = 10.0
 # Rack: Standard sind 4 Rackschienen aus Profil 2040 (Motedis), zwischen den Traegern, ohne Holzkasten.
 RACK_MODE = "profil2040"          # "profil2040" | "birke61535" (Kasten aus Birke-Multiplex mit Adam Hall 61535 B 3)
@@ -56,9 +68,10 @@ FOREX_T, SLOT_INS = 5.0, 8.0
 PRENUT_Y = (200.0, 420.0, 820.0)  # weitere Strebenplaetze (Vor-Nutensteine), 620 ist die feste Querstrebe
 # Bohrbild Platte (Tischkoordinaten, Lochmitte = Nutmitte der inneren Reihe)
 ROW_IN = T - 20.0                 # 60: innere Nutreihe des 8080
-HOLES_X = (60, 200, 340, 500, 660, 800, 940)          # vordere und hintere Reihe
+_hx = (-1.0, -0.66, -0.34, 0.0, 0.34, 0.66, 1.0)       # Teilung wie bei W 1000 (60/200/340/500), auf die Breite gestreckt
+HOLES_X = tuple(round(W / 2 + f * (W / 2 - ROW_IN)) for f in _hx)   # vordere und hintere Reihe
 HOLES_SIDE_Y = (180, 320, 460, 620, 780)               # Seitenreihen
-HOLES_MID_X = (200, 340, 500, 660, 800)                # auf der Querstrebe (y = 620)
+HOLES_MID_X = HOLES_X[1:-1]                            # auf der Querstrebe (y = 620)
 
 if DOC_NAME in App.listDocuments():
     App.closeDocument(DOC_NAME)
@@ -278,7 +291,8 @@ cv = []   # Zentralverbinder (Profil-Option "Bearbeitung + Zentralverbinder"): (
 for n, (x, y, sx, sy) in legs.items():
     cx, cy = x + 20, y + 20
     xb = "X8080_vorn" if n in ("LV", "RV") else "X8080_hinten"
-    bracket("W4040_Bein_%s_x" % n, (cx + sx * 20, cy, Z_UP0), (sx, 0, 0), (0, 0, -1), (0, 1, 0), joins=("Bein_" + n, xb))
+    if not (FRONT_RACK and n in ("LV", "RV")):   # vorn sitzt dort die Schubladenschiene (sie verbindet Bein und 8080)
+        bracket("W4040_Bein_%s_x" % n, (cx + sx * 20, cy, Z_UP0), (sx, 0, 0), (0, 0, -1), (0, 1, 0), joins=("Bein_" + n, xb))
     bracket("W4040_Bein_%s_y" % n, (cx, cy + sy * 20, Z_UP0), (0, sy, 0), (0, 0, -1), (1, 0, 0), joins=("Bein_" + n, xb))
     cv.append(("Bein_" + n, "oben", 1, xb))
 # 8080 Seitenholm an 8080 vorn/hinten: 4 Stossverbinder je Ende + Winkel 80 in der Innenecke (Platzhalter)
@@ -331,7 +345,7 @@ for side, xf, sx in (("links", T, -1), ("rechts", W - T, +1)):
             prenuts += 1
 
 # ---------------- Platte, ESD ----------------
-plate = Part.makeBox(PLATE_W, PLATE_W, PLATE, V(PLATE_INSET, PLATE_INSET, Z_UP1))
+plate = Part.makeBox(PLATE_W, PLATE_D, PLATE, V(PLATE_INSET, PLATE_INSET, Z_UP1))
 holes = [(x, ROW_IN) for x in HOLES_X] + [(x, D - ROW_IN) for x in HOLES_X] + \
         [(ROW_IN, y) for y in HOLES_SIDE_Y] + [(W - ROW_IN, y) for y in HOLES_SIDE_Y] + \
         [(x, MID_Y) for x in HOLES_MID_X]
@@ -339,7 +353,7 @@ for (hx, hy) in holes:
     plate = plate.cut(Part.makeCylinder(3.3, PLATE + 2, V(hx, hy, Z_UP1 - 1)))
     plate = plate.cut(Part.makeCone(3.3, 6.6, 3.3, V(hx, hy, Z_UP1 + PLATE - 3.3), V(0, 0, 1)))   # Senkung 90 Grad, Durchmesser 13,2
 add("Siebdruckplatte_18", plate, "platte", "Platte", transp=30)
-add("ESD_Matte", Part.makeBox(PLATE_W - 2 * ESD_MARGIN, PLATE_W - 2 * ESD_MARGIN, ESD_T,
+add("ESD_Matte", Part.makeBox(PLATE_W - 2 * ESD_MARGIN, PLATE_D - 2 * ESD_MARGIN, ESD_T,
                               V(PLATE_INSET + ESD_MARGIN, PLATE_INSET + ESD_MARGIN, Z_UP1 + PLATE)), "esd", "Platte", transp=40)
 
 # ---------------- Rack ----------------
@@ -495,6 +509,63 @@ if RACK_MODE != "birke61535" and RACK_CLAD:
 # Blindblende fuer das freie Rack-Fach HE 2 (Beruehrungsschutz)
 add("Geraet_U2_Blindblende", Part.makeBox(484, 1.5, 44.3, V(W / 2 - 242, D, z_r + 44.55)), "geraet", "Rackkasten")
 
+# ---------------- Vorn: zwei 19"-Schubladen mit Mittelstrebe ----------------
+# Lochmitten: Mittelstrebe 2040 liegend (40-mm-Flaeche nach vorn, Nuten bei W/2 -+ 10), aeussere Schienen 2040 (20-mm-Flaeche
+# nach vorn, Nut mittig) direkt an der Innenseite der Beine: Nut bei P + 10 = 50 bzw. W - 50. Abstand 465,0 (Soll 465,1).
+# Lichte Weite je Fach 445 mm (wie hinten 445,1): Korpus der Schublade hoechstens 445 mm breit.
+HE = 44.45
+FRONT_GAP = 2 * 10.0 - 2 * 8.75               # Fuge zwischen den Blenden (Loch 8,75 mm vom Blendenrand) = 2,5 mm
+front_rails = []
+front_zones = []                              # (Name, z unten, z oben, HE-Aufteilung von oben)
+drawers = {}
+if FRONT_RACK:
+    z1_top = Z_UP0 - (HE + 1.05)              # Option 1: 1 HE unter dem 8080 vorn
+    zb_mid = z1_top - P                       # vorderer Traeger 4040 (traegt die 1-HE-Reihe)
+    front_zones.append(("oben", z1_top, Z_UP0, (1,)))
+    beams = [("X_vorn_Schublade", zb_mid)]
+    if FRONT_MODE == "voll":                  # Option 2: zusaetzlich bis zur Bodenstrebe vorn (Hoehe wie die anderen Bodenstreben)
+        z_lo = BRACE_Z0 + P
+        n_lo = int((zb_mid - z_lo - 1.05) // HE)
+        assert sum(LOWER_HE) <= n_lo, "LOWER_HE passt nicht in %d HE" % n_lo
+        front_zones.append(("unten", z_lo, zb_mid, LOWER_HE))
+        beams.append(("X_boden_vorn", BRACE_Z0))
+    for bn, zb in beams:
+        profile(bn, "4040", P, 0, zb, W - 2 * P, P, P)
+        for end, xx, sx, leg_ in (("links", P, +1, "LV"), ("rechts", W - P, -1, "RV")):
+            # Winkel unter dem Traeger; bei "voll" sitzt dort die untere Schiene: dann halten Zentralverbinder und Schienen
+            if not (FRONT_MODE == "voll" and bn == "X_vorn_Schublade"):
+                bracket("W4040_%s_%s" % (bn, end), (xx, 20, zb), (sx, 0, 0), (0, 0, -1), (0, 1, 0), joins=(bn, "Bein_" + leg_))
+            cv.append((bn, end, 1, "Bein_" + leg_))
+    for zn, z0, z1, split in front_zones:
+        L = z1 - z0
+        for nm_, x_ in (("Schiene_vorn_%s_links" % zn, P), ("Schiene_vorn_%s_rechts" % zn, W - P - RACK_FACE)):
+            add(nm_, profil2040(L).translated(V(x_, 0, z0)), "2040", "Rack vorn")
+            parts[nm_]["L"] = L; front_rails.append(nm_)
+        mid = profil2040(L); mid.rotate(V(0, 0, 0), V(0, 0, 1), 90)     # 40 breit (x), 20 tief (y), Nuten bei -10 / -30
+        nm_ = "Mittelstrebe_vorn_%s" % zn
+        add(nm_, mid.translated(V(W / 2 + 20, 0, z0)), "2040", "Rack vorn")
+        parts[nm_]["L"] = L; front_rails.append(nm_)
+        # Schubladen-Platzhalter von oben nach unten: Blende 482,6 x 2, Korpus 440 x 450 (zulaessig bis 445 breit, ca. 590 tief)
+        for side, sgn in (("links", -1), ("rechts", +1)):
+            x_in = W / 2 + sgn * FRONT_GAP / 2
+            xa_ = x_in - 482.6 if sgn < 0 else x_in
+            xc_ = xa_ + 482.6 / 2
+            zt = z1 - 0.5
+            for k, n_ in enumerate(split):
+                hp_ = n_ * HE
+                zd = zt - hp_
+                blende = Part.makeBox(482.6, 2.0, hp_ - 0.8, V(xa_, -2.0, zd + 0.4))
+                korpus = Part.makeBox(440.0, 450.0, hp_ - 8.0, V(xc_ - 220.0, 0.0, zd + 4.0))
+                add("Schublade_%s_%s_%d_%dHE" % (zn, side, k + 1, n_), blende.fuse(korpus), "geraet", "Schubladen vorn")
+                drawers[n_] = drawers.get(n_, 0) + 1
+                zt = zd
+    sl = (P + 10.0, W / 2 - 10.0, W / 2 + 10.0, W - P - 10.0)
+    print("Schubladen vorn (%s): Lochabstand %.1f / %.1f mm (Soll 465,1) | lichte Weite je Fach %.1f mm | Fuge %.1f mm"
+          % (FRONT_MODE, sl[1] - sl[0], sl[3] - sl[2], (W / 2 - 20) - (P + RACK_FACE), FRONT_GAP))
+    for zn, z0, z1, split in front_zones:
+        print("  Zone %-5s z %.1f .. %.1f = %.1f mm, Schubladen je Spalte %s HE" % (zn, z0, z1, z1 - z0, "+".join(map(str, split))))
+    print("  Beinfreiheit vorn: %s" % ("%.0f mm unter dem Traeger" % zb_mid if FRONT_MODE == "1HE" else "keine (Schubladen bis unten)"))
+
 doc.recompute()
 
 # ---------------- Pruefung ----------------
@@ -561,7 +632,7 @@ for prof_, end, num, tgt in cv:
 print("\n=== Zuschnitt ===")
 for (k, L), n in sorted(cuts.items(), key=lambda kv: (kv[0][0], -kv[0][1])):
     print("  %s  %7.1f mm  x %d" % (k, L, n))
-print("Profilmasse ca. %.1f kg | Tischhoehe %.0f mm | Platte %d x %d mm, %d Bohrungen" % (mass, DESK_H, PLATE_W, PLATE_W, len(holes)))
+print("Profilmasse ca. %.1f kg | Tisch %d x %d mm, Hoehe %.0f mm | Platte %d x %d mm, %d Bohrungen" % (mass, W, D, DESK_H, PLATE_W, PLATE_D, len(holes)))
 print("Rack: %s | Einbautiefe %.0f mm | lichte Weite zwischen den Schienen %.1f mm"
       % (RACK_MODE, D - TRAY_Y0, (RACK_PITCH - RACK_FACE) if RACK_MODE != "birke61535" else BOX_IN - 2 * RAIL_W))
 print("Winkel 40: %d (davon Rackkasten %d), Winkel 40x80: %d, Winkel 80: %d | Verbinder-Enden: %s"
@@ -572,8 +643,8 @@ def durch(I, L, F=500.0):
     return F * L ** 3 / (48 * 70000.0 * I)
 print("\n=== Durchbiegung 500 N Mitte, Motedis gegen Alux ===")
 print("  8080 Seitenholm 840 mm:          %.2f mm (Alux %.2f mm)" % (durch(I_MM4["8080"][0], 840), durch(I_ALUX["8080"][0], 840)))
-print("  8080 vorn/hinten 920 mm:         %.2f mm (Alux %.2f mm)" % (durch(I_MM4["8080"][0], 920), durch(I_ALUX["8080"][0], 920)))
-print("  4080 hochkant Querstrebe 840 mm: %.2f mm (Alux %.2f mm)" % (durch(I_MM4["4080"][1], 840), durch(I_ALUX["4080"][1], 840)))
+print("  8080 vorn/hinten %d mm:         %.2f mm (Alux %.2f mm)" % (W - 2 * P, durch(I_MM4["8080"][0], W - 2 * P), durch(I_ALUX["8080"][0], W - 2 * P)))
+print("  4080 hochkant Querstrebe %d mm: %.2f mm (Alux %.2f mm)" % (W - 2 * T, durch(I_MM4["4080"][1], W - 2 * T), durch(I_ALUX["4080"][1], W - 2 * T)))
 
 n_w = cnt("W4040_") + cnt("WK_")
 n_w4080 = cnt("W4080_")
@@ -599,7 +670,7 @@ rows += [
     [0, "Winkelverbinder 45 Grad 40 I-Typ Nut 8", "S8IALUCON45", n_45, "Stk", "Eckstreben; ohne Schrauben. Eckstrebenlaenge mit dem STEP pruefen (Makro nimmt Alux-Mass an)"],
     [0, "Zylinderschraube DIN 912 M8x30", "DIN 912 M8x30", n_45, "Stk", "Kernbefestigung 45-Grad-Verbinder"],
     [0, "Justierfuss D80 M8 L80", "Justierfuesse D80 M8 L80 WH", 4, "Stk", "4er-Pack; Gelenk und Traglast laut Datenblatt pruefen"],
-    [0, "Siebdruckplatte 18 mm, Zuschnitt %d x %d mm" % (PLATE_W, PLATE_W), "Baumarkt/Holzhandel", 1, "Stk", "Bohrbild docs/build-guide/bohrplan_platte_8080.pdf"],
+    [0, "Siebdruckplatte 18 mm, Zuschnitt %d x %d mm" % (PLATE_W, PLATE_D), "Baumarkt/Holzhandel", 1, "Stk", "Bohrbild docs/build-guide/bohrplan_platte_8080.pdf"],
     [0, "Senkschraube DIN 7991 M6x25", "DIN 7991 M6x25", len(holes), "Stk", "Laenge an der ersten Bohrung pruefen"],
     [0, "Nutenstein mit Steg I-Typ Nut 8 M6", "S8ISMONM6", len(holes), "Stk", "zu den Plattenschrauben; 100er-Pack"],
     [0, "ESD-Matte, fertiges Format ca. 600 x 900 mm", "(Vorschlag)", 1, "Stk", "mit 1-MOhm-Erdungsleitung; Vorgabe 30.11.2026: kleiner, fertiges Format"],
@@ -620,6 +691,17 @@ else:
         [0, "Rackschraube M6 mit Scheibe", "(Vorschlag)", 16, "Stk", "je Nutenstein"],
         [0, "19\" Blindblende 1 HE", "(Adam Hall 19\" Parts, Typ waehlen)", 1, "Stk", "freies Fach HE 2 hinten, Beruehrungsschutz"],
     ]
+if FRONT_RACK:
+    n_dr = sum(drawers.values())
+    for zn, z0, z1, split in front_zones:
+        rows.append([0, "Aluprofil 20x40 I-Typ Nut 6, Zuschnitt %.1f mm" % (z1 - z0), "Motedis, Artikel im Shop waehlen", 3, "Stk", "vorn %s: 2 Schubladenschienen (20-mm-Flaeche nach vorn, innen an den Beinen, Nutmitte x = %.0f / %.0f) und 1 Mittelstrebe liegend (40-mm-Flaeche nach vorn, Nuten x = %.0f / %.0f)" % (zn, P + 10, W - P - 10, W / 2 - 10, W / 2 + 10)])
+    rows += [
+        [0, "Winkel fuer 20er Profil I-Typ Nut 6", "Motedis, passend zu 20x40 klaeren", 12 * len(front_zones), "Stk", "vorn: 4 je Schiene/Mittelstrebe an die Traeger (Platzhalter, nicht im CAD); aeussere Schienen zusaetzlich seitlich ans Bein schrauben"],
+        [0, "Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel)", "S6ISMONM6G", 4 * n_dr + 4, "Stk", "vorn: 4 je Schublade plus Reserve"],
+        [0, "Rackschraube M6 mit Scheibe", "(Vorschlag)", 4 * n_dr + 4, "Stk", "vorn, je Nutenstein"],
+    ]
+    for n_, c_ in sorted(drawers.items()):
+        rows.append([0, "19\" Schublade %d HE" % n_, "(Typ waehlen)", c_, "Stk", "Korpus hoechstens 445 mm breit (lichte Weite je Fach) und hoechstens ca. 590 mm tief; schwere Schubladen hinten abstuetzen"])
 for nm_, ln, h in forex:
     rows.append([0, "Forex classic 5 mm, Zuschnitt %.1f x %.1f mm" % (ln, h), "(Vorschlag)", 1, "Stk", ("%s, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken" % nm_) if nm_ == "Forex_Rack_boden" else ("%s, Wand y = %.0f in den Nuten der Querstrebe oben/unten" % (nm_, MID_Y)) if nm_.startswith("Forex_Rack_") else ("%s, obere Ecken %d x %d ausklinken; bedruckt mit Logo (docs/branding/forex-%s-*.svg)" % (nm_, NOTCH, NOTCH, "seite" if "Seite" in nm_ else "hinten"))])
 for i, r in enumerate(rows[1:], 1):
