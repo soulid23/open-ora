@@ -134,6 +134,81 @@ Begründung:
 - Zwei Tische lassen sich verbinden oder trennen, ohne ein Modul abzubauen, außer dem Fugenmodul selbst.
 - Kein Modul belegt eine Kopplungsstelle und keines ragt vor die Schubladen.
 
+## 6. Verbinder (Entwurf 2026-12-07, Makro `cad/macros/tischverbund.py`)
+Grundregel: Zwei Tische werden **nie zwischen aneinanderliegenden Flächen** verschraubt (dort kommt kein Werkzeug hin),
+sondern mit **Flachverbindern über eine dritte Fläche**: oben über die Werkzeugschienen, vorn und hinten über die
+Stirnseiten der Beine. Alle Löcher im 40-mm-Raster, M8 mit einschwenkbaren Nutensteinen Nut 8, Langlöcher 9 × 14
+quer zur Fuge (±2,5 mm Ausgleich).
+
+**Keine Laschen von unten:** In der unteren äußeren Nut der 8080-Seitenholme (20 mm vom Rand) steckt die
+Forex-Seitenwand (`tisch_8080_motedis.py`). Eine Lasche unter dem Rahmen würde sie durchschneiden.
+
+| Teil | Maß | Löcher | Stoß | Fuge | sitzt auf |
+|---|---|---|---|---|---|
+| Lasche oben, 2 Loch | 80 × 40 × 6, Alu | 2 | 3 | – | äußere Nutreihe oben A und B, y 120 / 500 / 880 |
+| Lasche oben, 4 Loch | 160 × 40 × 6, Alu | 4 | – | 3 | A, Fugenträger (2 Reihen), B |
+| Beinlasche, 4 Loch | 76 × 120 × 8, Alu | 4 | 4 | – | Stirnseite Bein A und B, vorn und hinten, z 140..260 und 560..680 |
+| Beinlasche, 8 Loch | 156 × 120 × 8, Alu | 8 | – | 4 | Bein A, Fugensäule (2 Reihen), Bein B |
+| Fugenträger | 8080 × 920, x 1050..1130, y 40..960, z 680..760 | – | – | 1 | bündig mit dem oberen Rahmen; oben zwei freie Nutreihen = Werkzeugschiene in der Fuge |
+| Fugensäule | 4080 × 710 (z 50..760), y 0..40 und 960..1000, mit 2 Stellfüßen | – | – | 2 | Fugenträger mit 2 Stoßverbindern je Ende; hinten bis 1410 lang als gemeinsame Lichtrahmen-Stütze (`SAEULE_HINTEN_H = 1460`) |
+
+- Laschen oben liegen bei z 760..766, also unter der Plattenoberkante (780), und füllen genau den Raum zwischen den
+  Platten (Stoß 80 mm, Fuge 160 mm). Die Fuge bleibt eine um 20 mm vertiefte Werkzeugschiene; eine bündige
+  Abdeckleiste ist möglich (Taschen für die Laschen).
+- Beinlaschen enden 2 mm neben den Schubladenblenden (x ≤ 1008,85); Schubladen samt Auszug bleiben frei.
+- Prüfung im Makro (beide Modi): **0 Kollisionen** mit Rahmen, Platte, Forex, Schubladen und Auszugsraum;
+  **alle Löcher auf einer Nutmitte** einer Längsfläche (Stoß 22, Fuge 44). Rahmen dort vereinfacht als Quader.
+- Stücklisten: `bom/tischverbund_stoss_bom.csv`, `bom/tischverbund_fuge_bom.csv`.
+  Bilder: `docs/images/tischverbund_{stoss,fuge}{,_vorn,_hinten}.png`.
+- Erdung: Laschen sind wegen Eloxal keine Schutzleiterverbindung; eigene PE-Verbindung A–B (Elektrofachkraft).
+- Die hintere Fugensäule sitzt bei y 960..1000 (nicht 920..960 wie `light_frame.py` v2). Das umgeht die Stirnfläche
+  des hinteren 8080 (Abschnitt Folgen, Lichtrahmen).
+
+### 6b. Gedruckte Spannklammer (Entwurf 2026-12-07, `VERBINDER = "klammer"`)
+Prinzip wie Podestverbinder im Bühnenbau: zwei Backen und eine Schraube. Schraubenkopf und Mutter liegen versenkt
+in den Backen (Stand v3, 2026-12-07): nichts steht über, nichts hakt an Kleidung oder Kabeln.
+Die Backe ist **neu für Nut 8 (Motedis I-Typ)** entwickelt, Maße aus `P40L_N8_I.stp`
+(Nutöffnung 8,0, Lippe ca. 4,5, Hohlraum 20 breit bis ca. 8 tief).
+
+- **Backe** 34 × 24 × 60 mm, Außenkanten gerundet R 3 (Anlagefläche bleibt plan), mit **Hakensteg**: Steg 4,5 mm breit, 5 mm tief, Haken 3 mm hinter der Lippe der
+  Nachbarseite. Einsetzen: gerade in die Nut stecken (um 3,5 mm zur Gegenseite versetzt), dann zur Nachbarseite
+  schieben. Der Zug der Stange wirkt genau in diese Richtung, die Backe kann unter Spannung nicht herausrutschen.
+  Ohne Spannung zurückschieben und abnehmen. Backe A und B sind **dasselbe Teil** (um 180° gedreht).
+- **Sechskanttasche** SW 13,3, 13 mm tief, auf der Außenseite jeder Backe, Spitze nach oben (druckt ohne Stützen).
+  In Backe B hält sie die Mutter ISO 4032 M8 verdrehsicher, in Backe A liegt darin der Kopf der Zylinderschraube
+  DIN 912 M8 (Ø 13). Anziehen mit Innensechskant SW 6 von der Seite von Backe A.
+- **Sitz:** Stirnseiten der Beine, vorn und hinten, je zwei Klammern (Unterkante z 150 und 540; oben unter dem
+  Schubladen-Auszug ab z 634,5). Bei `FRONT_MODE = "voll"` nur hinten.
+- **Eine Backe für alle Spaltbreiten**, nur die Distanz und die Stangenlänge ändern sich:
+  | Spalt | Distanz zwischen den Beinen | Zugstange |
+  |---|---|---|
+  | 0 mm (Stoß) | keine | DIN 912 M8 × 60 |
+  | 10 mm (Schmalfuge) | gedrucktes Distanzstück 10 × 40 × 60 | DIN 912 M8 × 70 |
+  | 80 mm (Fuge) | Fugensäule 4080 | DIN 912 M8 × 140 |
+
+  Das Schraubenende steht 1,5 bis 6 mm über die Mutter, bleibt aber in der Tasche.
+- Ohne Scheibe drücken Kopf und Mutter direkt auf den Kunststoff (ca. 70 bzw. 90 mm²). Deshalb nur **handfest,
+  ca. 2 Nm** (ca. 1,3 kN, Flächenpressung ca. 15 bis 20 MPa). Mehr Moment drückt den Kunststoff ein.
+  Werkzeuglos geht es mit einer Sterngriffschraube M8 statt DIN 912; deren Griff steht dann über.
+- **Druck:** PA-CF (ASA für Muster), Druckrichtung z = Steglänge, Steg und Haken voll gefüllt.
+  STL: `cad/stl/tischverbund_backe_nut8.stl`, `cad/stl/tischverbund_distanz_10.stl`.
+- **Prüfung im Makro** gegen den echten Nutquerschnitt: 0 Kollisionen in allen drei Spaltbreiten;
+  Einsetzweg frei; in Endlage greift der Haken nach ca. 0,6 mm Auszug hinter die Lippe.
+- **Grenzen:** Die Klammer zieht zusammen und richtet seitlich aus. Höhenversatz und Verdrehen hält sie nur über
+  Reibung (Steg gleitet in der senkrechten Nut). Für Tische mit Arm, Drucker oder anderen bewegten Modulen
+  zusätzlich die Laschen oben oder eine Beinlasche je Seite. Kunststoff kriecht: nach einigen Tagen nachziehen.
+- Rechnung (Überschlag, PA-CF): Haken bei 1,5 kN Zug ca. 20 MPa Biegespannung, Steg ca. 22 MPa. ASA nur für Muster.
+- Stücklisten: `bom/tischverbund_{stoss,schmal,fuge}_klammer_bom.csv`.
+  Bilder: `docs/images/tischverbund_klammer_*.png`.
+
+### 6c. Schmalfuge 10 mm
+- Last ändert den Spalt praktisch nicht (Torsion Seitenholm ca. 0,03 mm bei 30 Nm, seitlich ca. 0,1 mm bei 50 N).
+- 1 mm ist nicht einstellbar (Toleranzen Zuschnitt, Rahmen, Stellfüße) und lässt keinen Anbau zu.
+- 10 mm: flache Winkel bis 8 mm mit Senkschrauben DIN 7991 für Geräte, die **über die Arbeitsfläche** ragen
+  (Lampe, Monitorarm, Lupe). Nicht für Lichtrahmen (Flachstahl 8 × 40 seitlich ca. 54-mal weicher als 4040).
+- Gedruckte Laschen und Streifen sind möglich (Lochabstand über die Schmalfuge 50 mm). An der Arbeitsfläche nur
+  ESD-fähiges Filament.
+
 ## Folgen (Vorschlag, nicht eingetragen)
 - `module.md`: Zonen um Werkzeugschiene, Lastpunkte und Kopplungsstellen ergänzen; Koordinaten auf Breite 1050
   umstellen (nach Annahme von ADR 0017); Belegungsplan prüfen.
@@ -145,7 +220,7 @@ Begründung:
   Der Fuß hinten rechts liegt am Lastpunkt, das passt. Frage 5 (Konflikt mit Lichtrahmen-Stütze) bleibt.
 - `schnittstellen.md` (nach Annahme): Raster 40 mm, Adapterplatte, Lastklassen L/M/S, Fuge 80 mm, Tischraster 1130 mm,
   Kopplungsstellen an den Beinen, Sperrbereich vorn unter z 680.
-- CAD: Makros `fugenmodul.py` (Leiste, Säule, Kanal) und `adapter_modul.py`; Kollisionsprüfung mit zwei Tischen nebeneinander.
+- CAD: Verbinder für Stoß und Fuge in `cad/macros/tischverbund.py` (Abschnitt 6). Offen: Fugenkanal, bündige Abdeckleiste, `adapter_modul.py`; Prüfung gegen das volle Makro `tisch_8080_motedis.py` (Winkel, Eckstreben).
 - Rechnung: Torsion des 8080-Seitenholms (840 mm) bei Klasse-M-Last in Feldmitte; Lastpunkt-Grenze 120 mm prüfen.
 - Messung (M3): Klasse-L- und M-Zielwerte am gebauten Tisch.
 
@@ -153,6 +228,6 @@ Begründung:
 - Fuge als Regel oder Stoß als Regel?
 - Zielwerte der Lastklassen bestätigen (Datenblatt Nutenstein Motedis I-Typ Nut 8, Rechnung, Messung).
 - Mindestabstand Rücken an Rücken (Rackzugang).
-- Bauart der Klammer für den Stoß (oben in der Werkzeugschiene).
+- Verbinder (Abschnitt 6): Blechstärken und Schraubenlängen am Teil prüfen; einschwenkbarer Nutenstein Motedis Nut 8 auswählen; Lasten der Laschen rechnen.
 - Ob die Fugenleiste die ESD-Fläche fortsetzt (dann eigene Ableitung).
 - Abhängig von ADR 0017 (Breite 1050).
