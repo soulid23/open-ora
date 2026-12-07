@@ -68,8 +68,7 @@ FOREX_T, SLOT_INS = 5.0, 8.0
 PRENUT_Y = (200.0, 420.0, 820.0)  # weitere Strebenplaetze (Vor-Nutensteine), 620 ist die feste Querstrebe
 # Bohrbild Platte (Tischkoordinaten, Lochmitte = Nutmitte der inneren Reihe)
 ROW_IN = T - 20.0                 # 60: innere Nutreihe des 8080
-_hx = (-1.0, -0.66, -0.34, 0.0, 0.34, 0.66, 1.0)       # Teilung wie bei W 1000 (60/200/340/500), auf die Breite gestreckt
-HOLES_X = tuple(round(W / 2 + f * (W / 2 - ROW_IN)) for f in _hx)   # vordere und hintere Reihe
+HOLES_X = tuple(round(ROW_IN + k * (W - 2 * ROW_IN) / 6) for k in range(7))   # vordere und hintere Reihe, gleiche Teilung (W 1050: 155 mm)
 HOLES_SIDE_Y = (180, 320, 460, 620, 780)               # Seitenreihen
 HOLES_MID_X = HOLES_X[1:-1]                            # auf der Querstrebe (y = 620)
 

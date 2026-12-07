@@ -21,11 +21,11 @@ Version 1 umfasst Tisch, Licht- und Sensorrahmen, Kamera, Wärmebild und KI; die
 Plan und Meilensteine: `docs/plan.md`. Entscheidungen: `docs/decisions/`. Stand je Baustelle: `docs/status/`.
 
 ## Bestandteile
-- **Tisch**: 1000 x 1000 mm, Arbeitshöhe 780 mm (Oberkante ESD-Matte). Beine, unterer Rahmen und Streben aus
+- **Tisch**: 1050 x 1000 mm, Arbeitshöhe 780 mm (Oberkante ESD-Matte). Beine, unterer Rahmen und Streben aus
   Nutprofil 4040, oberer Rahmen 8080 (schwer) oder 4080 flach (leicht); innere Nutreihe trägt die Platte, äußere
-  bleibt frei für Anbauten. Feste Querstrebe, 19"-Rackkasten (3 HE) hinten, Siebdruckplatte 920 x 920 x 18 mm mit
+  bleibt frei für Anbauten. Feste Querstrebe, 19"-Rackkasten (3 HE) hinten, Siebdruckplatte 970 x 920 x 18 mm mit
   29 Senkschrauben (Bohrplan `docs/build-guide/bohrplan_platte_8080.pdf`), ESD-Matte, Forex-Verkleidung mit Logo,
-  Sitzplatz vorn frei (ADR 0006, 0010)
+  Sitzplatz vorn frei, wahlweise zwei 19"-Schubladen vorn (1 HE oder bis zum Boden) (ADR 0006, 0010, 0017)
 - **Modularität**: Anwendungen, Zonen, Tischverbund (Strom, Ethernet, RS485/CAN über RJ45) und Wechselplatten in
   `docs/interfaces/module.md` (ADR 0009)
 - **Licht- und Sensorrahmen**: Portal aus 4040 an den Seitenholmen, LED-Panel 595 x 595 mm, Sensorschiene für Kameras,

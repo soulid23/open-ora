@@ -1,10 +1,16 @@
 # Status: tisch
 
 ## Ziel
-Ein stabiler, nachbaubarer Arbeitstisch 1000 x 1000 mm in Schreibtischhöhe, an dem man sitzend arbeitet, mit Platz für
+Ein stabiler, nachbaubarer Arbeitstisch 1050 x 1000 mm (ADR 0017) in Schreibtischhöhe, an dem man sitzend arbeitet, mit Platz für
 zwei Arme, den Licht- und Sensorrahmen und ein 19"-Rack für Netz, Netzwerk und Schublade.
 
-## Aktueller Stand (2026-11-26)
+## Aktueller Stand (2026-12-07)
+- **Tisch 8080 v2 (ADR 0017, angenommen)**: 1050 x 1000 mm, Platte 970 x 920 mm (Bohrplan neu), Motedis-Teile.
+  Vorn wahlweise zwei 19"-Schubladen an einer Mittelstrebe: 1 HE unter der Platte mit Sitzplatz (Standard) oder
+  bis zum Boden. Makro `cad/macros/tisch_8080_motedis.py` (`FRONT_MODE`), 0 Kollisionen in allen Modi,
+  Stücklisten `bom/tisch_8080_motedis_bom*.csv`, Anfrage an Motedis vorbereitet (`docs/build-guide/anfrage_motedis_tisch_8080.pdf`).
+
+## Stand 2026-11-26
 - **Weiterentwicklung Tisch 8080 (ADR 0010, angenommen)**: oberer Rahmen 8080, Tischhöhe 780 mm, feste Querstrebe
   oben 4080 hochkant und unten 4040 bei y = 620, Rackkasten aus Multiplex 15 mm mit Adam-Hall-Schienen 61535,
   Siebdruckplatte 920 x 920 mm mit 29 Schrauben M6 in der inneren Nutreihe (Bohrplan `docs/build-guide/bohrplan_platte_8080.pdf`).

@@ -12,7 +12,7 @@ erledigt: `- [x]`. Soll-Datum im Meilenstein-Titel: `(Soll: JJJJ-MM-TT)`.
 Zuletzt abgeglichen: 2026-11-28.
 
 ## Ziel
-Eine offene, nachbaubare und modulare Tischplattform (1000 × 1000 mm), deren erste Anwendung ein
+Eine offene, nachbaubare und modulare Tischplattform (1050 × 1000 mm, ADR 0017), deren erste Anwendung ein
 Reparatur-Assistent für Elektronik ist: Licht, Kameras und Wärmebild über dem Tisch, eine lokale KI hilft bei
 der Fehlersuche. Dieselbe Plattform trägt auch andere Module, z. B. einen 3D-Drucker oben und Trockeneinheiten
 für Filament darunter. Konstruktion und Nachweise sind von Anfang an so angelegt, dass die einschlägigen Normen
@@ -61,7 +61,8 @@ Erfolgskriterium (Vorschlag): Auf mindestens 5 Platinen mit bekanntem Defekt zei
 - [x] tisch: Makro `frame_4040.py`: 8 vorab eingelegte Nutensteine je oberem Holm vorsehen, in Stückliste aufnehmen
 - [ ] tisch: Maße und Schrauben der Winkel 4080L/8080L und der Rackschiene 61535 am Datenblatt oder Teil prüfen
 - [ ] tisch: Steifigkeit mit 8080-Rahmen und Eckverbindungen in `frame_stiffness.py` neu rechnen
-- [ ] tisch: Unterbau-Module: Regalböden und 19"-Rack-Modul für Schubladen (offene Frage 13)
+- [x] tisch: Breite 1050 mm, vorn zwei 19"-Schubladen optional: 1 HE mit Sitzplatz oder bis zum Boden; Bohrplan Platte 970 x 920 (ADR 0017, `tisch_8080_motedis.py` v2)
+- [ ] tisch: Unterbau-Module: Regalböden und 19"-Rack-Modul für Schubladen (offene Frage 13; Schubladen vorn siehe ADR 0017)
 - [ ] tisch: Tischverbund klären: Pfosten-Verbinder, Strom durchschleifen, RS485 oder CAN (offene Frage 10)
 - [ ] tisch: Module im CAD gegen die Zonen prüfen (Platzhalter Drucker, Fach-Modul, Nachbartisch)
 - [ ] tisch: Unterbau-Fach als Modul vorsehen (Knieraum oder Fach), ohne den Grundrahmen zu ändern

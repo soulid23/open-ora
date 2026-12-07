@@ -6,7 +6,8 @@ Nur belegte Werte eintragen, alles andere als "offen" markieren.
 ## Mechanik
 | Parameter | Wert | Einheit | Quelle/Entscheidung | betrifft | Stand |
 |---|---|---|---|---|---|
-| Tischfläche | 1000 x 1000 | mm | 0006 | Tisch, Arm 1, Arm 2 | angenommen |
+| Tischfläche | 1050 x 1000 (Breite x Tiefe; vorher 1000 x 1000) | mm | 0006, 0017 | Tisch, Arm 1, Arm 2 | angenommen |
+| Schubladen vorn | 2 x 19" nebeneinander, Schienen 20x40 Nut 6 an den Beinen (Nutmitte x = 50 / 1000) und Mittelstrebe (x = 515 / 535), lichte Weite je Fach 445, Tiefe bis ca. 590; 1 HE unter der Platte (Beinfreiheit 594) oder bis zum Boden | mm | 0017 | Tisch, Unterbau-Module | angenommen |
 | Oberkante ESD-Matte | 780 (vorher 740) | mm über Boden | 0010 | alle | angenommen |
 | Oberer Rahmen | 8080, z 680..760; innere Nutreihe (60 mm vom Rand) für die Platte, äußere (20 mm) und Außenflächen für Anbauten | mm | 0010 | Tisch, alle Module, Lichtrahmen | angenommen |
 | Feste Querstrebe | oben 4080 hochkant y 600..640, z 680..760; unten 4040 y 600..640, z 505,6..545,6 | mm | 0010 | Tisch, Rack | angenommen |

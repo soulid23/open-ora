@@ -1,7 +1,8 @@
 # 0010: Oberer Rahmen 8080, feste Querstrebe, Rackkasten, Platte 920 x 920
 
 Status: angenommen (2026-11-26). Die Werte unten sind Überschlagsrechnungen mit Annahmen; Messungen am fertigen Tisch gehen vor.
-Ergänzt 0006 (Tisch 1000 x 1000) und 0009 (Modul-Grundsätze). Makro: `cad/macros/tisch_8080.py`, Modell `cad/frame/OpenORA_Tisch8080.FCStd` (nicht im Repo).
+Ergänzt 0006 (Tisch 1000 x 1000) und 0009 (Modul-Grundsätze).
+> **Nachtrag 2026-12-07 (ADR 0017):** Tisch jetzt 1050 x 1000 mm, Platte 970 x 920 mm, Schubladen vorn optional. Maße unten gelten für die alte Breite 1000. Makro: `cad/macros/tisch_8080.py`, Modell `cad/frame/OpenORA_Tisch8080.FCStd` (nicht im Repo).
 
 ## Entscheidung
 - **Oberer Rahmen aus 8080** (Alux 8080): vorn/hinten 1000 mm durchgehend, Seitenholme 840 mm dazwischen.

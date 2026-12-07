@@ -13,8 +13,7 @@ und am Tisch gemessen, bevor sie in `schnittstellen.md` übernommen werden.
 - Konflikt: Wenn schwere Module an den Seiten sitzen, können zwei Tische dort nicht direkt aneinanderstoßen.
   Das ist dasselbe Problem wie offene Frage 11 (Lichtrahmen-Stützen außen an den Seiten).
 - Grundlage ist **Tisch 8080 v2** (`cad/macros/tisch_8080_motedis.py`, Stand 2026-12-07). Breite 1050 mm ist
-  noch nicht als ADR beschlossen (Vorschlag ADR 0017 „Tischbreite 1050 für Schubladen vorn“).
-  `schnittstellen.md` nennt noch 1000 × 1000. Dieser Entwurf gilt für beide Breiten; Koordinaten unten für 1050.
+  seit 2026-12-07 beschlossen (ADR 0017), `schnittstellen.md` ist angepasst. Koordinaten unten für 1050.
 
 ### Rahmen nach Makro v2 (Koordinaten: x links→rechts, y vorn→hinten, z ab Boden)
 | Teil | Lage | für diese ADR wichtig |
