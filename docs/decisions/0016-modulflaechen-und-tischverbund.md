@@ -1,6 +1,7 @@
 # 0016: Modulflächen, Lastklassen und Tischverbund mit Fuge
 
-Status: **vorgeschlagen** (Entwurf 2026-12-07, überarbeitet 2026-12-07 auf Makro `tisch_8080_motedis.py` v2).
+Status: **vorgeschlagen** (Entwurf 2026-12-07, überarbeitet 2026-12-07 auf Makro `tisch_8080_motedis.py` v2;
+Nachtrag 2026-12-07 abends: Fuge oben offen statt durchgehendem Fugenträger, Vorgabe Julian, siehe Abschnitt 3 und 6).
 Entscheidet nur der Nutzer.
 Ergänzt 0009 (Modul-Grundsätze) und 0010 (oberer Rahmen 8080). Konkretisiert `docs/interfaces/module.md`
 (Abschnitte 2 bis 4) und schlägt eine Lösung für die offenen Fragen 9, 10 und 11 vor.
@@ -86,11 +87,26 @@ Begründung:
 - 80 mm sind genau die zweimal 40 mm, die die Lichtrahmen-Stützen links und rechts außen brauchen.
 - Die Schubladen vorn öffnen nach vorn und stören den Verbund nebeneinander nicht.
 
+### Fuge oben offen (Nachtrag 2026-12-07)
+- **Vorgabe:** In der Fuge muss z. B. ein Lampenarm montiert werden können, der an die Seitenflächen der Tische
+  geschraubt wird. Ein durchgehender Fugenträger 80x80 (erster Entwurf) deckt beide Seitenflächen über die ganze Länge
+  ab und entfällt deshalb.
+- Die Seitenflächen der 8080-Seitenholme (y 80..920, Nutreihen z 700 und 740) bleiben in der Fuge **frei**.
+  Verbunden wird nur an Stellen, die keine Seitenfläche belegen: Fugensäulen vorn und hinten an den Beinen,
+  Beinlaschen oder Spannklammern an den Stirnseiten der Beine, oben flache Laschen über die Fuge.
+- **80 mm reichen** für ein Teil, das an beide Seitenflächen geschraubt wird: 2 × 8 mm Schenkel + 8 mm Schraubenkopf
+  + ca. 35 mm für den kurzen Schenkel des Innensechskants SW 6 = ca. 60 mm; 20 mm Reserve. 60 mm Fuge wären zu eng.
+- **Fugenkonsole** (U-Bügel 80 × 80, Schenkel 8 mm, Steg 12 mm unter z 680) mit senkrechter Hülse für einen
+  Lampen-, Lupen- oder Monitorarm (Zapfen Ø 12, Maß am Arm prüfen). Je 4 × M8 in beiden Nutreihen an Tisch A und B,
+  verschraubt von innen. Sie hängt an zwei Tischen und ist damit steifer als ein Anbau an einer Seite.
+  Sie lässt sich an jede Stelle der Fuge setzen, außer unter die Laschen oben (y 100..140, 480..520, 860..900).
+
 ### Fugenmodul
 - Ein Fugenmodul verbindet beide Tische an ihren Beinen (Kopplungsstellen) und am oberen Rahmen.
 - Die Fuge ist damit **selbst ein Modul**. Je nach Bedarf gibt es:
-  - **Fugenleiste**: Abdeckung bündig mit der Arbeitsfläche, oben mit eigener Werkzeugschiene. Die Fläche wirkt
-    durchgehend, und es fällt nichts durch.
+  - **Fugenkonsole**: Halter für Arme und Leuchten (siehe oben).
+  - **Fugenleiste**: Abdeckstücke bündig mit der Arbeitsfläche, mit Ausschnitt dort, wo eine Fugenkonsole sitzt.
+    Die Fläche wirkt durchgehend, und es fällt nichts durch.
   - **Fugensäule**: gemeinsame Stütze für zwei Tische. Sie trägt Klasse-S-Module beider Seiten, z. B. eine
     gemeinsame Lichtrahmen-Stütze. Das löst offene Frage 11.
   - **Fugenkanal**: Kabelkanal für powerCON, Ethernet, Bus und PE zwischen den Tischen.
@@ -146,18 +162,20 @@ Forex-Seitenwand (`tisch_8080_motedis.py`). Eine Lasche unter dem Rahmen würde 
 | Teil | Maß | Löcher | Stoß | Fuge | sitzt auf |
 |---|---|---|---|---|---|
 | Lasche oben, 2 Loch | 80 × 40 × 6, Alu | 2 | 3 | – | äußere Nutreihe oben A und B, y 120 / 500 / 880 |
-| Lasche oben, 4 Loch | 160 × 40 × 6, Alu | 4 | – | 3 | A, Fugenträger (2 Reihen), B |
+| Lasche oben, 2 Loch lang | 160 × 40 × 6, Alu | 2 | – | 3 | A und B, über die offene Fuge (v4) |
 | Beinlasche, 4 Loch | 76 × 120 × 8, Alu | 4 | 4 | – | Stirnseite Bein A und B, vorn und hinten, z 140..260 und 560..680 |
 | Beinlasche, 8 Loch | 156 × 120 × 8, Alu | 8 | – | 4 | Bein A, Fugensäule (2 Reihen), Bein B |
-| Fugenträger | 8080 × 920, x 1050..1130, y 40..960, z 680..760 | – | – | 1 | bündig mit dem oberen Rahmen; oben zwei freie Nutreihen = Werkzeugschiene in der Fuge |
-| Fugensäule | 4080 × 710 (z 50..760), y 0..40 und 960..1000, mit 2 Stellfüßen | – | – | 2 | Fugenträger mit 2 Stoßverbindern je Ende; hinten bis 1410 lang als gemeinsame Lichtrahmen-Stütze (`SAEULE_HINTEN_H = 1460`) |
+| ~~Fugenträger~~ | entfällt (v4) | – | – | – | deckte die Seitenflächen ab; Fuge bleibt oben offen |
+| Fugenkonsole | U-Bügel 80 × 80, Schenkel 8, Steg 12, Hülse Ø 30 / 12,5 | 8 | – | nach Bedarf | Seitenflächen A und B, z 700/740; Schlüsselraum SW 6 im Makro geprüft |
+| Fugensäule | 4080 × 710 (z 50..760), y 0..40 und 960..1000, mit 2 Stellfüßen | – | – | 2 | steht frei, gehalten von den Beinlaschen oder Klammern; hinten bis 1410 lang als gemeinsame Lichtrahmen-Stütze (`SAEULE_HINTEN_H = 1460`) |
 
 - Laschen oben liegen bei z 760..766, also unter der Plattenoberkante (780), und füllen genau den Raum zwischen den
-  Platten (Stoß 80 mm, Fuge 160 mm). Die Fuge bleibt eine um 20 mm vertiefte Werkzeugschiene; eine bündige
-  Abdeckleiste ist möglich (Taschen für die Laschen).
+  Platten (Stoß 80 mm, Fuge 160 mm). Bei der Fuge überbrücken sie die offenen 80 mm mit je einem Loch in A und B.
 - Beinlaschen enden 2 mm neben den Schubladenblenden (x ≤ 1008,85); Schubladen samt Auszug bleiben frei.
-- Prüfung im Makro (beide Modi): **0 Kollisionen** mit Rahmen, Platte, Forex, Schubladen und Auszugsraum;
-  **alle Löcher auf einer Nutmitte** einer Längsfläche (Stoß 22, Fuge 44). Rahmen dort vereinfacht als Quader.
+- Prüfung im Makro (v4): **0 Kollisionen** mit Rahmen, Platte, Forex, Schubladen und Auszugsraum, dazu der
+  Schlüsselraum SW 6 an allen 8 Schrauben der Fugenkonsole; **alle Löcher auf einer Nutmitte** einer Längsfläche
+  (Stoß 22, Fuge 46 mit Laschen, 16 mit Klammern). Rahmen dort vereinfacht als Quader.
+  Bilder: `docs/images/tischverbund_fugenkonsole{,_nah}.png`.
 - Stücklisten: `bom/tischverbund_stoss_bom.csv`, `bom/tischverbund_fuge_bom.csv`.
   Bilder: `docs/images/tischverbund_{stoss,fuge}{,_vorn,_hinten}.png`.
 - Erdung: Laschen sind wegen Eloxal keine Schutzleiterverbindung; eigene PE-Verbindung A–B (Elektrofachkraft).
@@ -225,7 +243,7 @@ Die Backe ist **neu für Nut 8 (Motedis I-Typ)** entwickelt, Maße aus `P40L_N8_
 - Messung (M3): Klasse-L- und M-Zielwerte am gebauten Tisch.
 
 ## Offen
-- Fuge als Regel oder Stoß als Regel?
+- Fuge als Regel oder Stoß als Regel? (Mit offener Fuge spricht mehr für die Fuge: dort sitzen Arme und Leuchten.)
 - Zielwerte der Lastklassen bestätigen (Datenblatt Nutenstein Motedis I-Typ Nut 8, Rechnung, Messung).
 - Mindestabstand Rücken an Rücken (Rackzugang).
 - Verbinder (Abschnitt 6): Blechstärken und Schraubenlängen am Teil prüfen; einschwenkbarer Nutenstein Motedis Nut 8 auswählen; Lasten der Laschen rechnen.

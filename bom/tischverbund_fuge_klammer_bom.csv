@@ -2,8 +2,9 @@ Teil;Bezug;Menge;Einheit;Bemerkung
 Backe Spannklammer Nut 8 (STL cad/stl/tischverbund_backe_nut8.stl), 34 x 24 x 60 + Hakensteg, Sechskanttasche SW 13,3;Druck PA-CF (ASA fuer Muster), z = Steglaenge, 100 % Fuellung im Steg;8;Stk;"A und B sind dasselbe Teil; Steg gerade einstecken, 3 mm zur Nachbarseite schieben"
 Zylinderschraube DIN 912 M8 x 140 (8.8);verzinkt;4;Stk;"Kopf versenkt in Backe A (Klemmlaenge 130 mm), Innensechskant SW 6; handfest ca. 2 Nm (ca. 1,3 kN), nicht mehr"
 Sechskantmutter ISO 4032 M8;verzinkt;4;Stk;"in der Sechskanttasche von Backe B, verdrehsicher; zum Ansetzen mit etwas Klebeband oder Fett halten"
-Fugentraeger Aluprofil 80x80L I-Typ Nut 8, Zuschnitt 920 mm;Motedis 80x80L;1;Stk;"wie Variante Laschen; oben ohne Laschen nur aufgelegt und von den Beinen eingeklemmt"
-Fugensaeule Aluprofil 40x80L I-Typ Nut 8, Zuschnitt 710 / 710 mm;Motedis 40x80L;2;Stk;Distanz fuer die Klammern
-Stossverbinder I-SSV fuer 80x80L;Motedis;4;Stk;Fugentraeger an Fugensaeulen
+Fugensaeule Aluprofil 40x80L I-Typ Nut 8, Zuschnitt 710 / 710 mm;Motedis 40x80L;2;Stk;"Distanz fuer die Klammern; Fuge oben offen (v4)"
 Stellfuss M8 (wie Tisch);wie Tisch;4;Stk;2 je Fugensaeule
+Fugenkonsole (U-Buegel) 80 x 80, Schenkel 8 mm, Steg 12 mm, Huelse D 30 / Bohrung 12.5;Alu gefraest oder Druck PA-CF (Muster);1;Stk;"an beiden Seitenflaechen, je 4 x M8 in z 700/740; Huelse fuer Lampenarm-Zapfen D 12 (Zapfenmass am Arm pruefen)"
+Zylinderschraube DIN 912 M8x16;DIN 912;8;Stk;Fugenkonsole, von innen mit SW 6
+Nutenstein einschwenkbar I-Typ Nut 8 M8;Motedis, Artikel klaeren;8;Stk;"Fugenkonsole; von oben in die Seitennut einschwenken"
 Erdungsverbindung Tisch A - Tisch B (gruen-gelb, Kabelschuh M6, Zahnscheiben);Elektrofachkraft;1;Satz;Eloxal isoliert: Laschen sind keine PE-Verbindung (ADR 0016, SAFETY.md)

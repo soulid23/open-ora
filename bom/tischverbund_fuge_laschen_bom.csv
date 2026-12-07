@@ -1,13 +1,14 @@
 Teil;Bezug;Menge;Einheit;Bemerkung
-Fugentraeger Aluprofil 80x80L I-Typ Nut 8, Zuschnitt 920 mm;Motedis 80x80L;1;Stk;Stirnseiten: je 2 Stossverbinder in die Fugensaeulen
 Fugensaeule Aluprofil 40x80L I-Typ Nut 8, Zuschnitt 710 mm;Motedis 40x80L;1;Stk;"vorn; unten 2 x Gewinde M8 fuer Stellfuesse"
 Fugensaeule Aluprofil 40x80L I-Typ Nut 8, Zuschnitt 710 mm;Motedis 40x80L;1;Stk;"hinten; 1410 mm als gemeinsame Lichtrahmen-Stuetze"
-Stossverbinder / Profilende-Option I-SSV fuer 80x80L;Motedis, Option am 80x80L;4;Stk;Fugentraeger an Fugensaeulen, 2 je Ende
 Stellfuss M8 (wie Tisch);wie Tisch;4;Stk;2 je Fugensaeule
-Lasche oben 160 x 40 x 6, 4 Langloecher 9 x 14 (Raster 40);Alu AlMg3;3;Stk;Tisch A, Fugentraeger (2 Nuten), Tisch B
+Lasche oben 160 x 40 x 6, 2 Langloecher 9 x 14;Alu AlMg3;3;Stk;Tisch A und Tisch B, ueber die offene Fuge (v4)
 Beinlasche 156 x 120 x 8, 8 Langloecher 9 x 14 (Raster 40 x 80);Alu AlMg3;4;Stk;"Bein A, Fugensaeule (2 Nuten), Bein B; vorn und hinten, unten und oben"
-Zylinderschraube DIN 912 M8x16;DIN 912;12;Stk;"Laschen oben (6 mm); Laenge am Teil pruefen"
+Zylinderschraube DIN 912 M8x16;DIN 912;6;Stk;"Laschen oben (6 mm); Laenge am Teil pruefen"
 Zylinderschraube DIN 912 M8x20;DIN 912;32;Stk;"Beinlaschen (8 mm); Laenge am Teil pruefen"
-Scheibe DIN 125 M8 (8,4);DIN 125;44;Stk;unter jedem Langloch
-Nutenstein einschwenkbar I-Typ Nut 8 M8;Motedis, Artikel klaeren;44;Stk;von vorn einsetzbar, Tische muessen nicht zerlegt werden
+Scheibe DIN 125 M8 (8,4);DIN 125;38;Stk;unter jedem Langloch
+Nutenstein einschwenkbar I-Typ Nut 8 M8;Motedis, Artikel klaeren;38;Stk;von vorn einsetzbar, Tische muessen nicht zerlegt werden
+Fugenkonsole (U-Buegel) 80 x 80, Schenkel 8 mm, Steg 12 mm, Huelse D 30 / Bohrung 12.5;Alu gefraest oder Druck PA-CF (Muster);1;Stk;"an beiden Seitenflaechen, je 4 x M8 in z 700/740; Huelse fuer Lampenarm-Zapfen D 12 (Zapfenmass am Arm pruefen)"
+Zylinderschraube DIN 912 M8x16;DIN 912;8;Stk;Fugenkonsole, von innen mit SW 6
+Nutenstein einschwenkbar I-Typ Nut 8 M8;Motedis, Artikel klaeren;8;Stk;"Fugenkonsole; von oben in die Seitennut einschwenken"
 Erdungsverbindung Tisch A - Tisch B (gruen-gelb, Kabelschuh M6, Zahnscheiben);Elektrofachkraft;1;Satz;Eloxal isoliert: Laschen sind keine PE-Verbindung (ADR 0016, SAFETY.md)

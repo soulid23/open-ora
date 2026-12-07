@@ -1,4 +1,8 @@
-# open-ora | cad/macros/tischverbund.py | v2 (07.12.2026)
+# open-ora | cad/macros/tischverbund.py | v4 (07.12.2026)
+# v4 (07.12.2026): Fuge oben OFFEN (Vorgabe: Lampenarm muss in der Fuge an die Seitenflaechen beider Tische geschraubt werden
+#     koennen). Kein durchgehender Fugentraeger mehr; die Seitenflaechen der 8080-Seitenholme (y 80..920, Nutreihen z 700/740)
+#     bleiben frei. Laschen oben ueberbruecken die Fuge mit 2 Loechern. Neu: Fugenkonsole (U-Buegel, KONSOLE_Y) an beiden
+#     Seitenflaechen mit Huelse fuer einen Lampenarm (Platzhalter); Pruefung des Schluesselraums SW 6 an jeder Schraube.
 # v3 (07.12.2026): Mutter und Schraubenkopf versenkt in der Backe (Sechskanttasche SW 13,3, 13 tief, gleiche Tasche fuer
 #     Mutter ISO 4032 M8 und Kopf DIN 912 M8, damit A und B dasselbe Teil bleiben), Aussenkanten gerundet R 3.
 # v2: Spaltbreite "schmal" (10 mm) und VERBINDER = "klammer": gedruckte Spannklammer mit Hakensteg fuer Nut 8 (Motedis I-Typ)
@@ -38,6 +42,10 @@ try:
     FRONT_MODE
 except NameError:
     FRONT_MODE = "1HE"                # Schubladen vorn wie tisch_8080_motedis.py (fuer die Kollisionspruefung)
+try:
+    KONSOLE_Y
+except NameError:
+    KONSOLE_Y = (260.0,)              # Fugenkonsole(n) fuer Lampenarm: Anfang in y (80 lang); nicht unter die Laschen oben legen
 try:
     SAEULE_HINTEN_H
 except NameError:
@@ -147,7 +155,7 @@ tisch("B", X_B)
 if MODE == "fuge":
     g = "Fugenmodul"
     xf = W
-    quader("Fugentraeger_8080", "8080", g, xf, P, Z_UP0, GAP, D - 2 * P, T, profil=True)
+    # v4: kein Fugentraeger mehr, die Fuge bleibt oben offen (Seitenflaechen frei fuer Module)
     quader("Fugensaeule_vorn_4080", "4080", g, xf, 0, FOOT, GAP, P, Z_UP1 - FOOT, profil=True)
     quader("Fugensaeule_hinten_4080", "4080", g, xf, D - P, FOOT, GAP, P, SAEULE_HINTEN_H - FOOT, profil=True)
     for y in (20.0, D - 20.0):
@@ -176,7 +184,7 @@ def lasche(name, x0, y0, z0, dx, dy, dz, pts, normal, group="Verbinder"):
 
 
 if VERBINDER == "laschen":
-    xs_oben = {"stoss": (W - 20.0, W + 20.0), "fuge": (W - 20.0, W + 20.0, W + 60.0, W + GAP + 20.0)}[MODE]
+    xs_oben = {"stoss": (W - 20.0, W + 20.0), "fuge": (W - 20.0, W + GAP + 20.0)}[MODE]   # v4: ueber die offene Fuge
     for i, y in enumerate(LASCHE_Y):
         xa, xb = xs_oben[0] - 20.0, xs_oben[-1] + 20.0
         lasche("Lasche_oben_%d_%dLoch" % (i + 1, len(xs_oben)), xa, y - 20.0, Z_UP1, xb - xa, 40.0, LT_OBEN,
@@ -191,6 +199,50 @@ if VERBINDER == "laschen":
             lasche("Beinlasche_%s_%s_%dLoch" % (face, ("unten", "oben")[k], len(pts)), xa, y0, z0, xb - xa, LT_BEIN, z1 - z0,
                    pts, (0, ny, 0))
 
+
+# ---------------- Fugenkonsole fuer Lampenarm (nur MODE "fuge", v4) ----------------
+# U-Buegel: zwei Schenkel 8 mm an den Seitenflaechen von Tisch A und B (je 4 x M8 in beiden Nutreihen z 700/740),
+# Steg unten (unter z 680) mit senkrechter Huelse fuer den Zapfen des Lampenarms. Verschraubt wird von innen (SW 6).
+KS_T, KS_L, KS_STEG = 8.0, 80.0, 12.0          # Schenkeldicke, Laenge in y, Stegdicke
+HUELSE_D, HUELSE_BOHR, HUELSE_TOP = 30.0, 12.5, Z_UP1 + PLATE_T + 20.0   # Huelse Aussen-D, Bohrung (Zapfen 12), Oberkante
+SCHL_REICH = 35.0                              # Platz fuer den kurzen Schenkel SW 6 hinter dem Schraubenkopf
+konsolen, schl_raum = [], []
+if MODE == "fuge":
+    for i, y0 in enumerate(KONSOLE_Y):
+        n = "Fugenkonsole_%d" % (i + 1)
+        u = Part.makeBox(KS_T, KS_L, Z_UP1 - (Z_UP0 - KS_STEG), V(W, y0, Z_UP0 - KS_STEG))
+        u = u.fuse(Part.makeBox(KS_T, KS_L, Z_UP1 - (Z_UP0 - KS_STEG), V(W + GAP - KS_T, y0, Z_UP0 - KS_STEG)))
+        u = u.fuse(Part.makeBox(GAP, KS_L, KS_STEG, V(W, y0, Z_UP0 - KS_STEG)))
+        xc, yc = W + GAP / 2, y0 + KS_L / 2
+        u = u.fuse(Part.makeCylinder(HUELSE_D / 2, HUELSE_TOP - (Z_UP0 - KS_STEG), V(xc, yc, Z_UP0 - KS_STEG)))
+        u = u.removeSplitter()
+        u = u.cut(Part.makeCylinder(HUELSE_BOHR / 2, HUELSE_TOP - Z_UP0 + KS_STEG + 2, V(xc, yc, Z_UP0 - KS_STEG - 1)))
+        pts = []
+        for side, xf_, nx in (("A", W, -1), ("B", W + GAP, +1)):
+            for yy in (y0 + 20.0, y0 + 60.0):
+                for zz in (Z_UP0 + 20.0, Z_UP0 + 60.0):
+                    u = u.cut(Part.makeCylinder(LOCH_D / 2, KS_T + 2, V(xf_ - nx * (KS_T + 1), yy, zz), V(nx, 0, 0)))
+                    holes.append((n, V(xf_, yy, zz), V(nx, 0, 0)))
+                    # Schraubenkopf DIN 912 M8 (D 13, 8 hoch) innen am Schenkel und Raum fuer den Schluessel SW 6
+                    xk = xf_ - nx * KS_T
+                    kopf = Part.makeCylinder(6.5, 8.0, V(xk, yy, zz), V(-nx, 0, 0))
+                    pts.append(kopf)
+                    xr0 = xk - nx * 8.0
+                    schl_raum.append(("%s_%s_y%.0f_z%.0f" % (n, side, yy, zz),
+                                      Part.makeBox(SCHL_REICH, 7.0, 7.0, V(min(xr0, xr0 - nx * SCHL_REICH), yy - 3.5, zz - 3.5))))
+        add(n, u, "lasche", "Verbinder")
+        add(n + "_Schrauben", pts[0].fuse(pts[1:]), "fuss", "Verbinder")
+        konsolen.append(n)
+        # Platzhalter Lampenarm (nicht geprueft): Zapfen, zwei Arme, Leuchtenkopf ueber dem Tisch
+        zz0 = HUELSE_TOP
+        arm = Part.makeCylinder(6.0, 60.0, V(xc, yc, zz0 - 40.0))
+        p1, p2 = V(xc, yc, zz0 + 20.0), V(xc - 260.0, yc + 120.0, zz0 + 420.0)
+        p3 = V(xc - 560.0, yc + 260.0, zz0 + 300.0)
+        for a_, b_ in ((p1, p2), (p2, p3)):
+            arm = arm.fuse(Part.makeCylinder(8.0, (b_ - a_).Length, a_, b_ - a_))
+            arm = arm.fuse(Part.makeSphere(12.0, b_))
+        kopf_l = Part.makeCylinder(90.0, 35.0, p3 - V(0, 0, 35.0))
+        add(n + "_Lampenarm_Platzhalter", arm.fuse(kopf_l), "4080", "Platzhalter", check=False, transp=20)
 
 # ---------------- Spannklammer (gedruckt) ----------------
 # Backe A sitzt mit dem Hakensteg in der Nut von Bein A und zieht zur Nachbarseite (+x); Backe B ist dasselbe Teil um 180 Grad
@@ -302,9 +354,14 @@ if MODE == "fuge":
             v = parts[f]["shape"].common(parts[o]["shape"]).Volume
             if v > EPS:
                 coll.append((f, o, v))
-    v = parts["Fugentraeger_8080"]["shape"].common(parts["Fugensaeule_hinten_4080"]["shape"]).Volume
-    if v > EPS:
-        coll.append(("Fugentraeger_8080", "Fugensaeule_hinten_4080", v))
+    # Schluesselraum SW 6 an jeder Schraube der Fugenkonsole: darf nichts schneiden (ausser Luft)
+    alle = [n for n, p in parts.items() if p["check"] and not n.endswith("_Schrauben")]
+    for rn, rs in schl_raum:
+        for o in alle:
+            if rs.BoundBox.intersect(parts[o]["shape"].BoundBox):
+                v = rs.common(parts[o]["shape"]).Volume
+                if v > EPS:
+                    coll.append(("Schluesselraum " + rn, o, v))
 
 # ---------------- Pruefung 2: Loch auf Nutmitte einer Laengsflaeche ----------------
 def nut_ziel(p, n):
@@ -341,7 +398,7 @@ for lname, p, n in holes:
 
 print("=" * 70)
 print("Tischverbund %s / %s (Schubladen %s): Abstand %.0f mm, Tischraster %.0f mm" % (MODE, VERBINDER, FRONT_MODE, GAP, W + GAP))
-print("Kollisionen: %d" % len(coll))
+print("Kollisionen: %d (inkl. Schluesselraum SW 6 an %d Schrauben der Fugenkonsole)" % (len(coll), len(schl_raum)))
 for c in coll:
     print("  %s / %s: %.1f mm3" % c)
 print("Loecher: %d, davon nicht auf einer Nut: %d" % (len(holes), len(bad)))
@@ -397,9 +454,7 @@ if VERBINDER == "klammer":
         rows.append(["Distanzstueck 10 x 40 x 60 (STL cad/stl/tischverbund_distanz_10.stl)", "Druck PA-CF/ASA", nk, "Stk", "zwischen den Beinen auf Hoehe der Klammer"])
     if MODE == "fuge":
         rows += [
-            ["Fugentraeger Aluprofil 80x80L I-Typ Nut 8, Zuschnitt %.0f mm" % (D - 2 * P), "Motedis 80x80L", 1, "Stk", "wie Variante Laschen; oben ohne Laschen nur aufgelegt und von den Beinen eingeklemmt"],
-            ["Fugensaeule Aluprofil 40x80L I-Typ Nut 8, Zuschnitt %.0f / %.0f mm" % (Z_UP1 - FOOT, SAEULE_HINTEN_H - FOOT), "Motedis 40x80L", 2, "Stk", "Distanz fuer die Klammern"],
-            ["Stossverbinder I-SSV fuer 80x80L", "Motedis", 4, "Stk", "Fugentraeger an Fugensaeulen"],
+            ["Fugensaeule Aluprofil 40x80L I-Typ Nut 8, Zuschnitt %.0f / %.0f mm" % (Z_UP1 - FOOT, SAEULE_HINTEN_H - FOOT), "Motedis 40x80L", 2, "Stk", "Distanz fuer die Klammern; Fuge oben offen (v4)"],
             ["Stellfuss M8 (wie Tisch)", "wie Tisch", 4, "Stk", "2 je Fugensaeule"],
         ]
     loch_oben = loch_bein = 0
@@ -417,12 +472,10 @@ elif MODE == "stoss":
     ]
 else:
     rows += [
-        ["Fugentraeger Aluprofil 80x80L I-Typ Nut 8, Zuschnitt %.0f mm" % (D - 2 * P), "Motedis 80x80L", 1, "Stk", "Stirnseiten: je 2 Stossverbinder in die Fugensaeulen"],
         ["Fugensaeule Aluprofil 40x80L I-Typ Nut 8, Zuschnitt %.0f mm" % (Z_UP1 - FOOT), "Motedis 40x80L", 1, "Stk", "vorn; unten 2 x Gewinde M8 fuer Stellfuesse"],
         ["Fugensaeule Aluprofil 40x80L I-Typ Nut 8, Zuschnitt %.0f mm" % (SAEULE_HINTEN_H - FOOT), "Motedis 40x80L", 1, "Stk", "hinten; 1410 mm als gemeinsame Lichtrahmen-Stuetze"],
-        ["Stossverbinder / Profilende-Option I-SSV fuer 80x80L", "Motedis, Option am 80x80L", 4, "Stk", "Fugentraeger an Fugensaeulen, 2 je Ende"],
         ["Stellfuss M8 (wie Tisch)", "wie Tisch", 4, "Stk", "2 je Fugensaeule"],
-        ["Lasche oben 160 x 40 x 6, 4 Langloecher 9 x 14 (Raster 40)", "Alu AlMg3", n_oben, "Stk", "Tisch A, Fugentraeger (2 Nuten), Tisch B"],
+        ["Lasche oben 160 x 40 x 6, 2 Langloecher 9 x 14", "Alu AlMg3", n_oben, "Stk", "Tisch A und Tisch B, ueber die offene Fuge (v4)"],
         ["Beinlasche 156 x 120 x 8, 8 Langloecher 9 x 14 (Raster 40 x 80)", "Alu AlMg3", n_bein, "Stk", "Bein A, Fugensaeule (2 Nuten), Bein B; vorn und hinten, unten und oben"],
     ]
 rows += [] if VERBINDER == "klammer" else [
@@ -431,6 +484,12 @@ rows += [] if VERBINDER == "klammer" else [
     ["Scheibe DIN 125 M8 (8,4)", "DIN 125", loch_oben + loch_bein, "Stk", "unter jedem Langloch"],
     ["Nutenstein einschwenkbar I-Typ Nut 8 M8", "Motedis, Artikel klaeren", loch_oben + loch_bein, "Stk", "von vorn einsetzbar, Tische muessen nicht zerlegt werden"],
 ]
+if konsolen:
+    rows += [
+        ["Fugenkonsole (U-Buegel) %.0f x %.0f, Schenkel %.0f mm, Steg %.0f mm, Huelse D %.0f / Bohrung %.1f" % (GAP, KS_L, KS_T, KS_STEG, HUELSE_D, HUELSE_BOHR), "Alu gefraest oder Druck PA-CF (Muster)", len(konsolen), "Stk", "an beiden Seitenflaechen, je 4 x M8 in z 700/740; Huelse fuer Lampenarm-Zapfen D 12 (Zapfenmass am Arm pruefen)"],
+        ["Zylinderschraube DIN 912 M8x16", "DIN 912", 8 * len(konsolen), "Stk", "Fugenkonsole, von innen mit SW 6"],
+        ["Nutenstein einschwenkbar I-Typ Nut 8 M8", "Motedis, Artikel klaeren", 8 * len(konsolen), "Stk", "Fugenkonsole; von oben in die Seitennut einschwenken"],
+    ]
 rows += [
     ["Erdungsverbindung Tisch A - Tisch B (gruen-gelb, Kabelschuh M6, Zahnscheiben)", "Elektrofachkraft", 1, "Satz", "Eloxal isoliert: Laschen sind keine PE-Verbindung (ADR 0016, SAFETY.md)"],
 ]
