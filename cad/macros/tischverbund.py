@@ -3,6 +3,8 @@
 #     koennen). Kein durchgehender Fugentraeger mehr; die Seitenflaechen der 8080-Seitenholme (y 80..920, Nutreihen z 700/740)
 #     bleiben frei. Laschen oben ueberbruecken die Fuge mit 2 Loechern. Neu: Fugenkonsole (U-Buegel, KONSOLE_Y) an beiden
 #     Seitenflaechen mit Huelse fuer einen Lampenarm (Platzhalter); Pruefung des Schluesselraums SW 6 an jeder Schraube.
+#     KONSOLE_MAT "druck" (Standard): Schenkel 12, Steg 16, Huelse D 36, zwei Rippen; STL nach cad/stl/ (Druck wie eingebaut,
+#     Steg auf dem Bett). "alu": Schenkel 8, Steg 12, Huelse D 30 (gefraest).
 # v3 (07.12.2026): Mutter und Schraubenkopf versenkt in der Backe (Sechskanttasche SW 13,3, 13 tief, gleiche Tasche fuer
 #     Mutter ISO 4032 M8 und Kopf DIN 912 M8, damit A und B dasselbe Teil bleiben), Aussenkanten gerundet R 3.
 # v2: Spaltbreite "schmal" (10 mm) und VERBINDER = "klammer": gedruckte Spannklammer mit Hakensteg fuer Nut 8 (Motedis I-Typ)
@@ -203,8 +205,19 @@ if VERBINDER == "laschen":
 # ---------------- Fugenkonsole fuer Lampenarm (nur MODE "fuge", v4) ----------------
 # U-Buegel: zwei Schenkel 8 mm an den Seitenflaechen von Tisch A und B (je 4 x M8 in beiden Nutreihen z 700/740),
 # Steg unten (unter z 680) mit senkrechter Huelse fuer den Zapfen des Lampenarms. Verschraubt wird von innen (SW 6).
-KS_T, KS_L, KS_STEG = 8.0, 80.0, 12.0          # Schenkeldicke, Laenge in y, Stegdicke
-HUELSE_D, HUELSE_BOHR, HUELSE_TOP = 30.0, 12.5, Z_UP1 + PLATE_T + 20.0   # Huelse Aussen-D, Bohrung (Zapfen 12), Oberkante
+try:
+    KONSOLE_MAT
+except NameError:
+    KONSOLE_MAT = "druck"                      # "druck" (PETG-CF/PA-CF/ASA) | "alu"
+try:
+    ZAPFEN_D
+except NameError:
+    ZAPFEN_D = 12.0                            # Zapfen des Lampenarms (am Arm messen!), Bohrung = ZAPFEN_D + 0,5
+if KONSOLE_MAT == "druck":
+    KS_T, KS_L, KS_STEG, HUELSE_D = 12.0, 80.0, 16.0, 36.0
+else:
+    KS_T, KS_L, KS_STEG, HUELSE_D = 8.0, 80.0, 12.0, 30.0
+HUELSE_BOHR, HUELSE_TOP = ZAPFEN_D + 0.5, Z_UP1 + PLATE_T + 20.0
 SCHL_REICH = 35.0                              # Platz fuer den kurzen Schenkel SW 6 hinter dem Schraubenkopf
 konsolen, schl_raum = [], []
 if MODE == "fuge":
@@ -215,11 +228,13 @@ if MODE == "fuge":
         u = u.fuse(Part.makeBox(GAP, KS_L, KS_STEG, V(W, y0, Z_UP0 - KS_STEG)))
         xc, yc = W + GAP / 2, y0 + KS_L / 2
         u = u.fuse(Part.makeCylinder(HUELSE_D / 2, HUELSE_TOP - (Z_UP0 - KS_STEG), V(xc, yc, Z_UP0 - KS_STEG)))
+        if KONSOLE_MAT == "druck":                 # Rippe in y ueber den Steg, niedrig genug fuer den Schluesselweg (z 696,5)
+            u = u.fuse(Part.makeBox(8.0, KS_L, 14.0, V(xc - 4.0, y0, Z_UP0)))
         u = u.removeSplitter()
         u = u.cut(Part.makeCylinder(HUELSE_BOHR / 2, HUELSE_TOP - Z_UP0 + KS_STEG + 2, V(xc, yc, Z_UP0 - KS_STEG - 1)))
         pts = []
         for side, xf_, nx in (("A", W, -1), ("B", W + GAP, +1)):
-            for yy in (y0 + 20.0, y0 + 60.0):
+            for yy in (y0 + 14.0, y0 + KS_L - 14.0):   # Schrauben aussen, damit der Schluessel an der Huelse vorbeikommt
                 for zz in (Z_UP0 + 20.0, Z_UP0 + 60.0):
                     u = u.cut(Part.makeCylinder(LOCH_D / 2, KS_T + 2, V(xf_ - nx * (KS_T + 1), yy, zz), V(nx, 0, 0)))
                     holes.append((n, V(xf_, yy, zz), V(nx, 0, 0)))
@@ -232,6 +247,8 @@ if MODE == "fuge":
                                       Part.makeBox(SCHL_REICH, 7.0, 7.0, V(min(xr0, xr0 - nx * SCHL_REICH), yy - 3.5, zz - 3.5))))
         add(n, u, "lasche", "Verbinder")
         add(n + "_Schrauben", pts[0].fuse(pts[1:]), "fuss", "Verbinder")
+        if i == 0:
+            KONSOLE_SHAPE = u.translated(V(-W, -y0, -(Z_UP0 - KS_STEG)))   # Druckteil, Steg auf z = 0
         konsolen.append(n)
         # Platzhalter Lampenarm (nicht geprueft): Zapfen, zwei Arme, Leuchtenkopf ueber dem Tisch
         zz0 = HUELSE_TOP
@@ -428,7 +445,7 @@ if VERBINDER == "klammer" and SEC40 is not None:
         print("  %s: %.1f mm3" % e)
 
 # ---------------- STL fuer den Druck ----------------
-if VERBINDER == "klammer":
+if VERBINDER == "klammer" or (konsolen and KONSOLE_MAT == "druck"):
     try:
         import Mesh, MeshPart
         stl_dir = os.path.join(REPO, "cad", "stl")
@@ -436,8 +453,10 @@ if VERBINDER == "klammer":
         b = BACKE.copy(); b.translate(V(-K_X0, KT, 0))       # Druckrichtung z = Steglaengsrichtung (Steg und Haken in der Schichtebene)
         MeshPart.meshFromShape(Shape=b, LinearDeflection=0.05, AngularDeflection=0.2).write(os.path.join(stl_dir, "tischverbund_backe_nut8.stl"))
         d10 = Part.makeBox(10.0, P, KH)
+        if konsolen and KONSOLE_MAT == "druck":
+            MeshPart.meshFromShape(Shape=KONSOLE_SHAPE, LinearDeflection=0.05, AngularDeflection=0.2).write(os.path.join(stl_dir, "tischverbund_fugenkonsole.stl"))
         MeshPart.meshFromShape(Shape=d10, LinearDeflection=0.05).write(os.path.join(stl_dir, "tischverbund_distanz_10.stl"))
-        print("STL:", stl_dir, "(tischverbund_backe_nut8.stl, tischverbund_distanz_10.stl)")
+        print("STL:", stl_dir, "(tischverbund_backe_nut8.stl, tischverbund_distanz_10.stl%s)" % (", tischverbund_fugenkonsole.stl" if konsolen and KONSOLE_MAT == "druck" else ""))
     except Exception as e:
         print("STL nicht geschrieben:", e)
 
@@ -486,7 +505,7 @@ rows += [] if VERBINDER == "klammer" else [
 ]
 if konsolen:
     rows += [
-        ["Fugenkonsole (U-Buegel) %.0f x %.0f, Schenkel %.0f mm, Steg %.0f mm, Huelse D %.0f / Bohrung %.1f" % (GAP, KS_L, KS_T, KS_STEG, HUELSE_D, HUELSE_BOHR), "Alu gefraest oder Druck PA-CF (Muster)", len(konsolen), "Stk", "an beiden Seitenflaechen, je 4 x M8 in z 700/740; Huelse fuer Lampenarm-Zapfen D 12 (Zapfenmass am Arm pruefen)"],
+        ["Fugenkonsole (U-Buegel) %.0f x %.0f, Schenkel %.0f mm, Steg %.0f mm, Huelse D %.0f / Bohrung %.1f%s" % (GAP, KS_L, KS_T, KS_STEG, HUELSE_D, HUELSE_BOHR, " (STL cad/stl/tischverbund_fugenkonsole.stl)" if KONSOLE_MAT == "druck" else ""), "Druck PETG-CF oder PA-CF, wie eingebaut (Steg auf dem Bett), 5 Waende, 40 % Fuellung" if KONSOLE_MAT == "druck" else "Alu gefraest", len(konsolen), "Stk", "an beiden Seitenflaechen, je 4 x M8 in z 700/740; Huelse fuer Lampenarm-Zapfen D %.0f (am Arm messen); Schrauben handfest" % ZAPFEN_D],
         ["Zylinderschraube DIN 912 M8x16", "DIN 912", 8 * len(konsolen), "Stk", "Fugenkonsole, von innen mit SW 6"],
         ["Nutenstein einschwenkbar I-Typ Nut 8 M8", "Motedis, Artikel klaeren", 8 * len(konsolen), "Stk", "Fugenkonsole; von oben in die Seitennut einschwenken"],
     ]

@@ -68,7 +68,7 @@ def slug(t):
 
 def datei_link(d):
     d = (d or "").strip()
-    if re.match(r"^(cad|docs|bom)/\S+$", d) and not d.endswith(".stl") and os.path.exists(os.path.join(REPO, d)):
+    if re.match(r"^(cad|docs|bom)/\S+$", d) and os.path.exists(os.path.join(REPO, d)):
         return '<a href="%s%s">%s</a>' % (GH, d, html.escape(os.path.basename(d)))
     return ""
 

@@ -15,7 +15,7 @@ OO-VB-011;Verbinder & Abstandshalter;Spannklammer-Satz Stoß (2 Backen, DIN 912 
 OO-VB-012;Verbinder & Abstandshalter;Spannklammer-Satz Schmalfuge 10 (mit Distanzstück, DIN 912 M8 x 70);Entwurf;Bausatz;Tischverbinder;bom/tischverbund_schmal_klammer_bom.csv;
 OO-VB-013;Verbinder & Abstandshalter;Spannklammer-Satz Fuge 80 (DIN 912 M8 x 140);Entwurf;Bausatz;Tischverbinder;bom/tischverbund_fuge_klammer_bom.csv;mit Fugensäule
 OO-VB-020;Verbinder & Abstandshalter;Distanzstück 10 x 40 x 60;Entwurf;gedruckt;Abstandshalter;cad/stl/tischverbund_distanz_10.stl;Schmalfuge 10 mm
-OO-VB-021;Verbinder & Abstandshalter;Fugenkonsole für Lampenarm (U-Bügel 80 x 80, Hülse für Zapfen Ø 12);Entwurf;gefertigt;Abstandshalter;cad/macros/tischverbund.py;v4: ersetzt den durchgehenden Fugenträger
+OO-VB-021;Verbinder & Abstandshalter;Fugenkonsole für Lampenarm (U-Bügel 80 x 80, Hülse für Zapfen Ø 12);Entwurf;gedruckt;Abstandshalter;cad/stl/tischverbund_fugenkonsole.stl;v4: ersetzt den durchgehenden Fugenträger
 OO-VB-022;Verbinder & Abstandshalter;Fugensäule 40x80 x 710 mit Stellfuß;Entwurf;gefertigt;Abstandshalter;cad/macros/tischverbund.py;vorn und hinten
 OO-VB-023;Verbinder & Abstandshalter;Fugensäule hinten 1410 (gemeinsame Lichtrahmen-Stütze);Idee;gefertigt;Abstandshalter;cad/macros/tischverbund.py SAEULE_HINTEN_H;löst offene Frage 11
 OO-VB-030;Verbinder & Abstandshalter;Fugenleiste (Abdeckstücke bündig, mit Ausschnitt für Fugenkonsolen);Idee;gedruckt;Abstandshalter;;ESD-fähiges Filament, falls Arbeitsfläche

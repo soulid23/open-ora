@@ -11,3 +11,6 @@ __pycache__/
 cad/build/
 *.FCStd
 software/vision/ki-test/daten/
+# Druckdateien, die Teil des Sortiments sind (Nachdruck ohne FreeCAD)
+!cad/stl/
+!cad/stl/*.stl

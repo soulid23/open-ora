@@ -4,7 +4,7 @@ Zylinderschraube DIN 912 M8 x 140 (8.8);verzinkt;4;Stk;"Kopf versenkt in Backe A
 Sechskantmutter ISO 4032 M8;verzinkt;4;Stk;"in der Sechskanttasche von Backe B, verdrehsicher; zum Ansetzen mit etwas Klebeband oder Fett halten"
 Fugensaeule Aluprofil 40x80L I-Typ Nut 8, Zuschnitt 710 / 710 mm;Motedis 40x80L;2;Stk;"Distanz fuer die Klammern; Fuge oben offen (v4)"
 Stellfuss M8 (wie Tisch);wie Tisch;4;Stk;2 je Fugensaeule
-Fugenkonsole (U-Buegel) 80 x 80, Schenkel 8 mm, Steg 12 mm, Huelse D 30 / Bohrung 12.5;Alu gefraest oder Druck PA-CF (Muster);1;Stk;"an beiden Seitenflaechen, je 4 x M8 in z 700/740; Huelse fuer Lampenarm-Zapfen D 12 (Zapfenmass am Arm pruefen)"
+Fugenkonsole (U-Buegel) 80 x 80, Schenkel 12 mm, Steg 16 mm, Huelse D 36 / Bohrung 12.5 (STL cad/stl/tischverbund_fugenkonsole.stl);Druck PETG-CF oder PA-CF, wie eingebaut (Steg auf dem Bett), 5 Waende, 40 % Fuellung;1;Stk;"an beiden Seitenflaechen, je 4 x M8 in z 700/740; Huelse fuer Lampenarm-Zapfen D 12 (am Arm messen); Schrauben handfest"
 Zylinderschraube DIN 912 M8x16;DIN 912;8;Stk;Fugenkonsole, von innen mit SW 6
 Nutenstein einschwenkbar I-Typ Nut 8 M8;Motedis, Artikel klaeren;8;Stk;"Fugenkonsole; von oben in die Seitennut einschwenken"
 Erdungsverbindung Tisch A - Tisch B (gruen-gelb, Kabelschuh M6, Zahnscheiben);Elektrofachkraft;1;Satz;Eloxal isoliert: Laschen sind keine PE-Verbindung (ADR 0016, SAFETY.md)

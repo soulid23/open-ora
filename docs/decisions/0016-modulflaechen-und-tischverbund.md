@@ -100,6 +100,10 @@ Begründung:
   Lampen-, Lupen- oder Monitorarm (Zapfen Ø 12, Maß am Arm prüfen). Je 4 × M8 in beiden Nutreihen an Tisch A und B,
   verschraubt von innen. Sie hängt an zwei Tischen und ist damit steifer als ein Anbau an einer Seite.
   Sie lässt sich an jede Stelle der Fuge setzen, außer unter die Laschen oben (y 100..140, 480..520, 860..900).
+- **Gedruckte Fugenkonsole** (Standard im Makro, `KONSOLE_MAT = "druck"`): Schenkel 12 mm, Steg 16 mm, Hülse Ø 36,
+  Rippe über den Steg; STL `cad/stl/tischverbund_fugenkonsole.stl`, gedruckt wie eingebaut (Steg auf dem Bett),
+  PETG-CF oder PA-CF. Schrauben sitzen 14 mm von den Enden, damit der Schlüssel an der Hülse vorbeikommt
+  (im Makro geprüft). Budget gedruckt: 2 × 12 + 8 + 35 = 67 mm < 80 mm. Zapfen des Arms als `ZAPFEN_D` (Standard 12, am Arm messen).
 
 ### Fugenmodul
 - Ein Fugenmodul verbindet beide Tische an ihren Beinen (Kopplungsstellen) und am oberen Rahmen.

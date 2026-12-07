@@ -8,7 +8,7 @@ Zylinderschraube DIN 912 M8x16;DIN 912;6;Stk;"Laschen oben (6 mm); Laenge am Tei
 Zylinderschraube DIN 912 M8x20;DIN 912;32;Stk;"Beinlaschen (8 mm); Laenge am Teil pruefen"
 Scheibe DIN 125 M8 (8,4);DIN 125;38;Stk;unter jedem Langloch
 Nutenstein einschwenkbar I-Typ Nut 8 M8;Motedis, Artikel klaeren;38;Stk;von vorn einsetzbar, Tische muessen nicht zerlegt werden
-Fugenkonsole (U-Buegel) 80 x 80, Schenkel 8 mm, Steg 12 mm, Huelse D 30 / Bohrung 12.5;Alu gefraest oder Druck PA-CF (Muster);1;Stk;"an beiden Seitenflaechen, je 4 x M8 in z 700/740; Huelse fuer Lampenarm-Zapfen D 12 (Zapfenmass am Arm pruefen)"
+Fugenkonsole (U-Buegel) 80 x 80, Schenkel 12 mm, Steg 16 mm, Huelse D 36 / Bohrung 12.5 (STL cad/stl/tischverbund_fugenkonsole.stl);Druck PETG-CF oder PA-CF, wie eingebaut (Steg auf dem Bett), 5 Waende, 40 % Fuellung;1;Stk;"an beiden Seitenflaechen, je 4 x M8 in z 700/740; Huelse fuer Lampenarm-Zapfen D 12 (am Arm messen); Schrauben handfest"
 Zylinderschraube DIN 912 M8x16;DIN 912;8;Stk;Fugenkonsole, von innen mit SW 6
 Nutenstein einschwenkbar I-Typ Nut 8 M8;Motedis, Artikel klaeren;8;Stk;"Fugenkonsole; von oben in die Seitennut einschwenken"
 Erdungsverbindung Tisch A - Tisch B (gruen-gelb, Kabelschuh M6, Zahnscheiben);Elektrofachkraft;1;Satz;Eloxal isoliert: Laschen sind keine PE-Verbindung (ADR 0016, SAFETY.md)
