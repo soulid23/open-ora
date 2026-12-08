@@ -90,17 +90,44 @@ for yn, y0 in (("vorn", 0.0), ("hinten", D - 40.0)):
     for side, x0 in (("A", W), ("B", X_B - 20.0)):
         neu.append(add("Schiene_%s_%s" % (yn, side), profil2040(RAIL_L).translated(V(x0, y0, RAIL_Z0)), ALU, "Rack-Fuge"))
 
-# --------------------------------------------------------------- Verbindung oben (8080) und unten (4040)
-for yn, y0 in (("vorn", 0.0), ("hinten", D - T)):
-    neu.append(add("Fuge_8080_%s" % yn, Part.makeBox(GAP, T, T, V(W, y0, Z_UP0)), COL["8080"], "Rack-Fuge"))
-for yn, y0 in (("vorn", 0.0), ("hinten", D - P)):
-    neu.append(add("Fuge_4040_unten_%s" % yn, Part.makeBox(GAP, P, P, V(W, y0, RAIL_Z0 - P)), COL["4040"], "Rack-Fuge"))
-# Winkel 80 (vereinfacht) in den Innenecken oben, innen an den 8080
-for yn, yw, sy in (("vorn", T, +1), ("hinten", D - T, -1)):
-    for side, xw, sx in (("A", W, +1), ("B", X_B, -1)):
-        a = Part.makeBox(70, 6, 70, V(xw if sx > 0 else xw - 70, yw if sy > 0 else yw - 6, Z_UP0 + 5))
-        b = Part.makeBox(6, 70, 70, V(xw if sx > 0 else xw - 6, yw if sy > 0 else yw - 70, Z_UP0 + 5))
-        neu.append(add("Winkel80_%s_%s" % (yn, side), a.fuse(b).removeSplitter(), COL["winkel"], "Rack-Fuge"))
+# --------------------------------------------------------------- Verbindung der Tische
+# ANBINDUNG = "innen" (Option, Entwurf 08.12.): Front bleibt frei fuer Blenden und Geraete.
+#   unten: je Beinpaar ein 4040 von Querstrebe (Y_boden) A zu Querstrebe B, direkt hinter den Beinen, z 100..140
+#          (unter dem Rackraum), je Ende ein Winkel 40 auf der Innenseite
+#   oben:  ein 8080 mittig von Querholm (Y8080) A zu Querholm B, je Seite zwei Winkel 80
+# ANBINDUNG = "front": Standard, 8080 und 4040 vorn und hinten in der Frontebene
+try:
+    ANBINDUNG
+except NameError:
+    ANBINDUNG = "front"
+YB_Z0 = RAIL_Z0 - P                                  # 100 = Hoehe der Querstrebe Y_boden
+YM = D / 2 - T / 2                                   # 8080 mittig
+if ANBINDUNG == "innen":
+    for yn, y0, sy in (("vorn", P, +1), ("hinten", D - 2 * P, -1)):
+        neu.append(add("Fuge_4040_boden_%s" % yn, Part.makeBox(GAP, P, P, V(W, y0, YB_Z0)), COL["4040"], "Rack-Fuge"))
+        yi = y0 + P if sy > 0 else y0                 # Innenseite (zur Tischmitte)
+        for side, xw, sx in (("A", W, +1), ("B", X_B, -1)):
+            a_ = Part.makeBox(36, 5, 36, V(xw if sx > 0 else xw - 36, yi if sy > 0 else yi - 5, YB_Z0 + 2))
+            b_ = Part.makeBox(5, 36, 36, V(xw if sx > 0 else xw - 5, yi if sy > 0 else yi - 36, YB_Z0 + 2))
+            neu.append(add("Winkel40_boden_%s_%s" % (yn, side), a_.fuse(b_).removeSplitter(), COL["winkel"], "Rack-Fuge"))
+    neu.append(add("Fuge_8080_mitte", Part.makeBox(GAP, T, T, V(W, YM, Z_UP0)), COL["8080"], "Rack-Fuge"))
+    for fn, yw, sy in (("vorn", YM, -1), ("hinten", YM + T, +1)):
+        for side, xw, sx in (("A", W, +1), ("B", X_B, -1)):
+            a_ = Part.makeBox(70, 6, 70, V(xw if sx > 0 else xw - 70, yw if sy > 0 else yw - 6, Z_UP0 + 5))
+            b_ = Part.makeBox(6, 70, 70, V(xw if sx > 0 else xw - 6, yw if sy > 0 else yw - 70, Z_UP0 + 5))
+            neu.append(add("Winkel80_mitte_%s_%s" % (fn, side), a_.fuse(b_).removeSplitter(), COL["winkel"], "Rack-Fuge"))
+else:
+    # --------------------------------------------------------------- Verbindung oben (8080) und unten (4040)
+    for yn, y0 in (("vorn", 0.0), ("hinten", D - T)):
+        neu.append(add("Fuge_8080_%s" % yn, Part.makeBox(GAP, T, T, V(W, y0, Z_UP0)), COL["8080"], "Rack-Fuge"))
+    for yn, y0 in (("vorn", 0.0), ("hinten", D - P)):
+        neu.append(add("Fuge_4040_unten_%s" % yn, Part.makeBox(GAP, P, P, V(W, y0, RAIL_Z0 - P)), COL["4040"], "Rack-Fuge"))
+    # Winkel 80 (vereinfacht) in den Innenecken oben, innen an den 8080
+    for yn, yw, sy in (("vorn", T, +1), ("hinten", D - T, -1)):
+        for side, xw, sx in (("A", W, +1), ("B", X_B, -1)):
+            a = Part.makeBox(70, 6, 70, V(xw if sx > 0 else xw - 70, yw if sy > 0 else yw - 6, Z_UP0 + 5))
+            b = Part.makeBox(6, 70, 70, V(xw if sx > 0 else xw - 6, yw if sy > 0 else yw - 70, Z_UP0 + 5))
+            neu.append(add("Winkel80_%s_%s" % (yn, side), a.fuse(b).removeSplitter(), COL["winkel"], "Rack-Fuge"))
 
 # --------------------------------------------------------------- Platte im Spalt (buendig mit den Tischplatten)
 PLATE_IN = 40.0
@@ -154,6 +181,7 @@ for i, a in enumerate(neu):
                 kol.append((a.Name, b.Name, round(v, 1)))
 print("Rack-Fuge: Fuge zwischen den Beinen %.1f mm, Lochabstand %.1f mm, lichte Weite %.1f mm, %d HE nutzbar, "
       "Gesamtbreite %.1f mm" % (GAP, (X_B - 10) - (W + 10), GAP - 40, N_HE, 2 * W + GAP))
+print("Anbindung: %s" % ANBINDUNG)
 print("Kollisionen: %d" % len(kol))
 for k in kol[:30]:
     print("  ", k)

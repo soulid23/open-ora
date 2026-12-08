@@ -253,7 +253,20 @@ Dritte Fugenbreite neben Stoß/Schmalfuge und Fuge 80: zwischen zwei Tischen ent
 
 Tische direkt aneinander (Abstand 0); 19"-Normblenden übernehmen die Verbindung vorn und hinten.
 
-- **Beine (Standard, `BEIN = "platte"`):** je Seite zwei **Motedis „Verbinderplatte Alu gelasert 78x156x5 8-Loch 40er“**
+- **Verbinder innen (Standard ab 08.12. abends, `BEIN = "innen"`), Vorgabe Julian: von außen nicht sichtbar, Front frei.**
+  Drei Motedis-Verbinderplatten 78 × 156 × 5 (8-Loch 40er) je Stoß:
+  - vorn: auf der Rückseite der beiden Vorderbeine (y 40..45), z 304..460 – zwischen Eckstrebe (bis 294,5) und
+    Winkel der Querstrebe Y_unten (ab 469,6); Löcher x = W ± 20 in den Beinnuten. Von vorn durch die Beine verdeckt.
+  - hinten: gespiegelt auf der Vorderseite der Hinterbeine (y 955..960).
+  - oben: unter beiden Querholmen 8080 (z 675..680), mittig y 422..578, Löcher x = W ± 20 in den Bodennuten.
+    In genau diesen Nuten sitzen die Forex-Seitenwände → **am Stoß entfallen die Forex-Seitenwände** (innen ohnehin unsichtbar).
+  - Bewertung: drei Anschlusspunkte, nicht auf einer Linie (vorn unten, hinten unten, oben Mitte), je Tisch 12 × M8.
+    Beide Tische stehen auf eigenen Beinen direkt am Stoß; die Verbindung hält nur Lage und Bündigkeit. Abschätzung:
+    Rutschlast je M8 mit Nutenstein ≥ 1 kN → ≥ 12 kN je Tischseite gegen wenige 100 N Gebrauchslast. Reicht.
+    Platten vorn/hinten halten die Höhe an den Beinen, die obere hält Querversatz vorn/hinten und die Mitte bündig.
+  - Prüfung im Modell: 0 Kollisionen. Schema `docs/images/stoss_innen_schema.png`.
+  - Folge: Laschen oben (OO-VB-001) und U-Blende vorn sind nicht mehr nötig, U-Blende bleibt reine Optik-Option.
+- **Beine außen (Option, `BEIN = "platte"`):** je Seite zwei **Motedis „Verbinderplatte Alu gelasert 78x156x5 8-Loch 40er“**
   (ab 3,70 € netto, Shop-Kategorie Verbinderplatten), mittig auf dem Stoß x = W ± 39, vorn auf y −5..0, hinten auf D..D+5.
   Lochbild 2 × 4 im 40er-Raster: x = W − 20 / W + 20 trifft genau die Frontnuten beider Beine, z im Abstand 40.
   Obere Platte z 469..625 (unter dem Träger der Schubladen), untere z 140..296. Je Platte 8 × M8 (DIN 912 + Nutenstein),

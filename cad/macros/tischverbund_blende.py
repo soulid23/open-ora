@@ -37,10 +37,18 @@ LOCH = 8.5
 MITTE = True                    # zwei zusaetzliche Loecher in halber Hoehe
 # Beinverbindung am Stoss: "platte" = Motedis Verbinderplatte Alu gelasert 78x156x5 8-Loch 40er (Standard, ohne Bohren),
 #                          "blende2he" = 2-HE-Blende hochkant mit selbst gebohrten Loechern (Optik-Option)
+#   "innen" = (Standard ab 08.12. spaet) dieselbe Motedis-Platte, aber innen: je Beinpaar eine auf der Innenseite
+#             der Beine zwischen Eckstrebe und Querstrebe-Winkel (z 304..460), dazu eine mittig unter den beiden
+#             Querholmen 8080 (Nut x W +/- 20). Front bleibt ganz frei.
 try:
     BEIN
 except NameError:
-    BEIN = "platte"
+    BEIN = "innen"
+try:
+    FOREX_STOSS
+except NameError:
+    FOREX_STOSS = False          # Forex-Seitenwaende am Stoss weglassen (innen nicht sichtbar, sitzen in der Nut der oberen Platte)
+IN_Z0 = 304.0                    # Beinplatte innen z 304..460 (frei: Eckstrebe bis 294,5, Winkel Y_unten ab 469,6)
 PL_B, PL_L, PL_T = 78.0, 156.0, 5.0             # Motedis 78 x 156 x 5, Loecher 2 x 4 im 40er-Raster
 PL_LOCH = 8.5                                   # Annahme (Datenblatt pruefen)
 PL_ROWS = [(PL_L - 3 * 40.0) / 2 + k * 40.0 for k in range(4)]   # 18 / 58 / 98 / 138 vom unteren Rand
@@ -77,12 +85,51 @@ for o in src.Objects:
     except Exception:
         c, tr = (0.7, 0.7, 0.7), 0
     for tag, dx in (("A", 0.0), ("B", X_B)):
+        if not FOREX_STOSS and ((tag, o.Name) in (("A", "Forex_Seite_rechts"), ("B", "Forex_Seite_links"))):
+            continue
         s = o.Shape.copy(); s.translate(V(dx, 0, 0))
         tisch.append(add("%s_%s" % (tag, o.Name), s, c, "Tisch_" + tag, tr))
 App.closeDocument(src.Name)
 
 neu = []
-if BEIN == "platte":
+
+
+def mplatte(name, box_o, dims, normal, rows_axis, rows0):
+    """Motedis-Platte 78x156x5: box_o Ecke, dims (dx,dy,dz), normal Achse der Schrauben ('y' oder 'z', Vorzeichen),
+    Loecher x = W +/- 20, Reihen entlang rows_axis ab rows0 im 40er-Raster."""
+    pl = Part.makeBox(*dims, box_o)
+    ax, sg = normal
+    pts = []
+    for xx in (W - 20.0, W + 20.0):
+        for r in PL_ROWS:
+            pt = V(xx, box_o.y, box_o.z)
+            if rows_axis == "z":
+                pt.z = rows0 + r
+            else:
+                pt.y = rows0 + r
+            pts.append(pt)
+    for pt in pts:
+        d = V(0, 1, 0) if ax == "y" else V(0, 0, 1)
+        q = V(pt); setattr(q, ax, getattr(box_o, ax) - 8)
+        pl = pl.cut(Part.makeCylinder(PL_LOCH / 2, 25, q, d))
+    neu.append(add(name, pl, (0.80, 0.82, 0.85), "Verbinder innen"))
+    t = dims[1] if ax == "y" else dims[2]
+    for i, pt in enumerate(pts):
+        q = V(pt)
+        base = getattr(box_o, ax)
+        setattr(q, ax, base + t if sg > 0 else base - 8.0)
+        d = V(0, 1, 0) if ax == "y" else V(0, 0, 1)
+        neu.append(add("%s_Schraube_%d" % (name, i), Part.makeCylinder(6.5, 8.0, q, d), COL["winkel"], "Verbinder innen"))
+
+
+if BEIN == "innen":
+    # Beine: Platte auf der Innenseite (vorn y = P, hinten y = D - P), Schraubenkoepfe zur Tischmitte
+    mplatte("Platte_innen_Beine_vorn", V(W - PL_B / 2, P, IN_Z0), (PL_B, PL_T, PL_L), ("y", +1), "z", IN_Z0)
+    mplatte("Platte_innen_Beine_hinten", V(W - PL_B / 2, D - P - PL_T, IN_Z0), (PL_B, PL_T, PL_L), ("y", -1), "z", IN_Z0)
+    # oben: unter den beiden Querholmen 8080, mittig in der Tiefe, Koepfe nach unten
+    y0 = D / 2 - PL_L / 2
+    mplatte("Platte_innen_Holm", V(W - PL_B / 2, y0, Z_UP0 - PL_T), (PL_B, PL_L, PL_T), ("z", -1), "y", y0)
+elif BEIN == "platte":
     for yn, y_face, sy in (("vorn", 0.0, -1), ("hinten", D, +1)):
         yb = y_face - PL_T if sy < 0 else y_face
         for lage, z0p in zip(("oben", "unten"), PL_Z0):
@@ -158,7 +205,10 @@ for n_ in neu:
             v = n_.Shape.common(t_.Shape).Volume
             if v > 0.5:
                 kol.append((n_.Name, t_.Name, round(v, 1)))
-if BEIN == "platte":
+if BEIN == "innen":
+    print("Verbinder innen: Beinplatten z %.0f..%.0f auf y = %.0f / %.0f, Holmplatte unter z %.0f, y %.0f..%.0f, Forex am Stoss: %s"
+          % (IN_Z0, IN_Z0 + PL_L, P, D - P, Z_UP0, D / 2 - PL_L / 2, D / 2 + PL_L / 2, FOREX_STOSS))
+elif BEIN == "platte":
     print("Beine: Motedis Verbinderplatte 78x156x5 (8 Loch 40er), oben z %.0f..%.0f, unten z %.0f..%.0f, je 8 x M8, "
           "x %.0f / %.0f" % (PL_Z0[0], PL_Z0[0] + PL_L, PL_Z0[1], PL_Z0[1] + PL_L, W - 20, W + 20))
 else:
