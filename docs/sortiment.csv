@@ -10,6 +10,9 @@ OO-VB-001;Verbinder & Abstandshalter;Lasche oben 2-Loch 80 x 40 x 6 (Stoß);Entw
 OO-VB-002;Verbinder & Abstandshalter;Lasche oben 2-Loch 160 x 40 x 6 (über die offene Fuge);Entwurf;gefertigt;Tischverbinder;cad/macros/tischverbund.py;ADR 0016 Abschnitt 6, Alu
 OO-VB-003;Verbinder & Abstandshalter;Beinlasche 4-Loch 76 x 120 x 8 (Stoß);Entwurf;gefertigt;Tischverbinder;cad/macros/tischverbund.py;Stirnseite der Beine vorn/hinten
 OO-VB-004;Verbinder & Abstandshalter;Beinlasche 8-Loch 156 x 120 x 8 (Fuge);Entwurf;gefertigt;Tischverbinder;cad/macros/tischverbund.py;über die Fugensäule
+OO-VB-005;Verbinder & Abstandshalter;Stoßblende 2 HE hochkant (Beine, 6 x M8);Entwurf;Bausatz;Tischverbinder;cad/macros/tischverbund_blende.py;Löcher 40 mm selbst bohren, Optik-Option zur Verbinderplatte OO-VB-007, ADR 0016 Abschnitt 6e (Vorschlag)
+OO-VB-006;Verbinder & Abstandshalter;U-Blende 1 HE quer über den Stoß (Adam Hall 87221STL);Entwurf;gekauft;Tischverbinder;cad/macros/tischverbund_blende.py;ohne Bohren, je Ohr 2 Langlöcher 31,8 übereinander - eins trifft die obere Nutreihe 8080 (z 740), ergänzt Laschen oben, ADR 0016 Abschnitt 6e (Vorschlag)
+OO-VB-007;Verbinder & Abstandshalter;Verbinderplatte 78 x 156 x 5 8-Loch 40er (Motedis, Beine am Stoß);Entwurf;gekauft;Tischverbinder;cad/macros/tischverbund_blende.py;ohne Bohren, 4 Stück je Stoß (vorn/hinten oben/unten) je 8 x M8, ab 3,70 € netto, Standard für den Stoß, ADR 0016 Abschnitt 6e (Vorschlag)
 OO-VB-010;Verbinder & Abstandshalter;Spannklammer-Backe Nut 8;Entwurf;gedruckt;Tischverbinder;cad/stl/tischverbund_backe_nut8.stl;"v3: Sechskanttasche SW 13,3 für Mutter bzw. Schraubenkopf; PA-CF (ASA nur Muster); Backe A = B"
 OO-VB-011;Verbinder & Abstandshalter;Spannklammer-Satz Stoß (2 Backen, DIN 912 M8 x 60, Mutter ISO 4032);Entwurf;Bausatz;Tischverbinder;bom/tischverbund_stoss_klammer_bom.csv;"Kopf und Mutter versenkt; SW 6, nur handfest ca. 2 Nm"
 OO-VB-012;Verbinder & Abstandshalter;Spannklammer-Satz Schmalfuge 10 (mit Distanzstück, DIN 912 M8 x 70);Entwurf;Bausatz;Tischverbinder;bom/tischverbund_schmal_klammer_bom.csv;
@@ -18,6 +21,7 @@ OO-VB-020;Verbinder & Abstandshalter;Distanzstück 10 x 40 x 60;Entwurf;gedruckt
 OO-VB-021;Verbinder & Abstandshalter;Fugenkonsole für Lampenarm (U-Bügel 80 x 80, Hülse für Zapfen Ø 12);Entwurf;gedruckt;Abstandshalter;cad/stl/tischverbund_fugenkonsole.stl;v4: ersetzt den durchgehenden Fugenträger
 OO-VB-022;Verbinder & Abstandshalter;Fugensäule 40x80 x 710 mit Stellfuß;Entwurf;gefertigt;Abstandshalter;cad/macros/tischverbund.py;vorn und hinten
 OO-VB-023;Verbinder & Abstandshalter;Fugensäule hinten 1410 (gemeinsame Lichtrahmen-Stütze);Idee;gefertigt;Abstandshalter;cad/macros/tischverbund.py SAEULE_HINTEN_H;löst offene Frage 11
+OO-VB-040;Verbinder & Abstandshalter;"Rack-Fuge 19"" (Fach 12 HE zwischen zwei Tischen, Schienen 2040, Blenden)";Entwurf;Bausatz;Tischverbinder;cad/macros/tischverbund_rackfuge.py;Fuge 485,1 mm, lichte Weite 445,1, ADR 0016 Abschnitt 6d (Vorschlag)
 OO-VB-030;Verbinder & Abstandshalter;Fugenleiste (Abdeckstücke bündig, mit Ausschnitt für Fugenkonsolen);Idee;gedruckt;Abstandshalter;;ESD-fähiges Filament, falls Arbeitsfläche
 OO-VB-031;Verbinder & Abstandshalter;Fugenkanal (powerCON, Ethernet, Bus, PE);Idee;;Abstandshalter;;PE: Elektrofachkraft
 OO-WZ-001;Werkzeuge & Montagehilfen;Nutenstein-Ausrichthilfe Nut 8;Idee;gedruckt;Ausrichthilfen;;Nutensteine auf Rastermaß setzen

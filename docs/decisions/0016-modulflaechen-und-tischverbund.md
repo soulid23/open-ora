@@ -231,6 +231,52 @@ Die Backe ist **neu für Nut 8 (Motedis I-Typ)** entwickelt, Maße aus `P40L_N8_
 - Gedruckte Laschen und Streifen sind möglich (Lochabstand über die Schmalfuge 50 mm). An der Arbeitsfläche nur
   ESD-fähiges Filament.
 
+### 6d. Rack-Fuge 19" (Vorschlag 2026-12-08, Makro `cad/macros/tischverbund_rackfuge.py`, nicht entschieden)
+
+Dritte Fugenbreite neben Stoß/Schmalfuge und Fuge 80: zwischen zwei Tischen entsteht ein vollwertiges 19"-Fach.
+
+- An die Außenseiten der Beine auf der Verbindungsseite kommen Schienen 2040 (Nut 6, 20-mm-Fläche nach vorn bzw. hinten),
+  wie bei den Schubladen vorn (ADR 0017). Lochmitten bei x = W + 10 (Tisch A) und X_B − 10 (Tisch B).
+- **Fuge zwischen den Beinen 485,1 mm**, Lochabstand 465,1 mm (EIA-310), lichte Weite 445,1 mm (gleiche Schubladen wie vorn),
+  nutzbar 12 HE von der unteren Querstrebe bis unter den oberen Rahmen. Gesamtbreite zwei Tische: 2585 mm.
+- Verbindung: oben je ein 8080 vorn und hinten über die Fuge (setzt den oberen Rahmen fort, Winkel 80; Anschluss im Detail
+  noch offen, im Modell vereinfacht), unten je ein 4040 vorn und hinten unter den Schienen. Die 19"-Blenden vorn und hinten
+  wirken zusätzlich als Scheiben (Flucht, Abstand), sind aber nicht die einzige Verbindung.
+- Platte im Spalt 565,1 × 920, bündig mit den Tischplatten: eine durchgehende Arbeitsfläche.
+- Belegung frei: Schubladen, Fachböden, Geräte, Anschlussblenden (powerCON/etherCON, D-Format) – die Fuge wird zur
+  Strom- und Datenverbindung zwischen den Tischen (vgl. Fugenkanal OO-VB-031; Netzseite nur durch Elektrofachkraft).
+- Nachteil: oben geschlossen, kein Platz für Lampenarme in der Fuge (dafür Fuge 80 oder Seitenflächen).
+- Prüfung im Modell (08.12.): 0 Kollisionen gegen beide Tische (Tisch 8080 v2, FRONT_MODE "1HE"). Bilder
+  `docs/images/rackfuge_iso.png`, `rackfuge_hinten.png`.
+
+### 6e. Stoß mit 19"-Blenden (Idee Julian 2026-12-08, Makro `cad/macros/tischverbund_blende.py`, nicht entschieden)
+
+Tische direkt aneinander (Abstand 0); 19"-Normblenden übernehmen die Verbindung vorn und hinten.
+
+- **Beine (Standard, `BEIN = "platte"`):** je Seite zwei **Motedis „Verbinderplatte Alu gelasert 78x156x5 8-Loch 40er“**
+  (ab 3,70 € netto, Shop-Kategorie Verbinderplatten), mittig auf dem Stoß x = W ± 39, vorn auf y −5..0, hinten auf D..D+5.
+  Lochbild 2 × 4 im 40er-Raster: x = W − 20 / W + 20 trifft genau die Frontnuten beider Beine, z im Abstand 40.
+  Obere Platte z 469..625 (unter dem Träger der Schubladen), untere z 140..296. Je Platte 8 × M8 (DIN 912 + Nutenstein),
+  zusammen 4 Platten / 32 Schrauben je Stoß. **Kein Bohren**, Kaufteil, ersetzt Beinlaschen und 2-HE-Blende.
+  Lochdurchmesser im Modell Ø 8,5 angenommen – am Datenblatt prüfen.
+- **Beine (Optik-Option, `BEIN = "blende2he"`):** 2-HE-Blende (88,1 × 482,6, Stahl 2 mm) hochkant auf die Fronten beider Beine am Stoß (zusammen 80 mm breit),
+  z 142,4..625 (unter dem Träger der Schubladen). Je Blende 6 × M8 in die Nuten der Beine, x = W − 20 / W + 20 (40 mm),
+  z 151,1 / 383,7 / 616,2. Die Normlöcher einer 2-HE-Blende (Abstand 76,2) passen nicht → **Löcher Ø 8,5 selbst bohren**
+  (gedruckte Bohrlehre als Montagehilfe) oder Blende ohne Löcher bzw. Flachstahl 88 × 482. Ersetzt die Beinlaschen.
+- **Oben:** 1-HE-U-Blende Adam Hall RACK U PAN 01 (87221STL, 483 × 44,5, Stahl 1,5, U 10 tief) **liegend quer über den
+  Stoß** auf der Front der 8080, vorn und hinten. Lochbild laut Adam-Hall-Zeichnung: je Ohr **zwei Langlöcher 10 × 6,5**,
+  31,8 übereinander, links/rechts 466 auseinander. Die Nutreihen der 8080-Front liegen 40 auseinander (z 700/740), daher
+  trifft **nur ein Loch je Ohr** eine Nut: obere Löcher auf z = 740 (233 mm links/rechts vom Stoß, M6, ohne Bohren),
+  Blende z 701,85..746,35 ganz auf der 8080-Front, untere Löcher bleiben frei. Einbau mit den U-Schenkeln nach außen
+  (flache Seite liegt auf), sonst 8-mm-Distanzscheiben unter den Ohren. Nur 2 Schrauben je Blende: ergänzt die Laschen
+  oben (bündige Platte), ersetzt sie nicht.
+- Hochkant ist eine 1-HE-Blende ungeeignet: 44,5 breit deckt nur ein Bein, Lochabstand 31,8 passt nicht auf die 40 mm
+  zwischen den Beinnuten.
+- Prüfung im Modell (08.12.): 0 Kollisionen; U-Blende berührt nur die beiden 8080. Bilder `docs/images/stoss_blende_*.png`.
+- Prüfung Verbinderplatten (08.12.): 0 Kollisionen, Platten liegen nur auf den Beinfronten (x 1011..1089 bei W = 1050),
+  frei von Schubladenträger (bis x 1014 liegt er hinter der Beinfront) und Eckstreben. Bild `docs/images/stoss_platten_iso.png`.
+- Offen: Lochdurchmesser der Motedis-Platte; Lage der U-Schenkel und Ohrbreite an der Adam-Hall-Zeichnung prüfen; Kraft je Schraube rechnen.
+
 ## Folgen (Vorschlag, nicht eingetragen)
 - `module.md`: Zonen um Werkzeugschiene, Lastpunkte und Kopplungsstellen ergänzen; Koordinaten auf Breite 1050
   umstellen (nach Annahme von ADR 0017); Belegungsplan prüfen.
