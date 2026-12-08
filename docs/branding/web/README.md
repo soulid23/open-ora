@@ -2,27 +2,27 @@
 
 Alle Logos sind reine Vektorpfade (Schrift in Umrisse umgewandelt), sie brauchen keine installierte Schrift.
 
+Logo seit 08.12.2026: **„open-ora.de“** in einer Zeile (Space Grotesk SemiBold), beide „o“ identisch,
+der Bauteil-Punkt in Kupfer sitzt nur im „o“ von „ora“, „.de“ in Grau. Keine Unterzeile mehr.
+
 | Datei | Wofür |
 |---|---|
-| `open-ora-logo.svg` | Logo auf hellem Grund (Ink #16181B, Unterzeile #5B5E63) |
-| `open-ora-logo-hell.svg` | Logo auf dunklem Grund (Off-White #F4F2EE, Unterzeile #C9C6C0) |
-| `open-ora-favicon.svg` | Favicon (Zeichen auf dunklem Quadrat) |
-| `open-ora-app-icon.svg` | App-Icon / Avatar (Zeichen auf Kupfer) |
+| `open-ora-logo.svg` | Logo auf hellem Grund (Ink #16181B, „.de“ #5B5E63) |
+| `open-ora-logo-hell.svg` | Logo auf dunklem Grund (Off-White #F4F2EE, „.de“ #C9C6C0) – Seitenkopf der Webseite |
+| `open-ora-favicon.svg` | Favicon: „o“ mit Punkt auf dunklem Quadrat |
+| `open-ora-app-icon.svg` | App-Icon / Avatar (wie Favicon) |
 
 ## Einbinden
 
 ```html
 <link rel="icon" href="/open-ora-favicon.svg" type="image/svg+xml">
 
-<header class="site-header">
-  <a href="/" class="logo" aria-label="open-ora Startseite">
-    <img src="/open-ora-logo-hell.svg" alt="open-ora – offener Reparatur-Assistent" height="56">
-  </a>
-</header>
+<a class="brand" href="/" aria-label="open-ora Startseite">
+  <img src="/open-ora-logo-hell.svg" alt="open-ora.de" height="44">
+</a>
 ```
 
-Mindestgröße: Logo nicht kleiner als 40 px hoch, sonst wird die Unterzeile unlesbar.
-Darunter das Zeichen allein (`open-ora-favicon.svg`) verwenden.
+Mindestgröße: Logo ab ca. 24 px Höhe gut lesbar; darunter das Icon (`open-ora-favicon.svg`) verwenden.
 
 ## Farben
 

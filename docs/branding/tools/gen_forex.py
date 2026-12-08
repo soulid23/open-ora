@@ -1,50 +1,39 @@
+"""open-ora | docs/branding/tools/gen_forex.py
+Druckvorlagen der Forex-Platten + forex_layout.json (von den Tisch-Makros gelesen) aus logo_geometry.json.
+Erst gen_logo.py laufen lassen. Aufruf: python docs/branding/tools/gen_forex.py
+"""
 import json, os
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_logo.py")).read().split("# ---------- SVG ----------")[0])
-INK, LIGHT, ACC, TAG = "#16181B", "#F4F2EE", "#E8743B", "#C9C6C0"
-lock = geo["lockup"]; url = geo["url"]
-def place(faces, em, ox, oy, color_override=None):
-    out = []
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.normpath(os.path.join(HERE, ".."))
+INK, LIGHT, ACC, GREY2 = "#16181B", "#F4F2EE", "#E8743B", "#C9C6C0"
+geo = json.load(open(os.path.join(OUT, "logo_geometry.json")))
+bx0, by0, bx1, by1 = geo["bbox"]
+
+def place(em, W, H):
+    ox = (W - (bx1 - bx0) * em) / 2 - bx0 * em          # mittig
+    oy = (H - (by1 - by0) * em) / 2 - by0 * em
+    return [{"color": f["color"], "loops": [[[round(ox + x * em, 3), round(oy + y * em, 3)] for x, y in l] for l in f["loops"]]}
+            for f in geo["faces"]]
+
+PANELS = {
+    # Zuschnitt (mm); sichtbar ca. 8 mm weniger je Kante (Nut); Logo mittig
+    "seite":  dict(W=936.0, H=150.4, em=min(118.0, (936.0 - 2 * 60) / (bx1 - bx0))),
+    "hinten": dict(W=225.0, H=150.4, em=(225.0 - 2 * 20) / (bx1 - bx0)),
+}
+layout = {"einheit": "mm, Ursprung unten links der Platte (Zuschnitt), y nach oben",
+          "farben": {"ink": LIGHT, "tag": GREY2, "accent": ACC, "grund": INK}}
+for k, p in PANELS.items():
+    faces = place(p["em"], p["W"], p["H"])
+    layout[k] = {"w": p["W"], "h": p["H"], "faces": faces}
+    W, H = p["W"], p["H"]
+    groups = {}
     for f in faces:
-        out.append({"color": color_override or f["color"],
-                    "loops": [[[round(ox + x * em, 3), round(oy + y * em, 3)] for x, y in l] for l in f["loops"]]})
-    return out
-def panel(kind):
-    if kind == "seite":
-        W, H = 936.0, 150.4
-        em = 118.0
-        bx0, by0, bx1, by1 = lock["bbox"]
-        lh = (by1 - by0) * em
-        ox = 40 - bx0 * em; oy = (H - lh) / 2 - by0 * em
-        faces = place(lock["faces"], em, ox, oy)
-        us = 30.0
-        ub = url["bbox"]
-        faces += place(url["faces"], us, 896 - ub[2] * us, oy, "url")       # auf der Grundlinie des Schriftzugs
-    else:
-        W, H = 225.0, 150.4
-        bx0, by0, bx1, by1 = lock["bbox"]
-        em = 185.0 / (bx1 - bx0)
-        us = 14.0; ub = url["bbox"]
-        lh = (by1 - by0) * em; gap = 14.0; uh = (ub[3] - ub[1]) * us
-        tot = lh + gap + uh
-        top = (H + tot) / 2
-        oy = top - by1 * em; ox = (W - (bx1 - bx0) * em) / 2 - bx0 * em
-        faces = place(lock["faces"], em, ox, oy)
-        uy = oy + by0 * em - gap - ub[3] * us
-        faces += place(url["faces"], us, (W - (ub[2] - ub[0]) * us) / 2 - ub[0] * us, uy, "url")
-    return W, H, faces
-layout = {"einheit": "mm, Ursprung unten links der Platte (Zuschnitt), y nach oben", "farben": {"ink": LIGHT, "tag": TAG, "accent": ACC, "url": LIGHT, "grund": INK}}
-for k in ("seite", "hinten"):
-    W, H, faces = panel(k)
-    layout[k] = {"w": W, "h": H, "faces": faces}
-    cols = layout["farben"]
-    d = {}
-    for f in faces:
-        d.setdefault(f["color"], []).append(" ".join("M" + " L".join(f"{x:.3f} {H - y:.3f}" for x, y in l) + " Z" for l in f["loops"]))
-    svgp = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">', f'<rect width="{W}" height="{H}" fill="{INK}"/>']
-    for c, ps in d.items():
-        svgp.append(f'<path fill="{cols[c]}" fill-rule="nonzero" d="{" ".join(ps)}"/>')
-    svgp.append("</svg>")
-    name = "forex-seite-936x150.svg" if k == "seite" else "forex-hinten-225x150.svg"
-    open(os.path.join(OUT, name), "w").write("\n".join(svgp))
+        groups.setdefault(f["color"], []).append(" ".join("M" + " L".join(f"{x:.3f} {H - y:.3f}" for x, y in l) + " Z" for l in f["loops"]))
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">',
+           f'<rect width="{W}" height="{H}" fill="{INK}"/>']
+    for c, ps in groups.items():
+        svg.append(f'<path fill="{layout["farben"][c]}" d="{" ".join(ps)}"/>')
+    svg.append("</svg>")
+    open(os.path.join(OUT, "forex-seite-936x150.svg" if k == "seite" else "forex-hinten-225x150.svg"), "w").write("\n".join(svg))
+    print(k, "Schriftgroesse %.1f mm, Logo %.0f x %.0f mm" % (p["em"], (bx1 - bx0) * p["em"], (by1 - by0) * p["em"]))
 json.dump(layout, open(os.path.join(OUT, "forex_layout.json"), "w"))
-print("ok")
