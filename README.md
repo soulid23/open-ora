@@ -1,8 +1,10 @@
-# open-ora: Offener Reparatur-Assistent
+# open-ora: offenes, modulares Tischsystem
 
-Ein offener, modularer Werkstatttisch aus Alu-Nutprofilen. Die erste Anwendung ist ein Reparatur-Assistent für
-Elektronik: Licht, Kamera und Wärmebild über dem Tisch, eine lokale KI hilft bei der Fehlersuche. Derselbe Tisch
-trägt auch andere Module, z. B. einen 3D-Drucker oben und Filament-Trockner im Unterbau.
+Ein offenes, modulares Tischsystem aus Alu-Nutprofilen: schwer (80 × 80) oder leicht (40 × 80), einzeln oder zu
+einer großen Werkbank verbunden, erweiterbar mit Schubladen, 19"-Rack, Leuchten, Halterungen und Modulen an jeder Nut.
+Angefangen hat es als Reparaturtisch für Elektronik; die erste Anwendung ist weiterhin der Reparatur-Assistent
+(Licht, Kamera und Wärmebild über dem Tisch, eine lokale KI hilft bei der Fehlersuche). Derselbe Tisch trägt auch
+andere Module, z. B. einen 3D-Drucker oben und Filament-Trockner im Unterbau.
 
 Webseite: [www.open-ora.de](https://www.open-ora.de)
 

@@ -141,7 +141,7 @@ def seite(pfad, name, text, bild, rows, style):
 </main>
 <footer>
   <div class="wrap">
-    <span>© 2026 open-ora · offener Reparatur-Assistent</span>
+    <span>© 2026 open-ora · offenes, modulares Tischsystem</span>
     <span><a href="https://github.com/soulid23/open-ora">GitHub</a> · <a href="/#impressum">Impressum</a> · <a href="/#datenschutz">Datenschutz</a></span>
   </div>
 </footer>
