@@ -91,14 +91,28 @@ w_schmal = winkel(LA=30.0, LB=LB_O, B=20.0, posA=Y_8080_NUT - 40.0, posB=18.0, m
 w_lang = winkel(LA=50.0, LB=LB_O, B=40.0, posA=Y_8080_NUT - 20.0, posB=18.0, m6=(-10.0, 10.0), rippe_l=24.0)
 
 
-def lasche(xc):
-    """gerade Lasche auf der Ebene y = 40 (Rückseite äußere Schiene + Rückseite Träger), Welt."""
+def lasche(xc, yp=P):
+    """gerade Lasche auf der Ebene y = yp (Rückseite Schiene/Pfosten + Rückseite Träger), Platte bei y > yp, Welt."""
     x0, x1 = xc - 10.0, xc + 10.0
-    s = box(x0, P, Z_TR0 + 3.0, x1, P + 5.0, L_TOP)
-    s = s.fuse(box(x0 + 1, P - Z8_T, Z_TRM - Z8_B / 2, x1 - 1, P, Z_TRM + Z8_B / 2))          # Zunge Nut 8 (Träger)
-    s = s.fuse(box(xc - Z6_B / 2, P - Z6_T, Z_TR1 + 1.5, xc + Z6_B / 2, P, L_TOP - 1.0))      # Zunge Nut 6 (Schiene)
-    s = s.cut(Part.makeCylinder(LOCH_M8 / 2, 12, V(xc, P - 4, Z_TRM), V(0, 1, 0)))
-    s = s.cut(Part.makeCylinder(LOCH_M6 / 2, 12, V(xc, P - 4, Z_M6_L), V(0, 1, 0)))
+    s = box(x0, yp, Z_TR0 + 3.0, x1, yp + 5.0, L_TOP)
+    s = s.fuse(box(x0 + 1, yp - Z8_T, Z_TRM - Z8_B / 2, x1 - 1, yp, Z_TRM + Z8_B / 2))          # Zunge Nut 8 (Träger)
+    s = s.fuse(box(xc - Z6_B / 2, yp - Z6_T, Z_TR1 + 1.5, xc + Z6_B / 2, yp, L_TOP - 1.0))      # Zunge Nut 6 (Schiene)
+    s = s.cut(Part.makeCylinder(LOCH_M8 / 2, 12, V(xc, yp - 4, Z_TRM), V(0, 1, 0)))
+    s = s.cut(Part.makeCylinder(LOCH_M6 / 2, 12, V(xc, yp - 4, Z_M6_L), V(0, 1, 0)))
+    return s.removeSplitter()
+
+
+def winkel_versetzt(m6y, LA=32.0, LB=LB_O, B=30.0, posA=20.0, posB=18.0):
+    """OO-VB-057: wie Winkel schmal, aber die 8080-Nut läuft ENTLANG Schenkel A (Seitenholm), M8 bei y = 0,
+    M6 seitlich versetzt bei y = m6y (Pfostenmitte), eine Rippe auf der Gegenseite."""
+    s = box(0, -B / 2, 0, LA, B / 2, T).fuse(box(0, -B / 2, 0, T, B / 2, LB))
+    y0 = B / 2 - RIPPE if m6y < 0 else -B / 2
+    tri = Part.makePolygon([V(T, y0, T), V(22.0, y0, T), V(T, y0, 22.0), V(T, y0, T)])
+    s = s.fuse(Part.Face(tri).extrude(V(0, RIPPE, 0)))
+    s = s.fuse(box(1.0, -Z8_B / 2, -Z8_T, LA - 2.0, Z8_B / 2, 0))                          # Zunge Nut 8 längs
+    s = s.fuse(box(-Z6_T, m6y - Z6_B / 2, 1.0, 0, m6y + Z6_B / 2, LB - 2.0))               # Zunge Nut 6
+    s = s.cut(Part.makeCylinder(LOCH_M8 / 2, T + Z8_T + 2, V(posA, 0, -Z8_T - 1), V(0, 0, 1)))
+    s = s.cut(Part.makeCylinder(LOCH_M6 / 2, T + Z6_T + 2, V(-Z6_T - 1, m6y, posB), V(1, 0, 0)))
     return s.removeSplitter()
 
 
@@ -128,6 +142,17 @@ teile = [
     ("VB054_Kroepflasche_mitte", kroepf()),
 ]
 
+# hintere Auflage der Schubladen (tisch_8080_motedis.py SCHUBLADE_AUFLAGE): Pfosten y 412..452, Rückseite y 452
+Y_AUF1 = 412.0 + P
+w_vers_l = winkel_versetzt(-10.0)     # links: M8 in Holm-Nut x 60, M6 in Pfosten x 50
+w_vers_r = winkel_versetzt(+10.0)     # rechts: M8 x 990, M6 x 1000
+teile += [
+    ("VB053_Lasche_Auflage_links", lasche(P + 10.0, Y_AUF1)),
+    ("VB053_Lasche_Auflage_rechts", lasche(W - P - 10.0, Y_AUF1)),
+    ("VB057_Winkel_versetzt_links", place(w_vers_l, V(P + 20.0, Y_AUF1, Z_UP0), ex_y, ez_dn)),
+    ("VB057_Winkel_versetzt_rechts", place(w_vers_r, V(W - P - 20.0, Y_AUF1, Z_UP0), ex_y, ez_dn)),
+]
+
 # ------------------------------------------------------------------ STL (Druckausrichtung)
 os.makedirs(STL_DIR, exist_ok=True)
 
@@ -145,6 +170,8 @@ stl("winkel_n6n8_schmal_probe", w_schmal, (V(1, 0, 0), -90))      # auf der Seit
 stl("winkel_n6n8_lang_probe", w_lang, (V(1, 0, 0), -90))
 stl("lasche_n6n8_probe", teile[3][1], (V(1, 0, 0), 90))           # Platte unten, Zungen oben
 stl("kroepflasche_n6n8_probe", teile[5][1], (V(0, 1, 0), 90))     # auf der Seite (Profil liegt in der Ebene)
+stl("winkel_n6n8_versetzt_links_probe", w_vers_l, (V(1, 0, 0), -90))
+stl("winkel_n6n8_versetzt_rechts_probe", w_vers_r, (V(1, 0, 0), -90))
 print("STL: winkel_n6n8_schmal / _lang / lasche_n6n8 / kroepflasche_n6n8 (_probe.stl), Volumen cm3:",
       ", ".join("%s %.1f" % (n, s.Volume / 1000) for n, s in teile))
 

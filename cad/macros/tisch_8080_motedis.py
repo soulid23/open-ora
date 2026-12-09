@@ -31,6 +31,8 @@ P, T = 40.0, 80.0                 # 4040 / 8080
 D = 1000.0
 # Breite aus dem Schubladenmass: Mittelstrebe 2040 liegend (Nuten bei Mitte +-10), Lochabstand 465,1 -> aeussere
 # Lochmitte bei Mitte +-475,1; Schiene 2040 (20 breit) liegt aussen am Bein an -> Bein-Innenkante bei Mitte +-485 -> W = 1050
+SCHUBLADE_AUFLAGE = True         # hintere Auflage der Schubladen vorn (nur FRONT_MODE "1HE")
+SCHUBLADE_AUFLAGE_Y = 412.0       # Vorderkante der Querstrebe: Gehaeuse 450 tief liegt auf den letzten 38 mm auf
 FRONT_MODE = "1HE"                # "aus" | "1HE" | "voll"
 FRONT_RACK = FRONT_MODE != "aus"
 LOWER_HE = (4, 3, 3)              # Option "voll": Aufteilung der 10 HE unten je Spalte (Platzhalter, frei waehlbar)
@@ -579,6 +581,17 @@ if FRONT_RACK:
                 add("Schublade_%s_%s_%d_%dHE" % (zn, side, k + 1, n_), blende.fuse(korpus), "geraet", "Schubladen vorn")
                 drawers[n_] = drawers.get(n_, 0) + 1
                 zt = zd
+    # Hintere Auflage der Schubladen (Entwurf 09.12.): nimmt den Hebel der ausgezogenen Schublade auf.
+    # 4040 quer unter dem hinteren Ende der Schubladengehaeuse (gleiche Hoehe wie der vordere Traeger), haengt an zwei
+    # Pfosten 2040 B-Typ Nut 6 (wie die Schienen vorn, x 40..60 / 990..1010) unter den 8080-Seitenholmen.
+    # Befestigung: Lasche gerade OO-VB-053 (Pfosten an Querstrebe) und Winkel versetzt OO-VB-057 (Pfosten an 8080,
+    # Nut x 60 / 990, weil die Nut x 20 die Forex-Seitenwand traegt), siehe winkel_n6_n8_vorn.py.
+    if FRONT_MODE == "1HE" and SCHUBLADE_AUFLAGE:
+        Y_AUF = SCHUBLADE_AUFLAGE_Y
+        profile("X_Schublade_hinten", "4040", P, Y_AUF, zb_mid, W - 2 * P, P, P)
+        for nm_, x_ in (("Pfosten_Schublade_hinten_links", P), ("Pfosten_Schublade_hinten_rechts", W - P - RACK_FACE)):
+            add(nm_, profil2040(Z_UP0 - z1_top).translated(V(x_, Y_AUF, z1_top)), "2040", "Rack vorn")
+            parts[nm_]["L"] = Z_UP0 - z1_top; front_rails.append(nm_)
     sl = (P + 10.0, W / 2 - 10.0, W / 2 + 10.0, W - P - 10.0)
     print("Schubladen vorn (%s): Lochabstand %.1f / %.1f mm (Soll 465,1) | lichte Weite je Fach %.1f mm | Fuge %.1f mm"
           % (FRONT_MODE, sl[1] - sl[0], sl[3] - sl[2], (W / 2 - 20) - (P + RACK_FACE), FRONT_GAP))
@@ -765,6 +778,11 @@ if FRONT_RACK:
         [0, "Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel)", "S6ISMONM6G", 4 * n_dr + 4, "Stk", "vorn: 4 je Schublade plus Reserve"],
         [0, "Rackschraube M6 mit Scheibe", "(Vorschlag)", 4 * n_dr + 4, "Stk", "vorn, je Nutenstein"],
     ]
+    if FRONT_MODE == "1HE" and SCHUBLADE_AUFLAGE:
+        rows += [
+            [0, "Aluprofil 20x40 B-Typ Nut 6, Zuschnitt %.1f mm (Pfosten hintere Schubladenauflage)" % (Z_UP0 - z1_top), "Motedis, wie Schienen vorn", 2, "Stk", "x 40..60 / 990..1010, y %.0f..%.0f; aus 150-mm-Stueck saegen (Mindestzuschnitt 50)" % (SCHUBLADE_AUFLAGE_Y, SCHUBLADE_AUFLAGE_Y + P)],
+            [0, "Druckteile hintere Schubladenauflage: 2 x Lasche gerade OO-VB-053, 2 x Winkel versetzt OO-VB-057 (links/rechts gespiegelt)", "cad/macros/winkel_n6_n8_vorn.py", 4, "Stk", "4 x DIN 912 M6x12 + Nutenstein B-Typ M6, 4 x DIN 912 M8x16 + Nutenstein M8; die 4040 970 (X_Schublade_hinten) steht in den Zuschnitten"],
+        ]
     for n_, c_ in sorted(drawers.items()):
         rows.append([0, "19\" Schublade %d HE" % n_, "(Typ waehlen)", c_, "Stk", "Korpus hoechstens 445 mm breit (lichte Weite je Fach) und hoechstens ca. 590 mm tief; schwere Schubladen hinten abstuetzen"])
 for nm_, ln, h in forex:
