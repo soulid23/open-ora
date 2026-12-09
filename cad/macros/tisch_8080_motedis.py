@@ -294,12 +294,14 @@ for n, (x, y, sx, sy) in legs.items():
         bracket("W4040_Bein_%s_x" % n, (cx + sx * 20, cy, Z_UP0), (sx, 0, 0), (0, 0, -1), (0, 1, 0), joins=("Bein_" + n, xb))
     bracket("W4040_Bein_%s_y" % n, (cx, cy + sy * 20, Z_UP0), (0, sy, 0), (0, 0, -1), (1, 0, 0), joins=("Bein_" + n, xb))
     cv.append(("Bein_" + n, "oben", 1, xb))
-# 8080 Seitenholm an 8080 vorn/hinten: 4 Stossverbinder je Ende + Winkel 80 in der Innenecke (Platzhalter)
+# 8080 Seitenholm an 8080 vorn/hinten: 2 Automatik-Verbinder je Ende (Schneidhuelse S8ICSFA in den beiden Nuten der
+# Aussenseite, z 700 / 740, Schraube M6x40 in Hammermutter M6 in der Innennut des 8080 vorn/hinten) + Winkel 80 innen.
+# Antwort Motedis 09.12.: fuer die 4x M8 gibt es keine Bearbeitung am Gegenprofil -> Automatik (keine Profilbearbeitung).
 for side, x0, sx in (("links", T, +1), ("rechts", W - T, -1)):
     for end, y0, sy, xb in (("vorn", T, +1, "X8080_vorn"), ("hinten", D - T, -1, "X8080_hinten")):
         bracket("W8080_%s_%s" % (side, end), (x0, y0, Z_UP0 + T / 2), (sx, 0, 0), (0, sy, 0), (0, 0, 1),
                 leg=70.0, width=72.0, t=6.0, joins=("Y8080_" + side, xb), real=False)
-        cv.append(("Y8080_" + side, end, 4, xb))
+        cv.append(("Y8080_" + side, end, 2, xb))
 # Querstrebe oben (4080 hochkant) an die Seitenholme: 2 Stossverbinder je Ende + Winkel 40x80 vorn und hinten (Platzhalter)
 for side, x0, sx in (("links", T, +1), ("rechts", W - T, -1)):
     for face, y0, sy in (("vorn", MID_Y - P / 2, -1), ("hinten", MID_Y + P / 2, +1)):
@@ -582,6 +584,50 @@ if FRONT_RACK:
         print("  Zone %-5s z %.1f .. %.1f = %.1f mm, Schubladen je Spalte %s HE" % (zn, z0, z1, z1 - z0, "+".join(map(str, split))))
     print("  Beinfreiheit vorn: %s" % ("%.0f mm unter dem Traeger" % zb_mid if FRONT_MODE == "1HE" else "keine (Schubladen bis unten)"))
 
+# ---------------- Zentralverbinder im Modell (vereinfacht, nur Lage; nicht in der Kollisionspruefung) ----------------
+# I-SSV 90 Grad (montiert): Koerper in der Kernbohrung am Profilende, Haken greift in die Nut des Gegenprofils.
+# Automatik (8080-Seitenholme): Schneidhuelse D12 x 31 in der Aussennut am Holmende, Schraube M6x40 ins Gegenprofil.
+VB_STAT = {"I-SSV": 0, "Automatik": 0}
+for prof_, end, num, tgt in cv:
+    sa, sb = parts[prof_]["shape"].BoundBox, parts[tgt]["shape"].BoundBox
+    lo = [sa.XMin, sa.YMin, sa.ZMin]; hi = [sa.XMax, sa.YMax, sa.ZMax]
+    blo = [sb.XMin, sb.YMin, sb.ZMin]; bhi = [sb.XMax, sb.YMax, sb.ZMax]
+    ln = [hi[i] - lo[i] for i in range(3)]
+    a = ln.index(max(ln))
+    if blo[a] - 1 <= lo[a] <= bhi[a] + 1:
+        e, d = lo[a], +1          # Ende bei lo, Profil liegt in +a
+    else:
+        e, d = hi[a], -1
+    c = [(lo[i] + hi[i]) / 2 for i in range(3)]
+    o_ = [i for i in range(3) if i != a]
+    pts = []
+    if prof_.startswith("Y8080_"):
+        xo = 7.0 if prof_.endswith("links") else W - 7.0      # Aussennut, Achse 7 mm hinter der Aussenflaeche
+        for zz in (Z_UP0 + 20.0, Z_UP0 + 60.0):
+            pts.append(("Automatik", xo, zz))
+    elif num == 2:
+        k_ = o_[0] if ln[o_[0]] > ln[o_[1]] else o_[1]            # 80er Seite des Querschnitts
+        for off in (-20.0, 20.0):
+            q = list(c); q[k_] += off
+            pts.append(("I-SSV", q[o_[0]], q[o_[1]]))
+    else:
+        pts.append(("I-SSV", c[o_[0]], c[o_[1]]))
+    for typ, u_, v_ in pts:
+        axv = [0.0, 0.0, 0.0]; axv[a] = float(d)
+        base = [0.0, 0.0, 0.0]; base[a] = e; base[o_[0]] = u_; base[o_[1]] = v_
+        if prof_.startswith("Y8080_"):                         # Automatik: x ist fest, z variiert
+            base = [u_, 0.0, v_]; base[a] = e
+        B_ = V(*base); A_ = V(*axv)
+        if typ == "Automatik":
+            body = Part.makeCylinder(6.0, 31.0, B_, A_)                         # Schneidhuelse im Holm
+            body = body.fuse(Part.makeCylinder(3.0, 9.0, B_ - A_ * 9.0, A_))   # Schraube ins Gegenprofil
+        else:
+            body = Part.makeCylinder(3.4, 30.0, B_, A_)                         # I-SSV in der Kernbohrung
+            body = body.fuse(Part.makeCylinder(3.4, 5.0, B_ - A_ * 5.0, A_))   # Haken in der Nut
+        add("VB_%s_%s_%s_%d" % (typ.replace("-", ""), prof_, end, VB_STAT[typ]), body, "nut", "Zentralverbinder", check=False)
+        VB_STAT[typ] += 1
+print("Zentralverbinder im Modell: %d x I-SSV, %d x Automatik (8080-Ecken), dazu Winkel im Modell" % (VB_STAT["I-SSV"], VB_STAT["Automatik"]))
+
 doc.recompute()
 
 # ---------------- Pruefung ----------------
@@ -676,7 +722,8 @@ for (k, L), n in sorted(cuts.items(), key=lambda kv: ({"8080": 0, "4080": 1, "40
 rows += [
     [0, "Profilende-Option I-SSV 90 Grad (I-Typ), montiert", "Motedis, Option am 40x40L", cv_by.get("4040", 0), "Ende", "Beine oben, unterer Rahmen, Querstreben, Bodenstreben; ob eine Zugangsbohrung im Gegenprofil noetig ist, vor Bestellung klaeren"],
     [0, "Profilende-Option I-SSV 90 Grad (I-Typ), montiert, 2 je Ende", "Motedis, Option am 40x80L", cv_by.get("4080", 0), "Ende", "Querstrebe oben 40x80L hochkant an die Seitenholme"],
-    [0, "Profilende-Option 4x I-SSV 90 Grad (oder 4x M8 mit Stossverbinder), je Ende", "Motedis, Option am 80x80L", cv_by.get("8080", 0), "Ende", "Seitenholme 80x80L an vorn/hinten; Shop nennt am 80x80L die Option 4x M8, Verbinder mit Motedis klaeren"],
+    [0, "Schneidhuelse fuer Automatik Verbinder I-Typ Nut 8", "S8ICSFA", 2 * cv_by.get("8080", 0), "Stk", "Seitenholme 80x80L an vorn/hinten: 2 je Ende in den Aussennuten (z 700/740), keine Profilbearbeitung; 0,80 EUR/Stk im 100er-Pack, einzeln + 0,28 PiZu"],
+    [0, "Schraube Automatikverbinder DIN 912-M6x40 N8 I-Typ", "Motedis", 2 * cv_by.get("8080", 0), "Stk", "je Schneidhuelse eine; Gegenstueck Hammermutter I-Typ Nut 8 M6 (aus dem 100er-Pack der Tischplatte)"],
     [0, "Profilende-Option M8", "Motedis, Option am 40x40L", 4, "Ende", "Beine unten fuer die Fuesse"],
     [0, "Winkel 40 I-Typ Nut 8", "S8IBR40", n_w, "Stk", "Rahmen %d, Rackkasten %d; Zentrierstege abbrechen an den %d Kastenwinkeln (Holzseite) und am waagerechten Schenkel der 4 Bein-Winkel _y (quer zur Nut); 10er-Packungen" % (cnt("W4040_"), cnt("WK_"), cnt("WK_"))],
     [0, "Winkel 40x80 I-Typ Nut 8", "S8IBR4080", n_w4080, "Stk", "Querstrebe oben (40x80L hochkant) an die Seitenholme, vorn und hinten"],
