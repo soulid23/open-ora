@@ -712,7 +712,7 @@ if FRONT_RACK:
     for zn, z0, z1, split in front_zones:
         rows.append([0, "Aluprofil 20x40 I-Typ Nut 6, Zuschnitt %.1f mm" % (z1 - z0), "Motedis, Artikel im Shop waehlen", 3, "Stk", "vorn %s: 2 Schubladenschienen (20-mm-Flaeche nach vorn, innen an den Beinen, Nutmitte x = %.0f / %.0f) und 1 Mittelstrebe liegend (40-mm-Flaeche nach vorn, Nuten x = %.0f / %.0f)" % (zn, P + 10, W - P - 10, W / 2 - 10, W / 2 + 10)])
     rows += [
-        [0, "Winkel fuer 20er Profil I-Typ Nut 6", "Motedis, passend zu 20x40 klaeren", 12 * len(front_zones), "Stk", "vorn: 4 je Schiene/Mittelstrebe an die Traeger (Platzhalter, nicht im CAD); aeussere Schienen zusaetzlich seitlich ans Bein schrauben"],
+        [0, "Druckteile vorn OO-VB-051..054 (je Zone: 2 Winkel schmal, 1 Winkel lang, 2 Laschen gerade, 1 Kroepflasche)", "cad/macros/winkel_n6_n8_vorn.py", 6 * len(front_zones), "Stk", "alles auf der Rueckseite der Schienen; 8 x DIN 912 M6x12 + Nutenstein B-Typ M6, 6 x DIN 912 M8x16 + Nutenstein M8 je Zone; geprueft nur fuer FRONT_MODE 1HE (Zone unten bei voll noch offen)"],
         [0, "Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel)", "S6ISMONM6G", 4 * n_dr + 4, "Stk", "vorn: 4 je Schublade plus Reserve"],
         [0, "Rackschraube M6 mit Scheibe", "(Vorschlag)", 4 * n_dr + 4, "Stk", "vorn, je Nutenstein"],
     ]

@@ -28,7 +28,7 @@ Pos;Artikel;Artikelnr;Menge;Einheit;Bemerkung
 27;Rackschraube M6 mit Scheibe;(Vorschlag);16;Stk;je Nutenstein
 28;"19"" Blindblende 1 HE";"(Adam Hall 19"" Parts, Typ waehlen)";1;Stk;freies Fach HE 2 hinten, Beruehrungsschutz
 29;Aluprofil 20x40 I-Typ Nut 6, Zuschnitt 45.5 mm;Motedis, Artikel im Shop waehlen;3;Stk;vorn oben: 2 Schubladenschienen (20-mm-Flaeche nach vorn, innen an den Beinen, Nutmitte x = 50 / 1000) und 1 Mittelstrebe liegend (40-mm-Flaeche nach vorn, Nuten x = 515 / 535)
-30;Winkel fuer 20er Profil I-Typ Nut 6;Motedis, passend zu 20x40 klaeren;12;Stk;"vorn: 4 je Schiene/Mittelstrebe an die Traeger (Platzhalter, nicht im CAD); aeussere Schienen zusaetzlich seitlich ans Bein schrauben"
+30;Druckteile vorn OO-VB-051..054 (je Zone: 2 Winkel schmal, 1 Winkel lang, 2 Laschen gerade, 1 Kroepflasche);cad/macros/winkel_n6_n8_vorn.py;6;Stk;"alles auf der Rueckseite der Schienen; 8 x DIN 912 M6x12 + Nutenstein B-Typ M6, 6 x DIN 912 M8x16 + Nutenstein M8 je Zone; geprueft nur fuer FRONT_MODE 1HE (Zone unten bei voll noch offen)"
 31;Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel);S6ISMONM6G;12;Stk;vorn: 4 je Schublade plus Reserve
 32;Rackschraube M6 mit Scheibe;(Vorschlag);12;Stk;vorn, je Nutenstein
 33;"19"" Schublade 1 HE";(Typ waehlen);2;Stk;"Korpus hoechstens 445 mm breit (lichte Weite je Fach) und hoechstens ca. 590 mm tief; schwere Schubladen hinten abstuetzen"
