@@ -523,6 +523,8 @@ if RACK_MODE != "birke61535" and RACK_CLAD:
     s = Part.makeBox(W - 2 * P, yb - ya, FOREX_T, V(P, ya, zb))
     for xn in (P - 1.0, W - P - 37.0):                    # vordere Ecken fuer die Winkel der unteren Querstrebe ausklinken
         s = s.cut(Part.makeBox(38.0, 49.0, FOREX_T + 2, V(xn, ya - 1.0, zb - 1)))   # inkl. Nut der Querstrebe: dort sitzt der Zentriersteg des Winkels
+    for xr_ in (xl0, xr0):                               # Laschen OO-VB-055 an den hinteren Schienen (Nut X_unten_hinten)
+        s = s.cut(Part.makeBox(RACK_FACE + 6.0, 25.0, FOREX_T + 2, V(xr_ - 3.0, D - P - 15.0, zb - 1)))
     add("Forex_Rack_boden", s, "forex", "Forex"); forex.append(("Forex_Rack_boden", W - 2 * P, yb - ya))
 # Blindblende fuer das freie Rack-Fach HE 2 (Beruehrungsschutz)
 add("Geraet_U2_Blindblende", Part.makeBox(484, 1.5, 44.3, V(W / 2 - 242, D, z_r + 44.55)), "geraet", "Rackkasten")
@@ -766,7 +768,7 @@ if FRONT_RACK:
     for n_, c_ in sorted(drawers.items()):
         rows.append([0, "19\" Schublade %d HE" % n_, "(Typ waehlen)", c_, "Stk", "Korpus hoechstens 445 mm breit (lichte Weite je Fach) und hoechstens ca. 590 mm tief; schwere Schubladen hinten abstuetzen"])
 for nm_, ln, h in forex:
-    rows.append([0, "Forex classic 5 mm, Zuschnitt %.1f x %.1f mm" % (ln, h), "(Vorschlag)", 1, "Stk", ("%s, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken" % nm_) if nm_ == "Forex_Rack_boden" else ("%s, Wand y = %.0f in den Nuten der Querstrebe oben/unten" % (nm_, MID_Y)) if nm_.startswith("Forex_Rack_") else ("%s, obere Ecken %d x %d ausklinken; bedruckt mit Logo (docs/branding/forex-%s-*.svg)" % (nm_, NOTCH, NOTCH, "seite" if "Seite" in nm_ else "hinten"))])
+    rows.append([0, "Forex classic 5 mm, Zuschnitt %.1f x %.1f mm" % (ln, h), "(Vorschlag)", 1, "Stk", ("%s, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken, hinten an den Rackschienen 2 x 26 x 25 ausklinken (Laschen OO-VB-055)" % nm_) if nm_ == "Forex_Rack_boden" else ("%s, Wand y = %.0f in den Nuten der Querstrebe oben/unten" % (nm_, MID_Y)) if nm_.startswith("Forex_Rack_") else ("%s, obere Ecken %d x %d ausklinken; bedruckt mit Logo (docs/branding/forex-%s-*.svg)" % (nm_, NOTCH, NOTCH, "seite" if "Seite" in nm_ else "hinten"))])
 for r in rows[1:]:
     if len(r) > 5 and isinstance(r[5], str) and r[5].split(",")[0] in FX_WN:
         r[5] += "; an der Rackschiene oben und unten %.0f x %.0f ausklinken (Winkel N6/N8)" % (WN_X, WN_Z + SLOT_INS)
