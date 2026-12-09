@@ -463,6 +463,16 @@ def forex_logo(name, kind, centre, xt, yt, zt, w, h):
     logos.append(name)
 
 zf0, zf1 = Z_LOW1 - SLOT_INS, Z_UP0 + SLOT_INS
+# Gedruckte Winkel N6/N8 (cad/macros/winkel_n6_n8.py): je Rackschienen-Ende einer auf der Aussenseite der Schiene,
+# Schraube M8 in der Traegernut, in der auch die Forex-Wand steckt -> Forex an der Schiene oben und unten ausklinken.
+WN_X, WN_Z = 37.0, 37.0           # Winkel 36 + 1 Luft, ueber der Traegerflaeche (dazu die 8 mm in der Nut)
+FX_WN = set()
+def wn_notch(s_, x_rail_end, toward, y_c):
+    """Ausklinkungen oben und unten am schienenseitigen Ende. toward = -1: Ende liegt bei x_rail_end, Platte links davon."""
+    x0_ = x_rail_end - WN_X if toward < 0 else x_rail_end
+    for z0_ in (zf0 - 1.0, Z_UP0 - WN_Z):
+        s_ = s_.cut(Part.makeBox(WN_X + 1.0, FOREX_T + 2, WN_Z + SLOT_INS + 1.0, V(x0_ - (0 if toward < 0 else 1.0), y_c - FOREX_T / 2 - 1, z0_)))
+    return s_
 NOTCH = 52.0      # Ausklinkung an den oberen Ecken: Platz fuer die Bein-Winkel und den kreuzenden 8080
 forex = []
 for side, xm in (("links", 20.0), ("rechts", W - 20.0)):
@@ -480,6 +490,9 @@ for side, (xa, xb) in (("links", (P - SLOT_INS, FX_L_END)), ("rechts", (FX_R_STA
     s = Part.makeBox(xb - xa, FOREX_T, zf1 - zf0, V(xa, ym - FOREX_T / 2, zf0))
     cx = xa - 2 if side == "links" else xb - NOTCH - 2
     s = s.cut(Part.makeBox(NOTCH + 4, FOREX_T + 2, NOTCH, V(cx, ym - FOREX_T / 2 - 1, zf1 - NOTCH)))
+    if RACK_MODE != "birke61535":
+        s = wn_notch(s, xb, -1, ym) if side == "links" else wn_notch(s, xa, +1, ym)
+        FX_WN.add("Forex_Rueck_%s" % side)
     add("Forex_Rueck_%s" % side, s, "forex", "Forex"); forex.append(("Forex_Rueck_%s" % side, xb - xa, zf1 - zf0))
     forex_logo("Forex_Rueck_%s" % side, "hinten", V((xa + xb) / 2, ym + FOREX_T / 2, (zf0 + zf1) / 2),
                V(-1, 0, 0), V(0, 0, 1), V(0, 1, 0), xb - xa, zf1 - zf0)
@@ -494,6 +507,10 @@ if RACK_MODE != "birke61535" and RACK_CLAD:
             s = s.cut(Part.makeBox(T + 1 - (xa - 1), FOREX_T + 2, zf1 - Z_UP0 + 1, V(xa - 1, yq - FOREX_T / 2 - 1, Z_UP0)))
         if side == "rechts":
             s = s.cut(Part.makeBox((xb + 1) - (W - T - 1), FOREX_T + 2, zf1 - Z_UP0 + 1, V(W - T - 1, yq - FOREX_T / 2 - 1, Z_UP0)))
+        if side == "links":
+            s = wn_notch(s, xb, -1, yq); FX_WN.add("Forex_Rack_links")
+        if side == "rechts":
+            s = wn_notch(s, xa, +1, yq); FX_WN.add("Forex_Rack_rechts")
         add("Forex_Rack_%s" % side, s, "forex", "Forex"); forex.append(("Forex_Rack_%s" % side, xb - xa, zf1 - zf0))
 
 # Boden unter dem Rackbereich (Beruehrungsschutz von unten): waagerechte Platte auf halber Hoehe der unteren Traeger,
@@ -685,7 +702,7 @@ if RACK_MODE == "birke61535":
 else:
     rows += [
         [0, "Aluprofil 20x40 I-Typ Nut 6, Zuschnitt %.1f mm" % RACK_CLEAR, "Motedis, Artikel im Shop waehlen", 4, "Stk", "Rackschienen: Flaeche 20 mm mit der Nut zur Geraeteseite, Nutmitte auf x = 267,5 / 732,5; 2 hinten (y = %.0f), 2 innen (Flaeche bei y = %.0f)" % (D, MID_Y + P / 2)],
-        [0, "Winkel fuer 20er Profil I-Typ Nut 6", "Motedis, passend zu 20x40 klaeren", 16, "Stk", "4 je Schiene (2 oben, 2 unten) an die Traeger; Typ, Lage und Schrauben noch festlegen (Platzhalter, nicht im CAD)"],
+        [0, "Winkel N6/N8, Druckteil (OO-VB-050)", "cad/stl/winkel_n6n8_probe.stl", 8, "Stk", "1 je Schienenende auf der Aussenseite: 1 x DIN 912 M8x16 + Nutenstein M8 in den Traeger, 2 x DIN 912 M6x12 + Nutenstein B-Typ M6 in die Schiene (nicht im CAD des Tisches, Pruefung in winkel_n6_n8.py)"],
         [0, "Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel)", "S6ISMONM6G", 16, "Stk", "fuer die Rackschrauben M6 (4 je HE-Geraet, Reserve); Kugel haelt den Stein in Position; 100er-Pack. Dass der M6-Schaft durch die 6-mm-Nut passt, laut Zeichnung S6ISMONM6G pruefen"],
         [0, "Rackschraube M6 mit Scheibe", "(Vorschlag)", 16, "Stk", "je Nutenstein"],
         [0, "19\" Blindblende 1 HE", "(Adam Hall 19\" Parts, Typ waehlen)", 1, "Stk", "freies Fach HE 2 hinten, Beruehrungsschutz"],
@@ -703,6 +720,9 @@ if FRONT_RACK:
         rows.append([0, "19\" Schublade %d HE" % n_, "(Typ waehlen)", c_, "Stk", "Korpus hoechstens 445 mm breit (lichte Weite je Fach) und hoechstens ca. 590 mm tief; schwere Schubladen hinten abstuetzen"])
 for nm_, ln, h in forex:
     rows.append([0, "Forex classic 5 mm, Zuschnitt %.1f x %.1f mm" % (ln, h), "(Vorschlag)", 1, "Stk", ("%s, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken" % nm_) if nm_ == "Forex_Rack_boden" else ("%s, Wand y = %.0f in den Nuten der Querstrebe oben/unten" % (nm_, MID_Y)) if nm_.startswith("Forex_Rack_") else ("%s, obere Ecken %d x %d ausklinken; bedruckt mit Logo (docs/branding/forex-%s-*.svg)" % (nm_, NOTCH, NOTCH, "seite" if "Seite" in nm_ else "hinten"))])
+for r in rows[1:]:
+    if len(r) > 5 and isinstance(r[5], str) and r[5].split(",")[0] in FX_WN:
+        r[5] += "; an der Rackschiene oben und unten %.0f x %.0f ausklinken (Winkel N6/N8)" % (WN_X, WN_Z + SLOT_INS)
 for i, r in enumerate(rows[1:], 1):
     r[0] = i
 bom = os.path.join(REPO, "bom", "tisch_8080_motedis_bom.csv")

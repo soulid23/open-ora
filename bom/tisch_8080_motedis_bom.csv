@@ -23,7 +23,7 @@ Pos;Artikel;Artikelnr;Menge;Einheit;Bemerkung
 22;Nutenstein mit Steg I-Typ Nut 8 M6;S8ISMONM6;29;Stk;"zu den Plattenschrauben; 100er-Pack"
 23;ESD-Matte, fertiges Format ca. 600 x 900 mm;(Vorschlag);1;Stk;"mit 1-MOhm-Erdungsleitung; Vorgabe 30.11.2026: kleiner, fertiges Format"
 24;Aluprofil 20x40 I-Typ Nut 6, Zuschnitt 134.4 mm;Motedis, Artikel im Shop waehlen;4;Stk;"Rackschienen: Flaeche 20 mm mit der Nut zur Geraeteseite, Nutmitte auf x = 267,5 / 732,5; 2 hinten (y = 1000), 2 innen (Flaeche bei y = 640)"
-25;Winkel fuer 20er Profil I-Typ Nut 6;Motedis, passend zu 20x40 klaeren;16;Stk;"4 je Schiene (2 oben, 2 unten) an die Traeger; Typ, Lage und Schrauben noch festlegen (Platzhalter, nicht im CAD)"
+25;Winkel N6/N8, Druckteil (OO-VB-050);cad/stl/winkel_n6n8_probe.stl;8;Stk;1 je Schienenende auf der Aussenseite: 1 x DIN 912 M8x16 + Nutenstein M8 in den Traeger, 2 x DIN 912 M6x12 + Nutenstein B-Typ M6 in die Schiene (nicht im CAD des Tisches, Pruefung in winkel_n6_n8.py)
 26;Nutenstein mit Steg I-Typ Nut 6 M6 (Federkugel);S6ISMONM6G;16;Stk;"fuer die Rackschrauben M6 (4 je HE-Geraet, Reserve); Kugel haelt den Stein in Position; 100er-Pack. Dass der M6-Schaft durch die 6-mm-Nut passt, laut Zeichnung S6ISMONM6G pruefen"
 27;Rackschraube M6 mit Scheibe;(Vorschlag);16;Stk;je Nutenstein
 28;"19"" Blindblende 1 HE";"(Adam Hall 19"" Parts, Typ waehlen)";1;Stk;freies Fach HE 2 hinten, Beruehrungsschutz
@@ -34,9 +34,9 @@ Pos;Artikel;Artikelnr;Menge;Einheit;Bemerkung
 33;"19"" Schublade 1 HE";(Typ waehlen);2;Stk;"Korpus hoechstens 445 mm breit (lichte Weite je Fach) und hoechstens ca. 590 mm tief; schwere Schubladen hinten abstuetzen"
 34;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Seite_links, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-seite-*.svg)"
 35;Forex classic 5 mm, Zuschnitt 936.0 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Seite_rechts, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-seite-*.svg)"
-36;Forex classic 5 mm, Zuschnitt 249.4 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_links, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg)"
-37;Forex classic 5 mm, Zuschnitt 249.5 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_rechts, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg)"
-38;Forex classic 5 mm, Zuschnitt 241.4 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_links, Wand y = 620 in den Nuten der Querstrebe oben/unten
+36;Forex classic 5 mm, Zuschnitt 249.4 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_links, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg); an der Rackschiene oben und unten 37 x 45 ausklinken (Winkel N6/N8)"
+37;Forex classic 5 mm, Zuschnitt 249.5 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rueck_rechts, obere Ecken 52 x 52 ausklinken; bedruckt mit Logo (docs/branding/forex-hinten-*.svg); an der Rackschiene oben und unten 37 x 45 ausklinken (Winkel N6/N8)"
+38;Forex classic 5 mm, Zuschnitt 241.4 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rack_links, Wand y = 620 in den Nuten der Querstrebe oben/unten; an der Rackschiene oben und unten 37 x 45 ausklinken (Winkel N6/N8)"
 39;Forex classic 5 mm, Zuschnitt 443.1 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_mitte, Wand y = 620 in den Nuten der Querstrebe oben/unten
-40;Forex classic 5 mm, Zuschnitt 241.5 x 150.4 mm;(Vorschlag);1;Stk;Forex_Rack_rechts, Wand y = 620 in den Nuten der Querstrebe oben/unten
+40;Forex classic 5 mm, Zuschnitt 241.5 x 150.4 mm;(Vorschlag);1;Stk;"Forex_Rack_rechts, Wand y = 620 in den Nuten der Querstrebe oben/unten; an der Rackschiene oben und unten 37 x 45 ausklinken (Winkel N6/N8)"
 41;Forex classic 5 mm, Zuschnitt 970.0 x 336.0 mm;(Vorschlag);1;Stk;Forex_Rack_boden, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken

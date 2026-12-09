@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-open-ora: Winkel Nut 6 an Nut 8 (OO-VB-020), 3D-Druck.
+open-ora: Winkel Nut 6 an Nut 8 (OO-VB-050), 3D-Druck.
 
 Hält die Rackschienen (Motedis 20x40 B-Typ Nut 6) an den Trägern des Tisches (I-Typ Nut 8).
 Motedis hat keinen passenden Winkel (Antwort 09.12.2026), daher Druckteil.
