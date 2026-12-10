@@ -39,16 +39,16 @@ ROLLE_AX_X, ROLLE_AUSL = 70.0, 34.0              # Lenkachse 70 von der Seite: S
 ROLLE_AX_Y = 50.0                                 # 50 von vorn/hinten: Rad schwenkt unter den Deckel (45 / 35)
 ROLLE_PL, ROLLE_LB = (84.0, 102.0), (60.0, 80.0)  # Platte quer gedreht: 60 in x, 80 in y
 ZB = ROLLE_H + ECK_T                              # 141 Unterkante Rahmen
-ZT = 850.0                                        # Oberkante oberer Ring
+ZT = 766.0                                        # Oberkante oberer Ring: mit 12er Platte 778 = Werkstatttisch ohne ESD
 P_OBEN = 80.0                                     # oberer Ring 8080 (wie am Tisch): oben innere Nutreihe trägt die Platte,
                                                   # äußere Reihe frei; an der Seite untere Reihe hält Seitenteile/Deckel,
                                                   # obere Reihe frei
-PLATTE = 18.0
+PLATTE = 12.0                                     # Siebdruck 12 mm (Spannweite klein, Querstrebe in der Mitte)
 Z_IN0, Z_IN1 = ZB + P, ZT - P_OBEN                # 181 .. 770 lichte Höhe zwischen den Ringen
 Z_SEITE = Z_IN1 + 40.0                            # Seitenteile und Deckel enden auf Mitte 8080 (untere Nutreihe z 790)
 N_HE = int((Z_IN1 - Z_IN0 - 1.05) // HE)          # 14
 Z_HE0 = Z_IN0 + 0.5                               # HE-Block unten angesetzt
-SCHUB = (1, 1, 1, 1, 2, 2, 2, 3)                  # von oben, Summe <= N_HE (Beispiel: 4 x 1, 3 x 2, 1 x 3 HE)
+SCHUB = (1, 1, 1, 1, 2, 2, 3)                     # von oben, Summe <= N_HE (Beispiel: 4 x 1, 2 x 2, 1 x 3 HE = 11 HE)
 HINTEN = ("D", "SD", "SD")                       # oben: Anschlussblende D, 2 Steckdosenleisten, Rest Blindblenden
 SD_TIEFE = 54.0                                   # Steckdosenleiste 1 HE, 8 Plätze, Einbautiefe 54, Kabel 2 m, Winkel umdrehbar
 KG_4040, KG_4080, KG_8080 = 1.5, 2.6, 4.2         # kg/m (Richtwerte)
@@ -119,6 +119,10 @@ for xn, x in (("links", 0), ("rechts", W - P)):
     xo = 0.0 if xn == "links" else W - P_OBEN
     zuschnitt.append(p4040("Y_oben_8080_" + xn, xo, P_OBEN, Z_IN1, xo + P_OBEN, D - P_OBEN, ZT))
     zuschnitt.append(p4040("Mittelpfosten_" + xn, x, Y_MITTE, Z_IN0, x + P, Y_MITTE + P, Z_IN1))
+# Querstreben in der Mittelebene (wie am Tisch): oben 4080 hochkant zwischen den 8080-Seitenholmen (trägt die Platte mit),
+# unten 4040 zwischen den unteren Seitenrohren; Anbindung I-SSV wie am Tisch
+zuschnitt.append(p4040("Querstrebe_oben_4080", P_OBEN, Y_MITTE, Z_IN1, W - P_OBEN, Y_MITTE + P, ZT))
+zuschnitt.append(p4040("Querstrebe_unten_4040", P, Y_MITTE, ZB, W - P, Y_MITTE + P, ZB + P))
 
 
 # ------------------------------------------------------------------ Rackleisten (Adam Hall 61535, Stahl)
@@ -257,7 +261,7 @@ print("MobiRack: %.0f x %.0f mm Rahmen, außen %.0f x %.0f x %.0f mm (B x T x H,
       % (W, D, bb.XLength, bb.YLength, bb.ZLength))
 print("Rack: %d HE vorn (Schubladen %s = %d HE, %d mm tief), %d HE hinten | Lochabstand %.1f, lichte Weite %.1f"
       % (N_HE, "+".join(map(str, SCHUB)), sum(SCHUB), TIEFE_SCHUB, N_HE, X_LOCH[1] - X_LOCH[0], W - 2 * (P + LEISTE_FL)))
-print("Arbeitshöhe %.0f mm (Platte 18 mm, ohne ESD-Matte) | Rollen-Schwenkkreis im Umriss: %s" % (ZT + PLATTE, im_umriss))
+print("Arbeitshöhe %.0f mm (Platte %.0f mm, ohne ESD-Matte) | Rollen-Schwenkkreis im Umriss: %s" % (ZT + PLATTE, PLATTE, im_umriss))
 print("Kollisionen: %d" % len(kol))
 for k in kol[:20]:
     print("   ", k)
@@ -268,7 +272,8 @@ for lab, yy in (("alle zu", y0_), ("oberste auf", y1_), ("schwerste auf (%s)" % 
     print("  Kippen nach vorn, %-28s Schwerpunkt y %5.0f | Kippkante %3.0f (Rad innen): %s | %3.0f (Rad vorn): %s"
           % (lab + ":", yy, Y_KIPP_UNG, "steht" if ok_u else "KIPPT", Y_KIPP_GUN, "steht" if ok_g else "KIPPT"))
 print("Zuschnitt: 8080 " + ", ".join("%.0f" % parts[n]["shape"].BoundBox.XLength if "X_oben" in n else "%.0f" % parts[n]["shape"].BoundBox.YLength for n in parts if "_oben_8080" in n)
-      + " | 4040 " + ", ".join("%.0f" % max(parts[n]["shape"].BoundBox.XLength, parts[n]["shape"].BoundBox.YLength, parts[n]["shape"].BoundBox.ZLength) for n in parts if parts[n]["grp"] == "Rahmen" and "_oben_8080" not in n))
+      + " | 4040 " + ", ".join("%.0f" % max(parts[n]["shape"].BoundBox.XLength, parts[n]["shape"].BoundBox.YLength, parts[n]["shape"].BoundBox.ZLength) for n in parts if parts[n]["grp"] == "Rahmen" and "_oben_8080" not in n and "4080" not in n)
+      + " | 4080 hochkant %.0f" % parts["Querstrebe_oben_4080"]["shape"].BoundBox.XLength)
 try:
     import FreeCADGui as Gui
     Gui.ActiveDocument.ActiveView.viewIsometric()
