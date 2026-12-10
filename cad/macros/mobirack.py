@@ -302,24 +302,30 @@ for xn, xo, sx in (("links", -WAND, -1), ("rechts", W + WAND, 1)):
     add("Griff_34082_" + xn, sch.fuse(bug), "stahl", "Caseprofile", kg=0.36, check=False); hw.append("Griff_34082_" + xn)
 
 
-# Butterfly-Verschlüsse: Adam Hall 17373S TP Mini Butterfly (80 x 72, Einbautiefe 10) mittig über der Fuge.
-# Thon 217 Medium (105 x 102 x 12) passt nicht: halbe Länge 52 > Frontdeckel 44 tief, und 12 tief = 2,5 mm im Bein.
-def bfly(name, plane_ax, plane_v, sgn, c_u, c_v, len_u, len_v, ax_u, ax_v):
+# Butterfly-Verschlüsse: Adam Hall 17233 HD Butterfly klein (Maßbild: Flansch 102 breit, über die Fuge 39 Haken-Seite +
+# 66 Butterfly-Seite, Schale 9 tief, mit Öse für Vorhängeschloss). Haken auf dem Deckel (39 <= 44 / 41), Butterfly am Korpus.
+# 9 tief < 9,5 Siebdruck: ragt nicht ins Bein (Mini 17373S mit 10 mm ragte 0,5 mm hinein).
+BF_B, BF_HAKEN, BF_KORPUS, BF_T = 102.0, 39.0, 66.0, 9.0
+
+
+def bfly(name, plane_ax, plane_v, sgn, ax_f, fuge, deckel_dir, ax_b, c_b):
+    """plane_ax/plane_v/sgn: Außenfläche und Richtung nach innen; ax_f: Achse quer zur Fuge, fuge: Lage der Fuge,
+    deckel_dir: +1/-1 Richtung zum Deckel entlang ax_f; ax_b: Achse entlang der Fuge (Breite), c_b: Mitte."""
     lo, hi = [0, 0, 0], [0, 0, 0]
-    lo[plane_ax], hi[plane_ax] = sorted((plane_v, plane_v - sgn * 10.0))
-    lo[ax_u], hi[ax_u] = c_u - len_u / 2, c_u + len_u / 2
-    lo[ax_v], hi[ax_v] = c_v - len_v / 2, c_v + len_v / 2
-    add(name, box(*lo, *hi), "stahl", "Caseprofile", kg=0.12, check=False); hw.append(name)
+    lo[plane_ax], hi[plane_ax] = sorted((plane_v, plane_v - sgn * BF_T))
+    lo[ax_f], hi[ax_f] = sorted((fuge + deckel_dir * BF_HAKEN, fuge - deckel_dir * BF_KORPUS))
+    lo[ax_b], hi[ax_b] = c_b - BF_B / 2, c_b + BF_B / 2
+    add(name, box(*lo, *hi), "stahl", "Caseprofile", kg=0.15, check=False); hw.append(name)
 
 
 h_lid = Z_SEITE - ZB
-for yn, yf in (("vorn", 0.0), ("hinten", D)):
+for yn, yf, dd in (("vorn", 0.0, -1), ("hinten", D, +1)):
     for xn, xo, sx in (("links", -WAND, -1), ("rechts", W + WAND, 1)):
         for k, zz in enumerate((ZB + 0.25 * h_lid, ZB + 0.75 * h_lid)):
-            bfly("Butterfly_%s_%s_%d" % (yn, xn, k), 0, xo, sx, yf, zz, 80.0, 72.0, 1, 2)
+            bfly("Butterfly_17233_%s_%s_%d" % (yn, xn, k), 0, xo, sx, 1, yf, dd, 2, zz)
 for yn, yo, sy in (("vorn", -DECKEL_V, -1), ("hinten", D + DECKEL_H, 1)):
     for k, xx in enumerate((W * 0.25, W * 0.75)):
-        bfly("Butterfly_oben_%s_%d" % (yn, k), 1, yo, sy, xx, ZF, 80.0, 72.0, 0, 2)
+        bfly("Butterfly_17233_oben_%s_%d" % (yn, k), 1, yo, sy, 2, ZF, +1, 0, xx)
 # Hardware gegen Rahmen und Rackleisten prüfen (Siebdruck darf sie aufnehmen)
 for n_ in hw:
     for t_, pp in parts.items():
