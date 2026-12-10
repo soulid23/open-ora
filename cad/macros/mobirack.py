@@ -196,9 +196,39 @@ for n, (cx, cy, sx, sy) in {"LV": (0, 0, 1, 1), "RV": (W, 0, -1, 1), "LH": (0, D
     add("Rolle_" + n + ("_gebremst" if n.endswith("V") else ""), rp.fuse(hs).fuse(rad).fuse(gab), "rolle", "Rollen", kg=1.0, check=False)
 
 # ------------------------------------------------------------------ Seiten, Platte, Deckel (Siebdruck)
+# Befestigung der Seitenwaende am Rahmen: Senkschraube DIN 7991 M6x16 + Hammermutter Nut 8 M6 in den Aussennuten.
+# Rackdoktor baut die Waende und nietet die Beschlaege an; die unteren Casemaker der Seitenwaende kommen lose und werden
+# zusammen mit der Wand an den Rahmen geschraubt (untere Reihe).
+# (u = Abstand von der Vorderkante, v = Hoehe ueber Rahmenunterkante ZB). Freigehalten: Butterflys (v 95..197 / 388..490
+# an den Kanten), Griffe (u 98..252 / 406..560, v 115..215), Hybridprofil an Vorder-/Hinterkante (u < 12).
+SEITE_LOECHER = (
+    [(u, 20.0) for u in (60.0, 195.0, 330.0, 465.0, 600.0)] +            # Y_unten 4040, Nut z 161 (liegt unter dem Casemaker: durch das Profil schrauben)
+    [(u, Z_IN1 + 20.0 - ZB) for u in (110.0, 220.0, 330.0, 440.0, 550.0)] +  # Y_oben 8080 (y 80..578), untere Seitennut z 706
+    [(20.0, v) for v in (60.0, 290.0, 530.0)] +                            # Bein vorn
+    [(D - 20.0, v) for v in (60.0, 290.0, 530.0)] +                        # Bein hinten
+    [(Y_MITTE + 20.0, v) for v in (60.0, 300.0, 450.0)])                   # Mittelpfosten
+SENK_D, LOCH_D = 12.6, 6.4
+loch_fehler = []
 for xn, x0 in (("links", -WAND), ("rechts", W)):
-    s = box(x0, 0, ZB, x0 + WAND, D, Z_SEITE)       # in die untere Nutreihe des 8080 geschraubt
+    s = box(x0, 0, ZB, x0 + WAND, D, Z_SEITE)       # in die Aussennuten des Rahmens geschraubt
+    aussen, sx = (x0, 1) if xn == "links" else (x0 + WAND, -1)
+    for u, v in SEITE_LOECHER:
+        y, z = u, ZB + v
+        s = s.cut(Part.makeCylinder(LOCH_D / 2, WAND + 2, App.Vector(aussen - sx, y, z), App.Vector(sx, 0, 0)))
+        if v > CM_B:   # untere Reihe: Senkung im losen Casemaker (wird mit der Wand verschraubt), im Holz nur Bohrung
+            s = s.cut(Part.makeCone(SENK_D / 2, LOCH_D / 2, (SENK_D - LOCH_D) / 2, App.Vector(aussen - sx * 0.01, y, z), App.Vector(sx, 0, 0)))
+        loch_fehler.append((xn, u, v, App.Vector(0.0 if xn == "links" else W, y, z) + App.Vector(sx * 1.5, 0, 0)))
     add("Seite_" + xn, s, "holz", "Siebdruck", kg=KG_SIEB * s.Volume / 1e6)
+# Pruefung: Lochachse muss in einer Nut liegen (Punkt 1,5 mm im Profil = Luft) und Profil dahinter haben (Punkt 6 mm = Luft im Nutgrund)
+_rahmen = [o.Shape for o in doc.Objects if o.TypeId == "Part::Feature" and "Rahmen" in [g.Name for g in o.InList]]
+_nok = []
+for xn, u, v, pt in loch_fehler:
+    im_material = any(sh.isInside(pt, 0.01, True) for sh in _rahmen)
+    vor_profil = any(sh.BoundBox.isInside(pt) for sh in _rahmen)
+    if im_material or not vor_profil:
+        _nok.append((xn, u, round(v, 1)))
+print("Seitenwand-Befestigung: %d Loecher je Seite (DIN 7991 M6x16 + Hammermutter Nut 8 M6), nicht in Nut: %s"
+      % (len(SEITE_LOECHER), _nok if _nok else 0))
 pt = box(P_OBEN / 2, P_OBEN / 2, ZT, W - P_OBEN / 2, D - P_OBEN / 2, ZT + PLATTE)   # endet in der Profilmitte
 add("Tischplatte", pt, "platte", "Siebdruck", kg=KG_SIEB * pt.Volume / 1e6)
 

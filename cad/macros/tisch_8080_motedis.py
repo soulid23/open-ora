@@ -52,6 +52,8 @@ PLATE_D = D - 2 * PLATE_INSET     # 920
 ESD_MARGIN = 10.0
 # Rack: Standard sind 4 Rackschienen aus Profil 2040 (Motedis), zwischen den Traegern, ohne Holzkasten.
 RACK_MODE = "profil2040"          # "profil2040" | "birke61535" (Kasten aus Birke-Multiplex mit Adam Hall 61535 B 3)
+FOREX = False                     # Forex-Verkleidung (Seiten, Rueckwand, Rackwand, Rackboden): vorerst weggelassen (10.12.2026)
+DRUCKTEILE = True                 # gedruckte Winkel/Laschen OO-VB-050..057 ins Modell setzen (winkel_n6_n8*.py) und pruefen
 RACK_CLAD = True                  # Forex-Wand zwischen Rack-Raum und Beinraum (y = Querstrebe-Mitte), nur bei RACK_MODE "profil2040"
 RACK_PITCH = 465.1                # Abstand der Lochmitten 19" (EIA-310)
 RACK_FACE, RACK_DEPTH = 20.0, 40.0   # Profil 2040: Flaeche mit der Nut 20 mm (Geraeteseite), 40 mm tief
@@ -119,6 +121,8 @@ def grp(name):
 
 
 def add(name, shape, kind, group, transp=0, check=True):
+    if group == "Forex" and not FOREX:
+        return None
     o = doc.addObject("Part::Feature", name)
     o.Shape = shape
     try:
@@ -674,7 +678,10 @@ for c in steg:
     print("STEG ABBRECHEN  %-28s an %s (%.0f mm3)" % (c[2] if c[2].startswith(("W4040_", "WK_")) else c[1],
           c[1] if c[2].startswith(("W4040_", "WK_")) else c[2], c[3]))
 print("Kollisionen: %d | Zentriersteg abbrechen: %d | Forex in der Nut (geplant): %d" % (len(real), len(steg), len(slot)))
-print("Logo (Druck) auf %d Forex-Platten: %s" % (len(logos), ", ".join(logos)))
+if FOREX:
+    print("Logo (Druck) auf %d Forex-Platten: %s" % (len(logos), ", ".join(logos)))
+else:
+    print("Forex: weggelassen (FOREX = False)")
 for c in slot:
     bb = parts[c[1]]["shape"].common(parts[c[2]]["shape"]).BoundBox
     depth = min(bb.XLength, bb.YLength, bb.ZLength)
@@ -785,7 +792,7 @@ if FRONT_RACK:
         ]
     for n_, c_ in sorted(drawers.items()):
         rows.append([0, "19\" Schublade %d HE" % n_, "(Typ waehlen)", c_, "Stk", "Korpus hoechstens 445 mm breit (lichte Weite je Fach) und hoechstens ca. 590 mm tief; schwere Schubladen hinten abstuetzen"])
-for nm_, ln, h in forex:
+for nm_, ln, h in (forex if FOREX else []):
     rows.append([0, "Forex classic 5 mm, Zuschnitt %.1f x %.1f mm" % (ln, h), "(Vorschlag)", 1, "Stk", ("%s, Boden unter dem Rackbereich: 8 mm in die Nuten von Querstrebe unten (Rueckseite) und X_unten_hinten (Vorderseite), vordere Ecken ausklinken, hinten an den Rackschienen 2 x 26 x 25 ausklinken (Laschen OO-VB-055)" % nm_) if nm_ == "Forex_Rack_boden" else ("%s, Wand y = %.0f in den Nuten der Querstrebe oben/unten" % (nm_, MID_Y)) if nm_.startswith("Forex_Rack_") else ("%s, obere Ecken %d x %d ausklinken; bedruckt mit Logo (docs/branding/forex-%s-*.svg)" % (nm_, NOTCH, NOTCH, "seite" if "Seite" in nm_ else "hinten"))])
 for r in rows[1:]:
     if len(r) > 5 and isinstance(r[5], str) and r[5].split(",")[0] in FX_WN:
@@ -797,6 +804,16 @@ if os.path.isdir(os.path.dirname(bom)):
     with open(bom, "w", newline="", encoding="utf-8") as f:
         csv.writer(f, delimiter=";").writerows(rows)
     print("BOM geschrieben:", bom)
+
+# ---------------- Druckteile (Winkel/Laschen OO-VB-050..057) ins Modell ----------------
+if DRUCKTEILE and RACK_MODE == "profil2040" and not globals().get("_OHNE_DRUCKTEILE"):
+    _me = dict(globals())
+    for _m in ("winkel_n6_n8.py", "winkel_n6_n8_vorn.py"):
+        if _m.endswith("_vorn.py") and FRONT_MODE != "1HE":
+            continue
+        _pm = os.path.join(REPO, "cad", "macros", _m)
+        exec(compile(open(_pm, encoding="utf-8").read(), _pm, "exec"),
+             {"__name__": "druckteile", "__file__": _pm, "PRUEFEN": True, "_TISCH_G": _me})
 
 try:
     import FreeCADGui as Gui

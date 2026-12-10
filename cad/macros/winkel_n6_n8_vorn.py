@@ -178,8 +178,11 @@ print("STL: winkel_n6n8_schmal / _lang / lasche_n6n8 / kroepflasche_n6n8 (_probe
 # ------------------------------------------------------------------ Einbauprüfung
 if PRUEFEN:
     TISCH = os.path.join(REPO, "cad", "macros", "tisch_8080_motedis.py")
-    _g = {"__name__": "__main__", "__file__": TISCH}
-    exec(compile(open(TISCH, encoding="utf-8").read(), TISCH, "exec"), _g)
+    if "_TISCH_G" in globals():            # aus tisch_8080_motedis.py aufgerufen: vorhandenes Modell benutzen
+        _g = _TISCH_G
+    else:
+        _g = {"__name__": "__main__", "__file__": TISCH, "_OHNE_DRUCKTEILE": True}
+        exec(compile(open(TISCH, encoding="utf-8").read(), TISCH, "exec"), _g)
     assert _g["FRONT_MODE"] == "1HE", "nur fuer FRONT_MODE 1HE"
     assert abs(_g["Z_UP0"] - Z_UP0) < 1e-6 and abs(_g["W"] - W) < 1e-6
     tdoc = App.getDocument(_g["DOC_NAME"])

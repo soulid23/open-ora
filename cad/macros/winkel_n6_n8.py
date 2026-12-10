@@ -100,8 +100,11 @@ print("Winkel N6/N8: %.0f x %.0f x %.0f mm, Volumen %.1f cm3, STL cad/stl/winkel
 # ------------------------------------------------------------------ Einbauprüfung im Tisch 8080
 if PRUEFEN:
     TISCH = os.path.join(REPO, "cad", "macros", "tisch_8080_motedis.py")
-    _g = {"__name__": "__main__", "__file__": TISCH}
-    exec(compile(open(TISCH, encoding="utf-8").read(), TISCH, "exec"), _g)
+    if "_TISCH_G" in globals():            # aus tisch_8080_motedis.py aufgerufen: vorhandenes Modell benutzen
+        _g = _TISCH_G
+    else:
+        _g = {"__name__": "__main__", "__file__": TISCH, "_OHNE_DRUCKTEILE": True}
+        exec(compile(open(TISCH, encoding="utf-8").read(), TISCH, "exec"), _g)
     tdoc = App.getDocument(_g["DOC_NAME"])
     Dd, MID_Y, Z_LOW1, Z_UP0 = _g["D"], _g["MID_Y"], _g["Z_LOW1"], _g["Z_UP0"]
     xl0, xr0, FACE = _g["xl0"], _g["xr0"], _g["RACK_FACE"]
