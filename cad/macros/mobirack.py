@@ -32,11 +32,13 @@ LEISTE_FL, LEISTE_SCH, LEISTE_T, LEISTE_LOCH = 21.0, 30.0, 2.0, 12.45
 W = PITCH + 2 * LEISTE_LOCH + 2 * P              # 570
 TIEFE_SCHUB = 450.0                               # Schubladen (bei 600 x 750 passen die üblichen 450 mm)
 Y_MITTE = TIEFE_SCHUB                             # Vorderkante Mittelpfosten (hintere Leiste der Schubladen)
-D = 670.0                                         # Rahmentiefe; + Deckel 45 + 35 = 750
-DECKEL_V, DECKEL_H, WAND = 45.0, 35.0, 7.0        # Deckeltiefen, Siebdruck 7 mm
+D = 658.0                                         # Rahmentiefe; + Deckel 44 + 41 (Mini-Butterfly mittig, halbe Länge 40) + Profile = 750
+DECKEL_V, DECKEL_H, WAND = 44.0, 41.0, 9.5        # Deckeltiefen; Siebdruck 9,5 mm (passend zu Adam Hall 6107 / 6103)
+PROF_T, CM_B = 1.5, 30.0                          # Alu-Wand der Caseprofile, Schenkel Casemaker 6107 (30 x 30)
+HYB_B, HYB_H = 12.5, 16.0                         # Hybrid-Schließprofil 6103 (12,5 breit), Höhe beider Hälften zusammen (Annahme)
 ROLLE_H, ECK_T, ECK_B = 133.0, 8.0, 150.0
-ROLLE_AX_X, ROLLE_AUSL = 70.0, 34.0              # Lenkachse 70 von der Seite: Schwenkkreis endet 14 vor dem Rahmen (Packmaß 600)
-ROLLE_AX_Y = 50.0                                 # 50 von vorn/hinten: Rad schwenkt unter den Deckel (45 / 35)
+ROLLE_AX_X, ROLLE_AUSL = 74.0, 34.0              # Lenkachse 74 von der Seite: Schwenkkreis bleibt unter Seitenwand + Profil
+ROLLE_AX_Y = 52.0                                 # 50 von vorn/hinten: Rad schwenkt unter den Deckel (45 / 35)
 ROLLE_PL, ROLLE_LB = (84.0, 102.0), (60.0, 80.0)  # Platte quer gedreht: 60 in x, 80 in y
 ZB = ROLLE_H + ECK_T                              # 141 Unterkante Rahmen
 ZT = 766.0                                        # Oberkante oberer Ring: mit 12er Platte 778 = Werkstatttisch ohne ESD
@@ -220,6 +222,111 @@ z_auf = ZT + PLATTE                                     # Auflage = Oberseite Ti
 do = box(-WAND, -DECKEL_V, Z_SEITE + 1.0, W + WAND, D + DECKEL_H, z_auf + WAND)
 di = box(0.0, -DECKEL_V + WAND, Z_SEITE, W, D + DECKEL_H - WAND, z_auf)
 add("Deckel_oben", do.cut(di), "deckel", "Deckel", kg=KG_SIEB * do.cut(di).Volume / 1e6, transp=55)
+
+# ------------------------------------------------------------------ Case-Hardware (nur Lage, nicht in der Kollisionsprüfung)
+# Adam Hall 6107 Casemaker 30 x 30 (für 9,5 mm) auf allen Außenkanten, an den Trennfugen unterbrochen;
+# Adam Hall 6103 Hybrid-Schließprofil (12,5 breit) in den Fugen Deckel/Korpus; Kugelecken oben (stapelbar).
+X0, X1 = -WAND, W + WAND
+Y0, Y1 = -DECKEL_V, D + DECKEL_H
+Z0, Z1 = ZB, z_auf + WAND
+ZF = Z_SEITE + 0.5                                       # Fuge Deckel oben / Korpus
+
+
+def cm(name, a_, b_, ax, n1, n2):
+    """Casemaker-L längs Achse ax von a_ bis b_ an der Außenkante; n1, n2 = Außennormalen der beiden Flächen,
+    Kantenpunkt = Ecke des Außenquaders (ohne die Koordinate ax)."""
+    sh = None
+    for nn, other in ((n1, n2), (n2, n1)):
+        lo, hi = [0, 0, 0], [0, 0, 0]
+        for k in range(3):
+            if k == ax:
+                lo[k], hi[k] = a_, b_
+            elif nn[k] != 0:                              # Dicke nach außen
+                e = (X0, Y0, Z0)[k] if nn[k] < 0 else (X1, Y1, Z1)[k]
+                lo[k], hi[k] = sorted((e, e + nn[k] * PROF_T))
+            else:                                         # Schenkel 30 nach innen entlang -other
+                e = (X0, Y0, Z0)[k] if other[k] < 0 else (X1, Y1, Z1)[k]
+                lo[k], hi[k] = sorted((e, e - other[k] * CM_B))
+        b = box(*lo, *hi)
+        sh = b if sh is None else sh.fuse(b)
+    add(name, sh, "eck", "Caseprofile", kg=0.35 * (b_ - a_) / 1000, check=False)
+
+
+# senkrechte Kanten: unten Frontdeckel/Rückdeckel, oben Deckel oben
+for xn, nx in (("links", -1), ("rechts", 1)):
+    for yn, ny in (("vorn", -1), ("hinten", 1)):
+        cm("CM_senkrecht_%s_%s_unten" % (xn, yn), Z0, ZF - HYB_H / 2, 2, (nx, 0, 0), (0, ny, 0))
+        cm("CM_senkrecht_%s_%s_oben" % (xn, yn), ZF + HYB_H / 2, Z1, 2, (nx, 0, 0), (0, ny, 0))
+    # Längskanten oben (Deckel oben) und unten (Frontdeckel | Seite | Rückdeckel)
+    cm("CM_oben_%s" % xn, Y0, Y1, 1, (nx, 0, 0), (0, 0, 1))
+    cm("CM_unten_%s_vorn" % xn, Y0, -HYB_H / 2, 1, (nx, 0, 0), (0, 0, -1))
+    cm("CM_unten_%s_seite" % xn, HYB_H / 2, D - HYB_H / 2, 1, (nx, 0, 0), (0, 0, -1))
+    cm("CM_unten_%s_hinten" % xn, D + HYB_H / 2, Y1, 1, (nx, 0, 0), (0, 0, -1))
+for yn, ny in (("vorn", -1), ("hinten", 1)):
+    cm("CM_quer_oben_%s" % yn, X0, X1, 0, (0, ny, 0), (0, 0, 1))
+    cm("CM_quer_unten_%s" % yn, X0, X1, 0, (0, ny, 0), (0, 0, -1))
+
+
+def hyb(name, lo, hi):
+    add(name, box(*lo, *hi), "eck", "Caseprofile", kg=0.15 * max(hi[i] - lo[i] for i in range(3)) / 1000, check=False)
+
+
+m_ = (HYB_B - WAND) / 2                                   # 1,5 Wand beidseitig
+# Fuge Deckel oben (umlaufend auf z = ZF)
+hyb("Hybrid_oben_links", (X0 - m_, Y0, ZF - HYB_H / 2), (X0 + WAND + m_, Y1, ZF + HYB_H / 2))
+hyb("Hybrid_oben_rechts", (X1 - WAND - m_, Y0, ZF - HYB_H / 2), (X1 + m_, Y1, ZF + HYB_H / 2))
+hyb("Hybrid_oben_vorn", (X0, Y0 - m_, ZF - HYB_H / 2), (X1, Y0 + WAND + m_, ZF + HYB_H / 2))
+hyb("Hybrid_oben_hinten", (X0, Y1 - WAND - m_, ZF - HYB_H / 2), (X1, Y1 + m_, ZF + HYB_H / 2))
+# Fugen Frontdeckel (y = 0) und Rückdeckel (y = D): senkrecht an den Seiten
+for yn, yf in (("vorn", 0.0), ("hinten", D)):
+    for xn, xa, xb in (("links", X0 - m_, X0 + WAND + m_), ("rechts", X1 - WAND - m_, X1 + m_)):
+        hyb("Hybrid_%s_%s" % (yn, xn), (xa, yf - HYB_H / 2, Z0), (xb, yf + HYB_H / 2, ZF - HYB_H / 2))
+
+# Kugelecken oben: Adam Hall 4124 (Kugelecke medium, dreischenklig, gekröpft für 30-mm-Kantenprofil), vereinfacht
+for xn, xc, sx in (("links", X0, 1), ("rechts", X1, -1)):
+    for yn, yc, sy in (("vorn", Y0, 1), ("hinten", Y1, -1)):
+        legs = [box(min(xc, xc - sx * 2.0), min(yc, yc + sy * 50), Z1 - 50, max(xc, xc - sx * 2.0), max(yc, yc + sy * 50), Z1),
+                box(min(xc, xc + sx * 50), min(yc, yc - sy * 2.0), Z1 - 50, max(xc, xc + sx * 50), max(yc, yc - sy * 2.0), Z1),
+                box(min(xc, xc + sx * 50), min(yc, yc + sy * 50), Z1, max(xc, xc + sx * 50), max(yc, yc + sy * 50), Z1 + 2.0)]
+        ball = Part.makeSphere(14.0, V(xc + sx * 22, yc + sy * 22, Z1))
+        sh = legs[0].fuse(legs[1]).fuse(legs[2]).fuse(ball)
+        add("Kugelecke_4124_%s_%s" % (xn, yn), sh, "stahl", "Caseprofile", kg=0.06, check=False)
+
+# Griffe: Adam Hall 34082 Klappgriff medium (Schale 100 x 154, 8 tief), je Seite einer im unteren Drittel,
+# im Feld zwischen Bein und Mittelpfosten (dahinter kein Profil)
+GRIFF_Y, GRIFF_Z = (P + Y_MITTE) / 2, ZB + (Z_SEITE - ZB) / 3 - 30.0
+hw = []
+for xn, xo, sx in (("links", -WAND, -1), ("rechts", W + WAND, 1)):
+    sch = box(min(xo, xo - sx * 8.0), GRIFF_Y - 77, GRIFF_Z - 50, max(xo, xo - sx * 8.0), GRIFF_Y + 77, GRIFF_Z + 50)
+    bug = box(min(xo, xo - sx * 3.0), GRIFF_Y - 60, GRIFF_Z - 12, max(xo, xo - sx * 3.0), GRIFF_Y + 60, GRIFF_Z + 12)   # eingeklappt in der Schale
+    add("Griff_34082_" + xn, sch.fuse(bug), "stahl", "Caseprofile", kg=0.36, check=False); hw.append("Griff_34082_" + xn)
+
+
+# Butterfly-Verschlüsse: Adam Hall 17373S TP Mini Butterfly (80 x 72, Einbautiefe 10) mittig über der Fuge.
+# Thon 217 Medium (105 x 102 x 12) passt nicht: halbe Länge 52 > Frontdeckel 44 tief, und 12 tief = 2,5 mm im Bein.
+def bfly(name, plane_ax, plane_v, sgn, c_u, c_v, len_u, len_v, ax_u, ax_v):
+    lo, hi = [0, 0, 0], [0, 0, 0]
+    lo[plane_ax], hi[plane_ax] = sorted((plane_v, plane_v - sgn * 10.0))
+    lo[ax_u], hi[ax_u] = c_u - len_u / 2, c_u + len_u / 2
+    lo[ax_v], hi[ax_v] = c_v - len_v / 2, c_v + len_v / 2
+    add(name, box(*lo, *hi), "stahl", "Caseprofile", kg=0.12, check=False); hw.append(name)
+
+
+h_lid = Z_SEITE - ZB
+for yn, yf in (("vorn", 0.0), ("hinten", D)):
+    for xn, xo, sx in (("links", -WAND, -1), ("rechts", W + WAND, 1)):
+        for k, zz in enumerate((ZB + 0.25 * h_lid, ZB + 0.75 * h_lid)):
+            bfly("Butterfly_%s_%s_%d" % (yn, xn, k), 0, xo, sx, yf, zz, 80.0, 72.0, 1, 2)
+for yn, yo, sy in (("vorn", -DECKEL_V, -1), ("hinten", D + DECKEL_H, 1)):
+    for k, xx in enumerate((W * 0.25, W * 0.75)):
+        bfly("Butterfly_oben_%s_%d" % (yn, k), 1, yo, sy, xx, ZF, 80.0, 72.0, 0, 2)
+# Hardware gegen Rahmen und Rackleisten prüfen (Siebdruck darf sie aufnehmen)
+for n_ in hw:
+    for t_, pp in parts.items():
+        if pp["grp"] in ("Rahmen", "Rackleisten") and parts[n_]["shape"].BoundBox.intersect(pp["shape"].BoundBox):
+            v_ = parts[n_]["shape"].common(pp["shape"]).Volume
+            if v_ > 0.5:
+                print("Hardware ragt in %s: %s (%.0f mm3)" % (t_, n_, v_))
 doc.recompute()
 
 # ------------------------------------------------------------------ Prüfung
@@ -235,7 +342,7 @@ for i, a in enumerate(names):
                 kol.append((a, b, round(v, 1)))
 # Rollen: nur gegen den Boden-Umriss (Schwenkkreis innerhalb der Grundfläche?)
 schwenk = ROLLE_AUSL + 50.0
-im_umriss = (ROLLE_AX_X - schwenk >= -(600.0 - W) / 2) and (ROLLE_AX_Y - schwenk >= -DECKEL_H)
+im_umriss = (ROLLE_AX_X - schwenk >= -(WAND + PROF_T)) and (ROLLE_AX_Y - schwenk >= -DECKEL_H)
 bb = App.BoundBox()
 for n, p in parts.items():
     bb.add(p["shape"].BoundBox)
