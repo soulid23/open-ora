@@ -292,14 +292,17 @@ for xn, xc, sx in (("links", X0, 1), ("rechts", X1, -1)):
         sh = legs[0].fuse(legs[1]).fuse(legs[2]).fuse(ball)
         add("Kugelecke_4124_%s_%s" % (xn, yn), sh, "stahl", "Caseprofile", kg=0.06, check=False)
 
-# Griffe: Adam Hall 34082 Klappgriff medium (Schale 100 x 154, 8 tief), je Seite einer im unteren Drittel,
-# im Feld zwischen Bein und Mittelpfosten (dahinter kein Profil)
-GRIFF_Y, GRIFF_Z = (P + Y_MITTE) / 2, ZB + (Z_SEITE - ZB) / 3 - 30.0
+# Griffe: Adam Hall 34082 Klappgriff medium (Schale 100 x 154, 8 tief < 9,5 Siebdruck: Profil dahinter stört nicht),
+# je Seite zwei im unteren Drittel, vorn und hinten zum Tragen zu zweit, außerhalb der Butterflys (bis 66 von der Fuge)
+GRIFF_Z = ZB + (Z_SEITE - ZB) / 3 - 30.0
+GRIFF_YS = (175.0, D - 175.0)
 hw = []
 for xn, xo, sx in (("links", -WAND, -1), ("rechts", W + WAND, 1)):
-    sch = box(min(xo, xo - sx * 8.0), GRIFF_Y - 77, GRIFF_Z - 50, max(xo, xo - sx * 8.0), GRIFF_Y + 77, GRIFF_Z + 50)
-    bug = box(min(xo, xo - sx * 3.0), GRIFF_Y - 60, GRIFF_Z - 12, max(xo, xo - sx * 3.0), GRIFF_Y + 60, GRIFF_Z + 12)   # eingeklappt in der Schale
-    add("Griff_34082_" + xn, sch.fuse(bug), "stahl", "Caseprofile", kg=0.36, check=False); hw.append("Griff_34082_" + xn)
+    for k, gy in enumerate(GRIFF_YS):
+        sch = box(min(xo, xo - sx * 8.0), gy - 77, GRIFF_Z - 50, max(xo, xo - sx * 8.0), gy + 77, GRIFF_Z + 50)
+        bug = box(min(xo, xo - sx * 3.0), gy - 60, GRIFF_Z - 12, max(xo, xo - sx * 3.0), gy + 60, GRIFF_Z + 12)   # eingeklappt
+        nm = "Griff_34082_%s_%d" % (xn, k)
+        add(nm, sch.fuse(bug), "stahl", "Caseprofile", kg=0.36, check=False); hw.append(nm)
 
 
 # Butterfly-Verschlüsse: Adam Hall 17233 HD Butterfly klein (Maßbild: Flansch 102 breit, über die Fuge 39 Haken-Seite +
