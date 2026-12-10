@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-open-ora: mobiler Schubladenwagen (Entwurf 10.12.2026), eigenes Makro, der Tisch bleibt unverändert.
+open-ora MobiRack: mobiles 19"-Rack mit Schubladen (Entwurf 10.12.2026), eigenes Makro, der Tisch bleibt unverändert.
+(entstanden als „Schubladenwagen“ aus dem Werkstatttisch; Rahmen 4040, oben 8080 wie am Tisch)
 
 Vorgaben (Julian, Interessent):
   - Packmaß 600 x 600 mm Grundfläche (Euro-Packmaß-Raster), Höhe wie der Tisch auf Rollen (~ 870 mm)
@@ -39,20 +40,22 @@ ROLLE_AX_Y = 50.0                                 # 50 von vorn/hinten: Rad schw
 ROLLE_PL, ROLLE_LB = (84.0, 102.0), (60.0, 80.0)  # Platte quer gedreht: 60 in x, 80 in y
 ZB = ROLLE_H + ECK_T                              # 141 Unterkante Rahmen
 ZT = 850.0                                        # Oberkante oberer Ring
-P_OBEN = 80.0                                     # oberer Ring 4080 LIEGEND (wie 8080 am Tisch): oben innere Nutreihe
-                                                  # trägt die Platte, äußere Reihe frei, dazu eine Nutreihe an der Seite
+P_OBEN = 80.0                                     # oberer Ring 8080 (wie am Tisch): oben innere Nutreihe trägt die Platte,
+                                                  # äußere Reihe frei; an der Seite untere Reihe hält Seitenteile/Deckel,
+                                                  # obere Reihe frei
 PLATTE = 18.0
-Z_IN0, Z_IN1 = ZB + P, ZT - P                     # 181 .. 810 lichte Höhe zwischen den Ringen
+Z_IN0, Z_IN1 = ZB + P, ZT - P_OBEN                # 181 .. 770 lichte Höhe zwischen den Ringen
+Z_SEITE = Z_IN1 + 40.0                            # Seitenteile und Deckel enden auf Mitte 8080 (untere Nutreihe z 790)
 N_HE = int((Z_IN1 - Z_IN0 - 1.05) // HE)          # 14
 Z_HE0 = Z_IN0 + 0.5                               # HE-Block unten angesetzt
-SCHUB = (1, 1, 1, 1, 2, 2, 3, 3)                  # von oben, Summe <= N_HE (Beispiel: 4 x 1, 2 x 2, 2 x 3 HE)
+SCHUB = (1, 1, 1, 1, 2, 2, 2, 3)                  # von oben, Summe <= N_HE (Beispiel: 4 x 1, 3 x 2, 1 x 3 HE)
 HINTEN = ("D", "SD", "SD")                       # oben: Anschlussblende D, 2 Steckdosenleisten, Rest Blindblenden
 SD_TIEFE = 54.0                                   # Steckdosenleiste 1 HE, 8 Plätze, Einbautiefe 54, Kabel 2 m, Winkel umdrehbar
-KG_4040, KG_4080 = 1.5, 2.6                       # kg/m (Richtwerte)
+KG_4040, KG_4080, KG_8080 = 1.5, 2.6, 4.2         # kg/m (Richtwerte)
 KG_SIEB = 0.70                                    # kg/dm3 Siebdruck Birke
 KG_INHALT_HE = 4.0                                # Beladung je HE Schublade (Annahme)
 
-DOC = "OpenORA_Wagen_mobil"
+DOC = "OpenORA_MobiRack"
 if DOC in App.listDocuments():
     App.closeDocument(DOC)
 doc = App.newDocument(DOC)
@@ -99,7 +102,7 @@ def p4040(name, x0, y0, z0, x1, y1, z1, grp="Rahmen"):
                 s = s.cut(box(*a, *b))
                 m_ += 40.0
     q_ = sorted([x1 - x0, y1 - y0, z1 - z0])[:2]
-    add(name, s, "alu", grp, kg=(KG_4080 if max(q_) > 60 else KG_4040) * L / 1000)
+    add(name, s, "alu", grp, kg=(KG_8080 if min(q_) > 60 else KG_4080 if max(q_) > 60 else KG_4040) * L / 1000)
     return L
 
 
@@ -110,11 +113,11 @@ for n, (x, y) in {"LV": (0, 0), "RV": (W - P, 0), "LH": (0, D - P), "RH": (W - P
 for yn, y in (("vorn", 0), ("hinten", D - P)):
     zuschnitt.append(p4040("X_unten_" + yn, P, y, ZB, W - P, y + P, ZB + P))
     yo = 0.0 if yn == "vorn" else D - P_OBEN
-    zuschnitt.append(p4040("X_oben_4080_" + yn, 0, yo, Z_IN1, W, yo + P_OBEN, ZT))
+    zuschnitt.append(p4040("X_oben_8080_" + yn, 0, yo, Z_IN1, W, yo + P_OBEN, ZT))
 for xn, x in (("links", 0), ("rechts", W - P)):
     zuschnitt.append(p4040("Y_unten_" + xn, x, P, ZB, x + P, D - P, ZB + P))
     xo = 0.0 if xn == "links" else W - P_OBEN
-    zuschnitt.append(p4040("Y_oben_4080_" + xn, xo, P_OBEN, Z_IN1, xo + P_OBEN, D - P_OBEN, ZT))
+    zuschnitt.append(p4040("Y_oben_8080_" + xn, xo, P_OBEN, Z_IN1, xo + P_OBEN, D - P_OBEN, ZT))
     zuschnitt.append(p4040("Mittelpfosten_" + xn, x, Y_MITTE, Z_IN0, x + P, Y_MITTE + P, Z_IN1))
 
 
@@ -188,7 +191,7 @@ for n, (cx, cy, sx, sy) in {"LV": (0, 0, 1, 1), "RV": (W, 0, -1, 1), "LH": (0, D
 
 # ------------------------------------------------------------------ Seiten, Platte, Deckel (Siebdruck)
 for xn, x0 in (("links", -WAND), ("rechts", W)):
-    s = box(x0, 0, ZB, x0 + WAND, D, Z_IN1)
+    s = box(x0, 0, ZB, x0 + WAND, D, Z_SEITE)       # in die untere Nutreihe des 8080 geschraubt
     add("Seite_" + xn, s, "holz", "Siebdruck", kg=KG_SIEB * s.Volume / 1e6)
 pt = box(P_OBEN / 2, P_OBEN / 2, ZT, W - P_OBEN / 2, D - P_OBEN / 2, ZT + PLATTE)   # endet in der Profilmitte
 add("Tischplatte", pt, "platte", "Siebdruck", kg=KG_SIEB * pt.Volume / 1e6)
@@ -197,7 +200,7 @@ add("Tischplatte", pt, "platte", "Siebdruck", kg=KG_SIEB * pt.Volume / 1e6)
 def deckel(name, y_front, tiefe, sy):
     """Deckelschale: Platte außen + Rand 7 mm umlaufend; y_front = Rahmenfläche, sy = Richtung nach außen."""
     ya, yb = sorted((y_front, y_front + sy * tiefe))
-    xa, xb, za, zb = -WAND, W + WAND, ZB, ZT             # deckt beim Transport die Stirnseite des oberen Rings mit ab
+    xa, xb, za, zb = -WAND, W + WAND, ZB, Z_SEITE        # wie die Seiten: obere Nutreihe bleibt auch beim Transport frei
     outer = box(xa, ya, za, xb, yb, zb)
     yi0, yi1 = sorted((y_front, y_front + sy * (tiefe - WAND)))
     inner = box(xa + WAND, yi0 - (1 if sy < 0 else 0), za + WAND, xb - WAND, yi1 + (1 if sy > 0 else 0), zb - WAND)
@@ -250,7 +253,7 @@ m_all, y_all, _ = masse(auszug=schub_namen)
 schwerste = max(schub_namen, key=lambda n: parts[n]["kg"])
 m2, y2_, _ = masse(auszug=[schwerste])
 
-print("Wagen: %.0f x %.0f mm Rahmen, außen %.0f x %.0f x %.0f mm (B x T x H, mit Seiten und Deckeln)"
+print("MobiRack: %.0f x %.0f mm Rahmen, außen %.0f x %.0f x %.0f mm (B x T x H, mit Seiten und Deckeln)"
       % (W, D, bb.XLength, bb.YLength, bb.ZLength))
 print("Rack: %d HE vorn (Schubladen %s = %d HE, %d mm tief), %d HE hinten | Lochabstand %.1f, lichte Weite %.1f"
       % (N_HE, "+".join(map(str, SCHUB)), sum(SCHUB), TIEFE_SCHUB, N_HE, X_LOCH[1] - X_LOCH[0], W - 2 * (P + LEISTE_FL)))
@@ -264,8 +267,8 @@ for lab, yy in (("alle zu", y0_), ("oberste auf", y1_), ("schwerste auf (%s)" % 
     ok_g = yy > Y_KIPP_GUN
     print("  Kippen nach vorn, %-28s Schwerpunkt y %5.0f | Kippkante %3.0f (Rad innen): %s | %3.0f (Rad vorn): %s"
           % (lab + ":", yy, Y_KIPP_UNG, "steht" if ok_u else "KIPPT", Y_KIPP_GUN, "steht" if ok_g else "KIPPT"))
-print("Zuschnitt: 4080 liegend " + ", ".join("%.0f" % parts[n]["shape"].BoundBox.XLength if "X_oben" in n else "%.0f" % parts[n]["shape"].BoundBox.YLength for n in parts if "_oben_4080" in n)
-      + " | 4040 " + ", ".join("%.0f" % max(parts[n]["shape"].BoundBox.XLength, parts[n]["shape"].BoundBox.YLength, parts[n]["shape"].BoundBox.ZLength) for n in parts if parts[n]["grp"] == "Rahmen" and "_oben_4080" not in n))
+print("Zuschnitt: 8080 " + ", ".join("%.0f" % parts[n]["shape"].BoundBox.XLength if "X_oben" in n else "%.0f" % parts[n]["shape"].BoundBox.YLength for n in parts if "_oben_8080" in n)
+      + " | 4040 " + ", ".join("%.0f" % max(parts[n]["shape"].BoundBox.XLength, parts[n]["shape"].BoundBox.YLength, parts[n]["shape"].BoundBox.ZLength) for n in parts if parts[n]["grp"] == "Rahmen" and "_oben_8080" not in n))
 try:
     import FreeCADGui as Gui
     Gui.ActiveDocument.ActiveView.viewIsometric()
