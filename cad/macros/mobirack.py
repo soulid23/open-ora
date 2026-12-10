@@ -214,6 +214,12 @@ def deckel(name, y_front, tiefe, sy):
 
 deckel("Deckel_vorn", 0.0, DECKEL_V, -1)
 deckel("Deckel_hinten", D, DECKEL_H, +1)
+# Deckel oben: Schale aus Siebdruck, liegt innen plan auf der Tischplatte auf; der Rand umschließt den 8080-Ring
+# (Nuten oben und an der Seite geschützt) und endet 1 mm über Seitenteilen und Frontdeckeln (Kante z = Z_SEITE).
+z_auf = ZT + PLATTE                                     # Auflage = Oberseite Tischplatte
+do = box(-WAND, -DECKEL_V, Z_SEITE + 1.0, W + WAND, D + DECKEL_H, z_auf + WAND)
+di = box(0.0, -DECKEL_V + WAND, Z_SEITE, W, D + DECKEL_H - WAND, z_auf)
+add("Deckel_oben", do.cut(di), "deckel", "Deckel", kg=KG_SIEB * do.cut(di).Volume / 1e6, transp=55)
 doc.recompute()
 
 # ------------------------------------------------------------------ Prüfung
