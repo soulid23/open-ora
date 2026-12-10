@@ -11,7 +11,10 @@ Aufbau je Schublade (n HE):
     Vorn steckt ein Zapfen D6 von hinten in das mittlere Loch der vorderen Rackleiste (die Blende deckt es ab),
     hinten zieht eine M6-Schraube von der Rackseite durch die mittlere Leiste in eine Einschmelzmutter.
     Die Gleitzunge der Wanne laeuft in einer Nut der Schiene -> kippt beim Ausziehen nicht.
-  - Auszug: Anschlag noch offen (Vorschlag: Haken am hinteren Ende der Gleitzunge, Wanne bleibt mit ca. 90 mm in der Nut).
+  - Auszug mit Einhaengen: Die Gleitzunge hat hinten eine Nase nach oben. In der Nut liegt vorn ein Steg (Decke tief),
+    dahinter ist die Decke 2,5 mm hoeher. Beim Ausziehen stoesst die Nase nach ca. 290 mm an den Steg (Anschlag).
+    Aushaengen: Schublade vorn anheben -> hinten senkt sich die Zunge in eine Bodentasche, die Nase taucht unter dem Steg
+    durch, Schublade herausziehen. Einhaengen umgekehrt: Zunge hinten schraeg ansetzen, absenken, einschieben.
 
 Ausfuehren in FreeCAD: baut das MobiRack (mobirack.py) neu, ersetzt die Platzhalter-Schubladen und prueft Kollisionen.
 STL: cad/stl/mobirack_schublade_<n>he_wanne_links/rechts.stl, mobirack_laufschiene_links.stl.
@@ -47,10 +50,12 @@ XI0 = XC - NX * G / 2            # Innenraum links
 XA0, XA1 = XI0 - WAND, XC + NX * G / 2 + WAND     # Wanne aussen
 YA1 = Y0 + 2 * WAND + NY * G     # Hinterkante Wanne
 Z_ZUNGE, ZUNGE_T = 6.0, 4.0      # Gleitzunge ueber Schubladenunterkante
-ZUNGE_X = 58.0                   # Gleitzunge reicht links bis x 58 (rechts gespiegelt)
-SCH_X0, SCH_X1 = P + LEISTE_T, 64.0          # Laufschiene x 42..64
-NUT_X0 = 57.0                                 # Nut x 57..64
-SCH_Z0, SCH_Z1 = 1.0, 15.0                    # Schienenkoerper ueber zd
+ZUNGE_X = 61.5                   # Gleitzunge ab x 61,5 (vor der Rackleiste x <= 61 vorbei), rechts gespiegelt
+NASE_L, NASE_H = 8.0, 2.5        # Nase am hinteren Zungenende
+AUSZUG = 290.0                   # Weg bis zum Anschlag
+SCH_X0, SCH_X1 = P + LEISTE_T, 68.0          # Laufschiene x 42..68
+NUT_X0 = 61.0                                 # Nut x 61..68
+SCH_Z0, SCH_Z1 = 1.0, 18.0                    # Schienenkoerper ueber zd
 TAB_X1, TAB_Z1, TAB_L = 56.0, 30.0, 12.0      # Lasche vorn/hinten fuer Zapfen bzw. Schraube
 LOCH_MITTE = 22.25                            # mittleres Rackloch einer HE ueber HE-Unterkante
 SCH_Y0, SCH_Y1 = LEISTE_T + 0.5, Y_MITTE - 0.5
@@ -68,16 +73,19 @@ def wanne(n, zd):
     s = loft([(zb, XA1 - XA0, YA1 - Y0, 3.0), (zb + H, XA1 - XA0, YA1 - Y0, 3.0)], (XA0 + XA1) / 2, (Y0 + YA1) / 2)
     s = s.cut(box(XI0, Y0 + WAND, zb + HAUT + GF_H, XA1 - WAND, YA1 - WAND, zb + H + 1))
     # Gridfinity-Aufnahmen im Boden (Profil wie die offene Grundplatte, auf der Haut)
+    werkz = []
     for i in range(NX):
         for j in range(NY):
             cx, cy = XI0 + (i + 0.5) * G, Y0 + WAND + (j + 0.5) * G
-            s = s.cut(loft([(zb + HAUT - 0.01, G - 2 * 2.85, G - 2 * 2.85, 1.15),
+            werkz.append(loft([(zb + HAUT - 0.01, G - 2 * 2.85, G - 2 * 2.85, 1.15),
                             (zb + HAUT + 0.7, G - 2 * 2.15, G - 2 * 2.15, 1.85),
                             (zb + HAUT + 2.5, G - 2 * 2.15, G - 2 * 2.15, 1.85),
                             (zb + HAUT + GF_H + 0.01, G, G, 4.0)], cx, cy))
+    s = s.cut(werkz)
     # Gleitzungen links/rechts
     for xa, xb in ((ZUNGE_X, XA0 + 1), (XA1 - 1, W - ZUNGE_X)):
-        s = s.fuse(box(xa, SCH_Y0 + TAB_L + 1, zd + Z_ZUNGE, xb, YA1 - 3, zd + Z_ZUNGE + ZUNGE_T))
+        s = s.fuse(box(xa, Y0 + 3.0, zd + Z_ZUNGE, xb, YA1 - 3, zd + Z_ZUNGE + ZUNGE_T))
+        s = s.fuse(box(xa, YA1 - 3 - NASE_L, zd + Z_ZUNGE + ZUNGE_T - 0.01, xb, YA1 - 3, zd + Z_ZUNGE + ZUNGE_T + NASE_H))
     # Befestigung an der Blende: 4 Bohrungen D5,6 fuer Einschmelzmutter M4 in der Vorderwand
     for xx in (XA0 + 30, XC - 40, XC + 40, XA1 - 30):
         s = s.cut(Part.makeCylinder(2.8, 8.0, V(xx, Y0 - 1, zd + min(H / 2, 20.0)), V(0, 1, 0)))
@@ -97,7 +105,12 @@ def teile_wanne(s):
 
 def laufschiene(zd, links=True):
     s = box(SCH_X0, SCH_Y0, zd + SCH_Z0, SCH_X1, SCH_Y1, zd + SCH_Z1)
-    s = s.cut(box(NUT_X0, SCH_Y0 + TAB_L, zd + Z_ZUNGE - 1.0, SCH_X1 + 1, SCH_Y1 + 1, zd + Z_ZUNGE + ZUNGE_T + 1.0))
+    z_f, z_o = zd + Z_ZUNGE - 0.5, zd + Z_ZUNGE + ZUNGE_T + 0.5        # Nut: Boden, Decke am Steg
+    z_d = z_o + NASE_H + 0.5                                           # Decke hinter dem Steg (Platz fuer die Nase)
+    y_steg = YA1 - 3 - NASE_L - AUSZUG                                 # Ende des Stegs = Anschlag
+    s = s.cut(box(NUT_X0, SCH_Y0 - 1, z_f, SCH_X1 + 1, SCH_Y1 + 1, z_d))
+    s = s.fuse(box(NUT_X0, SCH_Y0, z_o, SCH_X1, y_steg, z_d + 0.01))   # Steg vorn
+    s = s.cut(box(NUT_X0, y_steg, z_f - 3.5, SCH_X1 + 1, y_steg + NASE_L + 20.0, z_f + 0.01))  # Bodentasche zum Aushaengen
     z_l = zd - 0.4 + LOCH_MITTE
     for y0_, y1_ in ((SCH_Y0, SCH_Y0 + TAB_L), (SCH_Y1 - TAB_L, SCH_Y1)):
         s = s.fuse(box(SCH_X0, y0_, zd + SCH_Z0, TAB_X1, y1_, zd + TAB_Z1))
@@ -124,13 +137,18 @@ neu = []
 zt = Z_HE0 + N_HE * HE
 z = zt
 stl_n = set()
+_cache = {}
 import Mesh
 os.makedirs(STL_DIR, exist_ok=True)
 for k, n in enumerate(SCHUB):
     z -= n * HE
     zd = z + 0.4
-    w_ = wanne(n, zd)
-    wl, wr = teile_wanne(w_)
+    if n not in _cache:
+        _w0 = wanne(n, 0.0)
+        _cache[n] = (_w0,) + teile_wanne(_w0)
+    w_, wl, wr = [c_.copy() for c_ in _cache[n]]
+    for c_ in (w_, wl, wr):
+        c_.translate(V(0, 0, zd))
     for nm, sh, col in (("Wanne_%d_%dHE_links" % (k + 1, n), wl, (0.85, 0.45, 0.1)),
                         ("Wanne_%d_%dHE_rechts" % (k + 1, n), wr, (0.95, 0.55, 0.15)),
                         ("Blende_%d_%dHE" % (k + 1, n), blende(n, zd), (0.08, 0.08, 0.09)),
@@ -178,4 +196,17 @@ echt = [k for k in kol if k[3] == "KOLLISION"]
 print("Pruefung: %d neue Teile, Kollisionen: %d, Zapfen im Rackloch: %d" % (len(neu), len(echt), len(kol) - len(echt)))
 for k in echt:
     print("   ", k)
+# Ausgezogen pruefen (Schublade 5): Wanne um AUSZUG nach vorn gegen Rahmen, Leisten und die eigenen Laufschienen
+k5 = [o for o in neu if o.Name.startswith("Wanne_5_")]
+if k5:
+    rest = [o for o in doc.Objects if o.TypeId == "Part::Feature" and o.Name.startswith(("Leiste", "Laufschiene_5", "Bein", "Y_", "X_", "Mittel"))]
+    ko = []
+    for o in k5:
+        sh = o.Shape.copy(); sh.translate(V(0, -AUSZUG, 0))
+        for t in rest:
+            if sh.BoundBox.intersect(t.Shape.BoundBox):
+                v = sh.common(t.Shape).Volume
+                if v > 0.5:
+                    ko.append((o.Name, t.Name, round(v, 1)))
+    print("Ausgezogen %.0f mm (Schublade 5): Kollisionen %s" % (AUSZUG, ko if ko else 0))
 doc.recompute()
