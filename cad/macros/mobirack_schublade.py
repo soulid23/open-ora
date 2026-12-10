@@ -8,7 +8,7 @@ Aufbau je Schublade (n HE):
     in der Mitte ueberlappt und mit 3 x M4 verschraubt. Boden = Gridfinity-Raster 10 x 9 Felder (420 x 378),
     Kaesten stecken direkt im Boden. Seitlich je eine Gleitzunge.
   - Laufschiene: gedruckt, je Seite eine (links/rechts gespiegelt), 447 mm lang (liegt diagonal auf dem Bett).
-    Vorn steckt ein Zapfen D6 von hinten in das mittlere Loch der vorderen Rackleiste (die Blende deckt es ab),
+    Vorn steckt ein Zapfen 9 x 9 von hinten in das mittlere Loch (9,5 mm, Kaefigmutter-Loch) der vorderen Rackleiste,
     hinten zieht eine M6-Schraube von der Rackseite durch die mittlere Leiste in eine Einschmelzmutter.
     Die Gleitzunge der Wanne laeuft in einer Nut der Schiene -> kippt beim Ausziehen nicht.
   - Auszug mit Einhaengen: Die Gleitzunge hat hinten eine Nase nach oben. In der Nut liegt vorn ein Steg (Decke tief),
@@ -115,7 +115,7 @@ def laufschiene(zd, links=True):
     for y0_, y1_ in ((SCH_Y0, SCH_Y0 + TAB_L), (SCH_Y1 - TAB_L, SCH_Y1)):
         s = s.fuse(box(SCH_X0, y0_, zd + SCH_Z0, TAB_X1, y1_, zd + TAB_Z1))
     xl = X_LOCH[0]
-    s = s.fuse(Part.makeCylinder(2.9, SCH_Y0 - 0.2, V(xl, 0.2, z_l), V(0, 1, 0)))          # Zapfen D5,8 vorn
+    s = s.fuse(box(xl - 4.5, 0.2, z_l - 4.5, xl + 4.5, SCH_Y0, z_l + 4.5))                # Zapfen 9 x 9 vorn (Rackloch 9,5 eckig)
     s = s.cut(Part.makeCylinder(4.0, 9.0, V(xl, SCH_Y1 - 9.0, z_l), V(0, 1, 0)))          # Einschmelzmutter M6 hinten
     s = s.removeSplitter()
     if not links:
@@ -190,7 +190,7 @@ for o in neu:
         v = o.Shape.common(t.Shape).Volume
         if v > 0.5:
             # Zapfen der Laufschiene steckt planmaessig im Loch der vorderen Rackleiste (Loch nicht modelliert)
-            geplant = o.Name.startswith("Laufschiene") and t.Name.startswith("Leiste_vorn") and v < 60
+            geplant = o.Name.startswith("Laufschiene") and t.Name.startswith("Leiste_vorn") and v < 200
             kol.append((o.Name, t.Name, round(v, 1), "Zapfen im Rackloch (geplant)" if geplant else "KOLLISION"))
 echt = [k for k in kol if k[3] == "KOLLISION"]
 print("Pruefung: %d neue Teile, Kollisionen: %d, Zapfen im Rackloch: %d" % (len(neu), len(echt), len(kol) - len(echt)))
