@@ -4,7 +4,26 @@
 Ein stabiler, nachbaubarer Arbeitstisch 1050 x 1000 mm (ADR 0017) in Schreibtischhöhe, an dem man sitzend arbeitet, mit Platz für
 zwei Arme, den Licht- und Sensorrahmen und ein 19"-Rack für Netz, Netzwerk und Schublade.
 
-## Aktueller Stand (2026-12-07)
+## Aktueller Stand (2026-12-23)
+- **Motedis (Tisch 8080 v2)**: Angebot über 858,82 € liegt vor. Änderungsauftrag am 10.12.2026 an Motedis gesendet
+  (u. a. Punkte 9–11 aus der Verbindungsprüfung: Kerngewinde M8 an den Eckstreben 284 mm für die 45°-Verbinder,
+  Hammermuttern M8 statt Nutenstein mit Steg, Schraubenlänge am Winkel 80 bestätigen). Aktualisiertes Angebot noch offen.
+  Rackschrauben M6 fehlen bei Motedis, woanders kaufen.
+- **Makro `tisch_8080_motedis.py`**: Forex ausgeklinkt (`FOREX = False`), gedruckte Winkel eingebaut (`DRUCKTEILE = True`,
+  ruft `winkel_n6_n8.py` und `winkel_n6_n8_vorn.py` auf): 26 Druckteile, 0 Kollisionen, 26 Bohrungen M8, 36 Bohrungen M6.
+  Jede Verbindung auf Schraube und Gegenstück geprüft. Winkel 40x80 steht noch im Modell und in der Stückliste,
+  bestellt sind 2 x Winkel 40 (abgleichen).
+- **Setzkasten Gridfinity** (`cad/macros/gridfinity_setzkasten.py`, Raster 42 mm, Kästen 3 u ohne Stapelrand für die Schublade):
+  - v1 (10.12.): Kästen und Grundplatte, Passprobe im Modell 0,24 mm Luft. Grundplattenprofil identisch mit der Version
+    aus dem Chat vom 14./15.12. (Desktop, Grundplatte 7 x 9 für eine gekaufte Schublade).
+  - v2 (20.12.): Stapelrand optional mit 0,25 mm Spiel (Version vom 14./15.12. hatte 0 Spiel und klemmte), Rastrippen am Fuß.
+    Probedruck 20.12. (PETG-Rest, 0,20 mm, 4 Rippen, Rastmaß 0,10 / 0,15 / 0,20): alle zu fest, 0,10 am besten.
+    Oberfläche rau, vermutlich feuchtes Filament – Ergebnis dadurch unsicher.
+  - v3 (20.12., ungetestet): Rippen nur links/rechts, Standard 0,05 mm, Probe `gridfinity_probe2_rast_000/005/010_x.stl`
+    (1 u, mit Rand) + `gridfinity_probe_grundplatte_1x1.stl`. Erst nach dem Trocknen des Filaments drucken.
+- MobiRack ist seit 20.12. ein eigenes Projekt (`C:\dev\mobirack`, github.com/soulid23/mobirack).
+
+## Stand 2026-12-07
 - **Tisch 8080 v2 (ADR 0017, angenommen)**: 1050 x 1000 mm, Platte 970 x 920 mm (Bohrplan neu), Motedis-Teile.
   Vorn wahlweise zwei 19"-Schubladen an einer Mittelstrebe: 1 HE unter der Platte mit Sitzplatz (Standard) oder
   bis zum Boden. Makro `cad/macros/tisch_8080_motedis.py` (`FRONT_MODE`), 0 Kollisionen in allen Modi,
@@ -39,10 +58,13 @@ zwei Arme, den Licht- und Sensorrahmen und ein 19"-Rack für Netz, Netzwerk und 
 - Branding mit der Druckerei klären: Druck oder Gravur, sichtbarer Rand in der Nut, Dateiformat.
 
 ## Nächste Schritte
-1. Einkaufsliste Tisch 8080 prüfen: Längenpreise im Alux-Konfigurator, Winkel 4080L/8080L, Rackschiene 61535 am Teil; bestellen.
-2. Steifigkeit mit 8080-Rahmen, Eckverbindungen und Eckstreben neu rechnen.
-3. Makro auf den Stand von Frame22 bringen, falls dort von Hand geändert wurde.
-4. Rahmen montieren, Platte als Scheibe verschrauben (mind. 20 Senkkopfschrauben), Steifigkeit messen (100 N seitlich).
+1. Aktualisiertes Angebot von Motedis nachhaken (Änderungsauftrag vom 10.12.), dann bestellen.
+2. Winkel 40x80 im Modell und in der Stückliste mit der Bestellung (2 x Winkel 40) abgleichen.
+3. Filament trocknen, Gridfinity-Probe v3 drucken, Rastmaß und Spiel festlegen.
+4. Einkaufsliste Tisch 8080 prüfen: Längenpreise im Alux-Konfigurator, Winkel 4080L/8080L, Rackschiene 61535 am Teil; bestellen.
+5. Steifigkeit mit 8080-Rahmen, Eckverbindungen und Eckstreben neu rechnen.
+6. Makro auf den Stand von Frame22 bringen, falls dort von Hand geändert wurde.
+7. Rahmen montieren, Platte als Scheibe verschrauben (mind. 20 Senkkopfschrauben), Steifigkeit messen (100 N seitlich).
 
 ## Abhängigkeiten zu anderen Baustellen
 - **Arm 1 (Halter)**: Fuß als Außenmodul an der Ecke hinten rechts (ADR 0007, Nachtrag), ca. 6,5 kg + 1 kg Nutzlast.

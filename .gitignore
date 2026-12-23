@@ -14,3 +14,6 @@ software/vision/ki-test/daten/
 # Druckdateien, die Teil des Sortiments sind (Nachdruck ohne FreeCAD)
 !cad/stl/
 !cad/stl/*.stl
+
+# Angebote und Bestellungen nie ins oeffentliche Repo
+docs/build-guide/O*.pdf
